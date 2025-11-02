@@ -1,7 +1,7 @@
 import { TouchableOpacity } from "react-native";
 import { SunIcon, MoonIcon } from "phosphor-react-native";
 import { useDispatch, useSelector } from "react-redux";
-import { toggleTheme } from "../../database/redux/features/themeSlice";
+import { toggleTheme } from "../../lib/redux/features/themeSlice";
 
 const ThemeButton = () => {
   const themeMode = useSelector((state) => state.theme.mode);

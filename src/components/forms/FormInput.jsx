@@ -1,17 +1,21 @@
 import { View, TextInput, TouchableOpacity } from "react-native";
 import { useSelector } from "react-redux";
 import { useState } from "react";
-import { EyeIcon, EyeSlashIcon } from "phosphor-react-native"; // or your icon library
+import { EyeIcon, EyeSlashIcon } from "phosphor-react-native";
 import AppText from "../../shared/AppText";
 import { getFormStyle } from "../../../assets/styles/formStyle";
+import { Controller } from "react-hook-form";
 
 const FormInput = ({
   label,
+  name,
+  control,
+  error,
   icon: Icon,
   required = false,
   placeholder,
-  secureTextEntry = false, // Add this prop
-  ...textInputProps // Other TextInput props
+  secureTextEntry = false,
+  ...textInputProps
 }) => {
   // Get theme from Redux
   const theme = useSelector((state) => state.theme.colors);
@@ -33,34 +37,44 @@ const FormInput = ({
       <AppText style={formStyle.label}>
         {label} {required && <AppText style={formStyle.required}>*</AppText>}
       </AppText>
-      <View style={formStyle.inputContainer}>
-        {/* Left Icon */}
-        {Icon && <Icon size={20} color={theme.textSub} weight="fill" />}
+      <Controller
+        control={control}
+        name={name}
+        render={({ field: { onChange, onBlur, value } }) => (
+          <View style={formStyle.inputContainer}>
+            {/* Left Icon */}
+            {Icon && <Icon size={20} color={theme.textSub} weight="fill" />}
 
-        {/* Text Input */}
-        <TextInput
-          style={formStyle.inputWithIcon}
-          placeholder={placeholder}
-          placeholderTextColor={theme.textSub}
-          keyboardAppearance={themeMode === "dark" ? "dark" : "light"}
-          secureTextEntry={secureTextEntry && !isPasswordVisible}
-          {...textInputProps}
-        />
+            {/* Text Input */}
+            <TextInput
+              style={formStyle.inputWithIcon}
+              placeholder={placeholder}
+              placeholderTextColor={theme.textSub}
+              keyboardAppearance={themeMode === "dark" ? "dark" : "light"}
+              secureTextEntry={secureTextEntry && !isPasswordVisible}
+              onBlur={onBlur}
+              onChangeText={onChange}
+              value={value}
+              {...textInputProps}
+            />
 
-        {/* Password Visibility Toggle */}
-        {secureTextEntry && (
-          <TouchableOpacity
-            onPress={togglePasswordVisibility}
-            style={{ padding: 4 }}
-          >
-            {isPasswordVisible ? (
-              <EyeIcon size={20} color={theme.textSub} weight="fill" />
-            ) : (
-              <EyeSlashIcon size={20} color={theme.textSub} weight="fill" />
+            {/* Password Visibility Toggle */}
+            {secureTextEntry && (
+              <TouchableOpacity
+                onPress={togglePasswordVisibility}
+                style={{ padding: 4 }}
+              >
+                {isPasswordVisible ? (
+                  <EyeIcon size={20} color={theme.textSub} weight="fill" />
+                ) : (
+                  <EyeSlashIcon size={20} color={theme.textSub} weight="fill" />
+                )}
+              </TouchableOpacity>
             )}
-          </TouchableOpacity>
+          </View>
         )}
-      </View>
+      />
+      {error && <AppText style={formStyle.errorText}>{error.message}</AppText>}
     </View>
   );
 };

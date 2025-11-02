@@ -5,6 +5,7 @@ import LoginScreen from "./screens/LoginScreen";
 import RegisterScreen from "./screens/RegisterScreen";
 import StartScreen from "./screens/StartScreen";
 import { PATHS } from "../router/paths";
+import TestScreen from "./screens/TestScreen";
 
 const Stack = createNativeStackNavigator();
 const { Navigator, Screen } = Stack;
@@ -31,6 +32,11 @@ const Main = () => {
           <Screen
             name={PATHS.REGISTER}
             component={RegisterScreen}
+            options={{ gestureEnabled: false }}
+          />
+          <Screen
+            name={PATHS.TEST}
+            component={TestScreen}
             options={{ gestureEnabled: false }}
           />
         </Navigator>

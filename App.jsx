@@ -1,6 +1,6 @@
-import { Provider, useSelector } from "react-redux";
+import { Provider } from "react-redux";
 import { useFonts } from "expo-font";
-import { store } from "./database/redux/store";
+import { store } from "./lib/redux/store";
 import Main from "./src/Main";
 
 export default function App() {
