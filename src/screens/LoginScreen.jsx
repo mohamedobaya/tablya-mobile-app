@@ -18,19 +18,17 @@ import { getFormStyle } from "../../assets/styles/formStyle";
 import { useDispatch, useSelector } from "react-redux";
 import ThemeButton from "../shared/ThemeButton";
 import { PATHS } from "../../router/paths";
-// import { loginUser } from "../../store/features/auth/loginSlice";
 import { loginUser } from "../../lib/redux/features/auth/loginSlice";
-// import { loginSchema } from "../../lib/validation/loginValidation";
 import { loginSchema } from "../../lib/validation/loginValidation";
 
 const LoginScreen = () => {
   // navigation
-  const { navigate } = useNavigation();
+  const navigation = useNavigation();
   // dispatch
   const dispatch = useDispatch();
   // selectors
   const theme = useSelector((state) => state.theme.colors);
-  const { loading, error } = useSelector((state) => state.auth);
+  const { loading, error, userData } = useSelector((state) => state.auth);
   const formStyle = getFormStyle(theme);
 
   // react hook form
@@ -55,26 +53,41 @@ const LoginScreen = () => {
         password: data.password,
       };
 
+      console.log("Attempting login with:", credentials);
       // Dispatch async thunk for login
       const resultAction = await dispatch(loginUser(credentials));
-      const role = result.payload.user?.user_metadata?.role;
+      console.log("Login result:", resultAction);
+
+      if (resultAction.error) {
+        console.log("Login error:", resultAction.error);
+        Alert.alert(
+          "Login Failed",
+          resultAction.error.message || "Invalid email or password",
+          [{ text: "OK" }]
+        );
+        return;
+      }
+
+      const role = resultAction.payload?.user?.user_metadata?.role;
+      console.log("User role:", role);
+
       // Check if login was successful
       if (loginUser.fulfilled.match(resultAction)) {
-        if (role !== "customer") {
-          // Alert.alert("Only customer are allowed on the application");
+        if (role !== "customer" && role !== "delivery") {
+          Alert.alert(
+            "Access Denied",
+            "Only customers and delivery personnel are allowed on the application"
+          );
           return;
         }
 
-        Alert.alert("Success", "Login successful!", [
-          {
-            text: "OK",
-            onPress: () => {
-              reset();
-              // Navigate to main app (Home or wherever)
-              navigate(PATHS.TEST);
-            },
-          },
-        ]);
+        // Determine target route based on role
+        const targetRoute =
+          role === "delivery" ? PATHS.DELIVERY_ROUTER : PATHS.CUSTOMER_ROUTER;
+
+        reset();
+        // Navigate based on role - the Router component will handle it automatically
+        navigation.navigate(targetRoute);
       } else {
         // Handle login error
         Alert.alert(
@@ -84,6 +97,7 @@ const LoginScreen = () => {
         );
       }
     } catch (err) {
+      console.log("Login error:", err);
       Alert.alert("Error", "An unexpected error occurred", [{ text: "OK" }]);
     }
   };
@@ -96,7 +110,7 @@ const LoginScreen = () => {
       >
         <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
           <View style={formStyle.container}>
-            <ThemeButton />
+            {/* <ThemeButton /> */}
             <AppText style={formStyle.title}>Login</AppText>
             <AppText style={formStyle.subTitle}>
               Continue your homemade {"\n"}experience
@@ -155,7 +169,9 @@ const LoginScreen = () => {
               <AppText style={formStyle.linkText}>
                 Don't have an account?{" "}
               </AppText>
-              <TouchableOpacity onPress={() => navigate(PATHS.REGISTER)}>
+              <TouchableOpacity
+                onPress={() => navigation.navigate(PATHS.REGISTER_SCREEN)}
+              >
                 <AppText style={formStyle.link}>Register here</AppText>
               </TouchableOpacity>
             </View>

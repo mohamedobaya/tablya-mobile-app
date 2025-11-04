@@ -1,6 +1,24 @@
 export const PATHS = {
-  START: "Start",
-  LOGIN: "Login",
-  REGISTER: "Register",
-  TEST: "Test",
+  // Routers
+  MAIN_ROUTER: "MainRouter",
+  CUSTOMER_ROUTER: "CustomerRouter",
+  DELIVERY_ROUTER: "DeliveryRouter",
+
+  // Start Screens
+  START_SCREEN: "StartScreen",
+  LOGIN_SCREEN: "LoginScreen",
+  REGISTER_SCREEN: "RegisterScreen",
+
+  // Customer Screens
+  CUSTOMER_HOME_SCREEN: "CustomerHomeScreen",
+  PERSONEL_INFO_SCREEN: "PersonalInfoScreen", // small spelling fix
+  PAYMENT_METHODS_SCREEN: "PaymentMethodsScreen",
+  ORDER_SCREEN: "OrderScreen",
+  ORDER_TRACKING_SCREEN: "OrderTrackingScreen",
+  FAVORITE_SCREEN: "FavoriteScreen",
+  MEAL_SCREEN: "MealScreen",
+  CART_SCREEN: "CartScreen",
+  TEST_SCREEN: "TestScreen",
+
+  // Delivery Screens
 };

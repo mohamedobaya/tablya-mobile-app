@@ -1,0 +1,28 @@
+import { View, Image, TouchableOpacity } from "react-native";
+import { useNavigation } from "@react-navigation/native";
+import { getNavStyle } from "../../assets/styles/navStyle";
+import logo from "../../assets/images/logotitle.png";
+import CartButton from "../shared/CartButton";
+import MenuButton from "../shared/MenuButton";
+import { PATHS } from "../../router/paths";
+
+const Navbar = () => {
+  const { navigate } = useNavigation();
+  const style = getNavStyle();
+  return (
+    <View style={style.container}>
+      <TouchableOpacity
+        style={style.logoContainer}
+        onPress={() => navigate(PATHS.CUSTOMER_HOME_SCREEN)}
+      >
+        <Image source={logo} style={style.logo} />
+      </TouchableOpacity>
+      <View style={style.actions}>
+        <CartButton />
+        <MenuButton styleTheme={style} />
+      </View>
+    </View>
+  );
+};
+
+export default Navbar;

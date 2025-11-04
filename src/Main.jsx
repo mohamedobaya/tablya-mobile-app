@@ -1,48 +1,29 @@
-import { SafeAreaProvider } from "react-native-safe-area-context";
-import { NavigationContainer } from "@react-navigation/native";
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import LoginScreen from "./screens/LoginScreen";
-import RegisterScreen from "./screens/RegisterScreen";
-import StartScreen from "./screens/StartScreen";
-import { PATHS } from "../router/paths";
-import TestScreen from "./screens/TestScreen";
+import { useDispatch, useSelector } from "react-redux";
+import Router from "../router/Router";
+import { useEffect } from "react";
+import { loadTheme } from "../lib/redux/features/themeSlice";
+import { loadUserFromStorage } from "../lib/redux/features/auth/loginSlice";
 
-const Stack = createNativeStackNavigator();
-const { Navigator, Screen } = Stack;
 const Main = () => {
-  return (
-    <SafeAreaProvider>
-      <NavigationContainer>
-        <Navigator
-          initialRouteName={PATHS.START}
-          screenOptions={{
-            headerShown: false,
-          }}
-        >
-          <Screen
-            name={PATHS.START}
-            component={StartScreen}
-            options={{ gestureEnabled: false }}
-          />
-          <Screen
-            name={PATHS.LOGIN}
-            component={LoginScreen}
-            options={{ gestureEnabled: false }}
-          />
-          <Screen
-            name={PATHS.REGISTER}
-            component={RegisterScreen}
-            options={{ gestureEnabled: false }}
-          />
-          <Screen
-            name={PATHS.TEST}
-            component={TestScreen}
-            options={{ gestureEnabled: false }}
-          />
-        </Navigator>
-      </NavigationContainer>
-    </SafeAreaProvider>
-  );
+  const dispatch = useDispatch();
+  const { isInitialized } = useSelector((state) => state.auth);
+  // const { isLoading } = useSelector((state) => state.theme);
+
+  useEffect(() => {
+    const initApp = async () => {
+      await dispatch(loadTheme());
+      await dispatch(loadUserFromStorage());
+    };
+    initApp();
+  }, [dispatch]);
+
+  // needed for intializing user
+  if (!isInitialized) {
+    // TODO: add a loading screen here
+    return null;
+  }
+
+  return <Router />;
 };
 
 export default Main;

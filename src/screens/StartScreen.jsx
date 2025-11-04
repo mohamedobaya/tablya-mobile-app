@@ -32,13 +32,13 @@ const StartScreen = () => {
         <View style={styles.halfCircle} />
 
         <SafeAreaView style={{ flex: 1 }}>
-          <ThemeButton />
+          {/* <ThemeButton /> */}
           <View style={styles.contentContainer}>
             <AppText style={styles.heading}>Come Eat, Feel Home</AppText>
             <TouchableOpacity
               style={styles.getStartedBtn}
               activeOpacity={0.8}
-              onPress={() => navigate(PATHS.LOGIN)}
+              onPress={() => navigate(PATHS.LOGIN_SCREEN)}
             >
               <AppText style={styles.getStartedText}>Get Started </AppText>
               <CaretDoubleRightIcon

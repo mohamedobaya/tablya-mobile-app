@@ -81,7 +81,7 @@ const RegisterScreen = () => {
               text: "OK",
               onPress: () => {
                 reset();
-                navigate(PATHS.LOGIN);
+                navigate(PATHS.LOGIN_SCREEN);
               },
             },
           ]
@@ -109,7 +109,7 @@ const RegisterScreen = () => {
       >
         <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
           <View style={formStyle.container}>
-            <ThemeButton />
+            {/* <ThemeButton /> */}
             <AppText style={formStyle.title}>Create Account</AppText>
             <AppText style={formStyle.subTitle}>Join us!</AppText>
 
@@ -203,7 +203,7 @@ const RegisterScreen = () => {
               <AppText style={formStyle.linkText}>
                 Already have an account?{" "}
               </AppText>
-              <TouchableOpacity onPress={() => navigate("Login")}>
+              <TouchableOpacity onPress={() => navigate(PATHS.LOGIN_SCREEN)}>
                 <AppText style={formStyle.link}>Log In</AppText>
               </TouchableOpacity>
             </View>
