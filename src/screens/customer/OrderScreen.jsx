@@ -10,7 +10,7 @@ const OrderScreen = () => {
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
       <View>
         <Navbar />
-        <Text>TestScreen</Text>
+        <Text>OrderScreen</Text>
       </View>
     </SafeAreaView>
   );

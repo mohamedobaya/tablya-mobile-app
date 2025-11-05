@@ -13,7 +13,7 @@ const Navbar = () => {
     <View style={style.container}>
       <TouchableOpacity
         style={style.logoContainer}
-        onPress={() => navigate(PATHS.CUSTOMER_HOME_SCREEN)}
+        onPress={() => navigate(PATHS.CUSTOMER_MAIN_ROUTER)}
       >
         <Image source={logo} style={style.logo} />
       </TouchableOpacity>

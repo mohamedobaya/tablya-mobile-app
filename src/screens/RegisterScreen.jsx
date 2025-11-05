@@ -20,7 +20,6 @@ import {
   LockSimpleIcon,
 } from "phosphor-react-native";
 import FormInput from "../components/forms/FormInput";
-import ThemeButton from "../shared/ThemeButton";
 import AppText from "../shared/AppText";
 import { getFormStyle } from "../../assets/styles/formStyle";
 import { registerSchema } from "../../lib/validation/registerValidation";

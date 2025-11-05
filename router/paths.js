@@ -1,6 +1,7 @@
 export const PATHS = {
   // Routers
   MAIN_ROUTER: "MainRouter",
+  CUSTOMER_MAIN_ROUTER: "CustomerMainRouter",
   CUSTOMER_ROUTER: "CustomerRouter",
   DELIVERY_ROUTER: "DeliveryRouter",
 

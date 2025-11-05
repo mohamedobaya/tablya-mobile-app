@@ -1,4 +1,12 @@
-import { TouchableOpacity, View, Text, StyleSheet, Switch } from "react-native";
+import {
+  TouchableOpacity,
+  View,
+  Text,
+  StyleSheet,
+  Switch,
+  Modal,
+  Pressable,
+} from "react-native";
 import {
   ListIcon,
   XIcon,
@@ -9,7 +17,7 @@ import {
   TranslateIcon,
   SignOutIcon,
 } from "phosphor-react-native";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { PATHS } from "../../router/paths";
 import { useNavigation } from "@react-navigation/native";
@@ -25,9 +33,26 @@ const MenuButton = () => {
   // opening and closing menu
   const [isOpened, setOpened] = useState(false);
   const [isArabic, setIsArabic] = useState(false); // Language state
+  const [menuPosition, setMenuPosition] = useState({ top: 0, right: 0 });
+  const buttonRef = useRef(null);
 
   const handleToggle = () => {
-    setOpened(!isOpened);
+    if (!isOpened) {
+      // Measure button position when opening
+      buttonRef.current?.measure((x, y, width, height, pageX, pageY) => {
+        setMenuPosition({
+          top: pageY + height + 10, // Position below button with 10px gap
+          right: 10, // Right margin
+        });
+        setOpened(true);
+      });
+    } else {
+      setOpened(false);
+    }
+  };
+
+  const handleClose = () => {
+    setOpened(false);
   };
 
   // theme handling
@@ -108,7 +133,11 @@ const MenuButton = () => {
 
   return (
     <View style={styles.container}>
-      <TouchableOpacity onPress={handleToggle} style={styles.menuButton}>
+      <TouchableOpacity
+        ref={buttonRef}
+        onPress={handleToggle}
+        style={styles.menuButton}
+      >
         {isOpened ? (
           <XIcon size={30} weight="bold" color="white" />
         ) : (
@@ -116,49 +145,67 @@ const MenuButton = () => {
         )}
       </TouchableOpacity>
 
-      {isOpened && (
-        <View style={styles.menuDropdown}>
-          {menuItems.map((item, index) => (
-            <View key={item.id}>
-              <TouchableOpacity
-                style={styles.menuItem}
-                onPress={() => handleMenuItemPress(item)}
-                activeOpacity={item.type === "toggle" ? 1 : 0.7}
-              >
-                <View style={styles.menuItemContent}>
-                  <View style={styles.menuItemLeft}>
-                    {item.icon}
-                    <Text style={{ ...styles.menuText, color: item.color }}>
-                      {item.label}
-                    </Text>
-                  </View>
-
-                  {item.type === "toggle" && (
-                    <View style={styles.switchContainer}>
-                      <Switch
-                        value={item.toggleValue}
-                        onValueChange={item.action}
-                        trackColor={{
-                          false: colors.dark.white30a,
-                          true: colors.dark.mainFixed,
-                        }}
-                        thumbColor={
-                          item.toggleValue
-                            ? colors.dark.white
-                            : colors.dark.white70a
-                        }
-                        ios_backgroundColor={colors.dark.white30a}
-                        style={styles.switch}
-                      />
+      <Modal
+        visible={isOpened}
+        transparent={true}
+        animationType="fade"
+        onRequestClose={handleClose}
+      >
+        <Pressable style={styles.modalOverlay} onPress={handleClose}>
+          <View
+            style={[
+              styles.menuDropdown,
+              {
+                position: "absolute",
+                top: menuPosition.top,
+                right: menuPosition.right,
+              },
+            ]}
+          >
+            {menuItems.map((item, index) => (
+              <View key={item.id}>
+                <TouchableOpacity
+                  style={styles.menuItem}
+                  onPress={() => handleMenuItemPress(item)}
+                  activeOpacity={item.type === "toggle" ? 1 : 0.7}
+                >
+                  <View style={styles.menuItemContent}>
+                    <View style={styles.menuItemLeft}>
+                      {item.icon}
+                      <Text style={{ ...styles.menuText, color: item.color }}>
+                        {item.label}
+                      </Text>
                     </View>
-                  )}
-                </View>
-              </TouchableOpacity>
-              {(index === 1 || index === 3) && <View style={styles.divider} />}
-            </View>
-          ))}
-        </View>
-      )}
+
+                    {item.type === "toggle" && (
+                      <View style={styles.switchContainer}>
+                        <Switch
+                          value={item.toggleValue}
+                          onValueChange={item.action}
+                          trackColor={{
+                            false: colors.dark.white30a,
+                            true: colors.dark.mainFixed,
+                          }}
+                          thumbColor={
+                            item.toggleValue
+                              ? colors.dark.white
+                              : colors.dark.white70a
+                          }
+                          ios_backgroundColor={colors.dark.white30a}
+                          style={styles.switch}
+                        />
+                      </View>
+                    )}
+                  </View>
+                </TouchableOpacity>
+                {(index === 1 || index === 3) && (
+                  <View style={styles.divider} />
+                )}
+              </View>
+            ))}
+          </View>
+        </Pressable>
+      </Modal>
     </View>
   );
 };
@@ -171,11 +218,12 @@ const styles = StyleSheet.create({
   menuButton: {
     padding: 10,
   },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: "rgba(0, 0, 0, 0.5)", // Semi-transparent background
+  },
   menuDropdown: {
     width: 238,
-    position: "absolute",
-    top: 60,
-    right: 0,
     backgroundColor: colors.dark.bgFixed,
     borderRadius: 8,
     shadowColor: "#000",
@@ -183,7 +231,6 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
     elevation: 5,
-    minWidth: 180,
     overflow: "hidden",
   },
   menuItem: {
