@@ -1,10 +1,11 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { PATHS } from "./paths";
-import PersonalInfoScreen from "../src/screens/customer/PersonalInfoScreen";
-import PaymentScreen from "../src/screens/customer/PaymentScreen";
-import OrderTrackingScreen from "../src/screens/customer/OrderTrackingScreen";
-import MealScreen from "../src/screens/customer/MealScreen";
-import CartScreen from "../src/screens/customer/CartScreen";
+// import PersonalInfoScreen from "../src/screens/customer/settings/PersonalInfoScreen";
+import PersonalInfoScreen from "../src/screens/customer/settings/PersonalInfoScreen";
+import PaymentScreen from "../src/screens/customer/orders/PaymentScreen";
+import OrderTrackingScreen from "../src/screens/customer/orders/OrderTrackingScreen";
+import MealScreen from "../src/screens/customer/home/MealScreen";
+import CartScreen from "../src/screens/customer/cart/CartScreen";
 import CustomerMainRouter from "./CustomerMainRouter";
 const Stack = createNativeStackNavigator();
 const { Navigator, Screen } = Stack;

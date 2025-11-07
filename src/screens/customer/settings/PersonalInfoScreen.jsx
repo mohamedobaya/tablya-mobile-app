@@ -9,24 +9,23 @@ import {
 } from "react-native";
 import { useSelector } from "react-redux";
 import { SafeAreaView } from "react-native-safe-area-context";
-import Navbar from "../../layouts/Navbar";
+// import Navbar from "../../../../layouts/Navbar";
+import Navbar from "../../../layouts/Navbar";
 import {
   ArrowLeftIcon,
   EnvelopeSimpleIcon,
   PhoneIcon,
 } from "phosphor-react-native";
-import AppText from "../../shared/AppText";
+import AppText from "../../../shared/AppText";
 import { useNavigation } from "@react-navigation/native";
-import FormInput from "../../components/forms/FormInput";
+import FormInput from "../../../components/forms/FormInput";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
-import { registerSchema } from "../../../lib/validation/registerValidation";
 import { UserIcon } from "phosphor-react-native";
-import { useGetUserDataQuery } from "../../../lib/redux/APIs/authAPI";
+import { useGetUserDataQuery } from "../../../../lib/redux/APIs/authAPI";
 import { useEffect } from "react";
-import { getFormStyle } from "../../../assets/styles/formStyle";
-import { getPersonalInfoStyle } from "../../../assets/styles/customer/personalInfoStyle";
-import { personalInfoSchema } from "../../../lib/validation/personalInfoValidation";
+import { getPersonalInfoStyle } from "../../../../assets/styles/customer/personalInfoStyle";
+import { personalInfoSchema } from "../../../../lib/validation/personalInfoValidation";
 
 const PersonalInfoScreen = () => {
   const navigation = useNavigation();

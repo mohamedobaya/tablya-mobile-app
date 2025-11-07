@@ -79,6 +79,7 @@ const MenuButton = () => {
       type: "navigation",
       action: () => {
         navigate(PATHS.PERSONEL_INFO_SCREEN);
+        handleClose();
       },
     },
     {
@@ -89,6 +90,7 @@ const MenuButton = () => {
       type: "navigation",
       action: () => {
         navigate(PATHS.PAYMENT_METHODS_SCREEN);
+        handleClose();
       },
     },
     {
@@ -100,6 +102,8 @@ const MenuButton = () => {
       toggleValue: isDarkMode,
       action: () => {
         dispatch(toggleTheme());
+        handleClose();
+        handleClose();
       },
     },
     {
@@ -109,7 +113,10 @@ const MenuButton = () => {
       icon: <TranslateIcon size={16} color={styles.menuIcon.color} />,
       type: "toggle",
       toggleValue: isArabic,
-      action: handleLanguageToggle,
+      action: () => {
+        handleLanguageToggle();
+        handleClose();
+      },
     },
     {
       id: 5,
@@ -119,6 +126,7 @@ const MenuButton = () => {
       type: "navigation",
       action: () => {
         dispatch(clearUserData());
+        handleClose();
         navigate(PATHS.MAIN_ROUTER);
       },
     },
