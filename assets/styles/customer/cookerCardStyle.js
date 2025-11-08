@@ -52,17 +52,5 @@ export const getCookerCardStyle = (theme) => {
       fontWeight: 400,
       color: theme.white,
     },
-    favBtn: {
-      borderRadius: 16,
-      borderWidth: 1,
-      padding: 8,
-      borderColor: theme.textSub,
-      backgroundColor: theme.bgThird,
-      alignSelf: "flex-end",
-    },
-    favBtnActive: {
-      borderColor: theme.bgSecond,
-      backgroundColor: theme.bgSecond,
-    },
   });
 };

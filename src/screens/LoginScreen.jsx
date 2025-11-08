@@ -16,7 +16,6 @@ import FormInput from "../components/forms/FormInput";
 import AppText from "../shared/AppText";
 import { getFormStyle } from "../../assets/styles/formStyle";
 import { useDispatch, useSelector } from "react-redux";
-import ThemeButton from "../shared/ThemeButton";
 import { PATHS } from "../../router/paths";
 import { loginUser } from "../../lib/redux/features/auth/loginSlice";
 import { loginSchema } from "../../lib/validation/loginValidation";
@@ -83,7 +82,9 @@ const LoginScreen = () => {
 
         // Determine target route based on role
         const targetRoute =
-          role === "delivery" ? PATHS.DELIVERY_ROUTER : PATHS.CUSTOMER_ROUTER;
+          role === "delivery"
+            ? PATHS.DELIVERY_ROUTER
+            : PATHS.CUSTOMER_HOME_ROUTER;
 
         reset();
         // Navigate based on role - the Router component will handle it automatically

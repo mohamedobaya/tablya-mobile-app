@@ -1,11 +1,9 @@
 import { TouchableOpacity } from "react-native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { PATHS } from "./paths";
-// import HomeScreen from "../src/screens/customer/home/HomeScreen";
-// import HomeScreen from "../src/screens/customer/Home/HomeScreen";
-import HomeScreen from "../src/screens/customer/home/HomeScreen";
-import OrderScreen from "../src/screens/customer/orders/OrderScreen";
-import FavoriteScreen from "../src/screens/customer/favourites/FavoriteScreen";
+import { PATHS } from "../paths";
+import HomeScreen from "../../src/screens/customer/home/HomeScreen";
+import OrderScreen from "../../src/screens/customer/orders/OrderScreen";
+import FavoriteScreen from "../../src/screens/customer/favourites/FavoriteScreen";
 import { HeartIcon, HouseIcon, ScrollIcon } from "phosphor-react-native";
 // import colors from "../src/assets/themes/color"; // Import your colors
 // import colors from "../assets/themes/color";

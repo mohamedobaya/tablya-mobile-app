@@ -1,7 +1,7 @@
 import { TouchableOpacity } from "react-native";
 import { ShoppingCartSimpleIcon } from "phosphor-react-native";
 import { useNavigation } from "@react-navigation/native";
-import { PATHS } from "../../router/paths";
+import { PATHS } from "../../../router/paths";
 
 const CartButton = () => {
   const { navigate } = useNavigation();

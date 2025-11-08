@@ -1,6 +1,6 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { PATHS } from "./paths";
-import TestScreen from "../src/screens/TestScreen";
+import { PATHS } from "../paths";
+import TestScreen from "../../src/screens/TestScreen";
 
 const Stack = createNativeStackNavigator();
 const { Navigator, Screen } = Stack;

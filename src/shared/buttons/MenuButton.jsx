@@ -19,11 +19,12 @@ import {
 } from "phosphor-react-native";
 import { useState, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { PATHS } from "../../router/paths";
+import { PATHS } from "../../../router/paths";
 import { useNavigation } from "@react-navigation/native";
-import { clearUserData } from "../../lib/redux/features/auth/loginSlice";
-import { toggleTheme } from "../../lib/redux/features/themeSlice";
-import colors from "../../assets/themes/color";
+import { clearUserData } from "../../../lib/redux/features/auth/loginSlice";
+
+import { toggleTheme } from "../../../lib/redux/features/themeSlice";
+import colors from "../../../assets/themes/color";
 
 const MenuButton = () => {
   // dispatch

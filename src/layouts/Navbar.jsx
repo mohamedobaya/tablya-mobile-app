@@ -2,9 +2,11 @@ import { View, Image, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { getNavStyle } from "../../assets/styles/navStyle";
 import logo from "../../assets/images/logotitle.png";
-import CartButton from "../shared/CartButton";
-import MenuButton from "../shared/MenuButton";
+// import CartButton from "../shared/CartButton";
+// import MenuButton from "../shared/MenuButton";
 import { PATHS } from "../../router/paths";
+import CartButton from "../shared/buttons/CartButton";
+import MenuButton from "../shared/buttons/MenuButton";
 
 const Navbar = () => {
   const { navigate } = useNavigation();

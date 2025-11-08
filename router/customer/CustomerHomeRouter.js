@@ -1,16 +1,16 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { PATHS } from "./paths";
-// import PersonalInfoScreen from "../src/screens/customer/settings/PersonalInfoScreen";
-import PersonalInfoScreen from "../src/screens/customer/settings/PersonalInfoScreen";
-import PaymentScreen from "../src/screens/customer/orders/PaymentScreen";
-import OrderTrackingScreen from "../src/screens/customer/orders/OrderTrackingScreen";
-import MealScreen from "../src/screens/customer/home/MealScreen";
-import CartScreen from "../src/screens/customer/cart/CartScreen";
+import { PATHS } from "../paths";
+import PersonalInfoScreen from "../../src/screens/customer/settings/PersonalInfoScreen";
+import PaymentScreen from "../../src/screens/customer/orders/PaymentScreen";
+import OrderTrackingScreen from "../../src/screens/customer/orders/OrderTrackingScreen";
+import MealScreen from "../../src/screens/customer/home/MealScreen";
+import CartScreen from "../../src/screens/customer/cart/CartScreen";
 import CustomerMainRouter from "./CustomerMainRouter";
+import CookerProfileScreen from "../../src/screens/customer/home/CookerProfileScreen";
 const Stack = createNativeStackNavigator();
 const { Navigator, Screen } = Stack;
 
-const CustomerRouter = () => {
+const CustomerHomeRouter = () => {
   return (
     <Navigator
       initialRouteName={PATHS.CUSTOMER_MAIN_ROUTER}
@@ -23,6 +23,10 @@ const CustomerRouter = () => {
         name={PATHS.CUSTOMER_MAIN_ROUTER}
         component={CustomerMainRouter}
         // options={{ gestureEnabled: false }}
+      />
+      <Screen
+        name={PATHS.COOKER_PROFILE_SCREEN}
+        component={CookerProfileScreen}
       />
       <Screen
         name={PATHS.PERSONEL_INFO_SCREEN}
@@ -55,4 +59,4 @@ const CustomerRouter = () => {
   );
 };
 
-export default CustomerRouter;
+export default CustomerHomeRouter;

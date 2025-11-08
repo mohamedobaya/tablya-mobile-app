@@ -3,8 +3,8 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { PATHS } from "../router/paths";
 import { NavigationContainer } from "@react-navigation/native";
 import StartRouter from "./StartRouter";
-import CustomerRouter from "./CustomerRouter";
-import DeliveryRouter from "./DeliveryRouter";
+import CustomerHomeRouter from "./customer/CustomerHomeRouter";
+import DeliveryRouter from "./delivery/DeliveryRouter";
 
 const Stack = createNativeStackNavigator();
 const { Navigator, Screen } = Stack;
@@ -18,7 +18,7 @@ const Router = () => {
   // Determine initial route based on role
   let initialRouteName = PATHS.MAIN_ROUTER;
   if (userRole === "customer") {
-    initialRouteName = PATHS.CUSTOMER_ROUTER;
+    initialRouteName = PATHS.CUSTOMER_HOME_ROUTER;
   } else if (userRole === "delivery") {
     initialRouteName = PATHS.DELIVERY_ROUTER;
   }
@@ -37,8 +37,8 @@ const Router = () => {
           options={{ gestureEnabled: false }}
         />
         <Screen
-          name={PATHS.CUSTOMER_ROUTER}
-          component={CustomerRouter}
+          name={PATHS.CUSTOMER_HOME_ROUTER}
+          component={CustomerHomeRouter}
           options={{ gestureEnabled: false }}
         />
         <Screen

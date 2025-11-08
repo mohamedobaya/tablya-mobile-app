@@ -4,7 +4,6 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import MaskedView from "@react-native-masked-view/masked-view";
 import { LinearGradient } from "expo-linear-gradient";
 import { getStartStyle } from "../../assets/styles/startStyle";
-import ThemeButton from "../shared/ThemeButton";
 import AppText from "../shared/AppText";
 import { CaretDoubleRightIcon } from "phosphor-react-native";
 import { useNavigation } from "@react-navigation/native";

@@ -2,7 +2,7 @@ export const PATHS = {
   // Routers
   MAIN_ROUTER: "MainRouter",
   CUSTOMER_MAIN_ROUTER: "CustomerMainRouter",
-  CUSTOMER_ROUTER: "CustomerRouter",
+  CUSTOMER_HOME_ROUTER: "CustomerHomeRouter",
   DELIVERY_ROUTER: "DeliveryRouter",
 
   // Start Screens
@@ -12,6 +12,7 @@ export const PATHS = {
 
   // Customer Screens
   CUSTOMER_HOME_SCREEN: "CustomerHomeScreen",
+  COOKER_PROFILE_SCREEN: "ChefProfileScreen",
   PERSONEL_INFO_SCREEN: "PersonalInfoScreen", // small spelling fix
   PAYMENT_METHODS_SCREEN: "PaymentMethodsScreen",
   ORDER_SCREEN: "OrderScreen",

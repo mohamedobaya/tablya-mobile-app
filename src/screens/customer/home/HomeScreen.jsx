@@ -13,8 +13,6 @@ const HomeScreen = () => {
   // const { data: cookers, isLoading, error } = useGetAllCookersQuery();
   const { data: topCookers, isLoading, error } = useGetTopCookersQuery();
 
-  if (!isLoading) console.log(topCookers[1]);
-
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
       <Navbar />

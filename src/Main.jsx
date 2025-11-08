@@ -3,6 +3,7 @@ import Router from "../router/Router";
 import { useEffect } from "react";
 import { loadTheme } from "../lib/redux/features/themeSlice";
 import { loadUserFromStorage } from "../lib/redux/features/auth/loginSlice";
+import { StatusBar } from "react-native";
 
 const Main = () => {
   const dispatch = useDispatch();
@@ -23,7 +24,12 @@ const Main = () => {
     return null;
   }
 
-  return <Router />;
+  return (
+    <>
+      <Router />
+      <StatusBar />
+    </>
+  );
 };
 
 export default Main;
