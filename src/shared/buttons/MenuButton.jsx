@@ -234,7 +234,7 @@ const styles = StyleSheet.create({
   menuDropdown: {
     width: 238,
     backgroundColor: colors.dark.bgFixed,
-    borderRadius: 8,
+    borderRadius: 16,
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.25,

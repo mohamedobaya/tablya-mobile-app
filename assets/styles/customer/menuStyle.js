@@ -11,5 +11,23 @@ export const getMenuStyle = (theme) => {
       paddingHorizontal: 16,
       marginVertical: 10,
     },
+    header: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      marginVertical: 10,
+      paddingBottom: 16,
+    },
+    title: {
+      fontSize: 24,
+      fontWeight: 700,
+      color: theme.textMain,
+    },
+    itemCard: {
+      backgroundColor: theme.bgFourth,
+      paddingVertical: 16,
+      paddingHorizontal: 16,
+      borderRadius: 16,
+    },
   });
 };
