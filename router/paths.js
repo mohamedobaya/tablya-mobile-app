@@ -12,6 +12,7 @@ export const PATHS = {
 
   // Customer Screens
   CUSTOMER_HOME_SCREEN: "CustomerHomeScreen",
+  ALL_COOKER_SCREEN: "AllCookersScreen",
   COOKER_PROFILE_SCREEN: "ChefProfileScreen",
   PERSONEL_INFO_SCREEN: "PersonalInfoScreen", // small spelling fix
   PAYMENT_METHODS_SCREEN: "PaymentMethodsScreen",

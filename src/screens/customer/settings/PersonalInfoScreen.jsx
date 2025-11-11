@@ -67,7 +67,7 @@ const PersonalInfoScreen = () => {
   }, [user, reset]);
 
   const onSubmit = (data) => {
-    console.log("Form submitted with data:", data);
+    // console.log("Form submitted with data:", data);
 
     // TODO: Add your API call here to update user data
 

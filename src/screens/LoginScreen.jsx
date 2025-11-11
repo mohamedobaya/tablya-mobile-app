@@ -19,6 +19,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { PATHS } from "../../router/paths";
 import { loginUser } from "../../lib/redux/features/auth/loginSlice";
 import { loginSchema } from "../../lib/validation/loginValidation";
+import Loading from "../shared/Loading";
 
 const LoginScreen = () => {
   // navigation
@@ -52,10 +53,10 @@ const LoginScreen = () => {
         password: data.password,
       };
 
-      console.log("Attempting login with:", credentials);
+      // console.log("Attempting login with:", credentials);
       // Dispatch async thunk for login
       const resultAction = await dispatch(loginUser(credentials));
-      console.log("Login result:", resultAction);
+      // console.log("Login result:", resultAction);
 
       if (resultAction.error) {
         console.log("Login error:", resultAction.error);
@@ -68,7 +69,7 @@ const LoginScreen = () => {
       }
 
       const role = resultAction.payload?.user?.user_metadata?.role;
-      console.log("User role:", role);
+      // console.log("User role:", role);
 
       // Check if login was successful
       if (loginUser.fulfilled.match(resultAction)) {
@@ -103,6 +104,8 @@ const LoginScreen = () => {
     }
   };
 
+  // if (loading) return <Loading visible={loading} />;
+
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgThird }}>
       <KeyboardAvoidingView
@@ -110,6 +113,7 @@ const LoginScreen = () => {
         style={{ flex: 1 }}
       >
         <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
+          {loading && <Loading visible={loading} />}
           <View style={formStyle.container}>
             {/* <ThemeButton /> */}
             <AppText style={formStyle.title}>Login</AppText>

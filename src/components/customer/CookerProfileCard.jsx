@@ -15,16 +15,18 @@ const CookerProfileCard = ({ cooker }) => {
     <View style={style.card}>
       <View style={style.cookerProfile}>
         <View style={style.header}>
-          <Image
-            source={{ uri: cooker.users?.avatar_url }}
-            style={style.cookerImg}
-          />
-          <View style={{ gap: 10 }}>
-            <AppText style={style.cookerName}>{cooker.users?.name}</AppText>
-            <AvailableBill isAvailable={cooker.is_available} />
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 20 }}>
+            <Image
+              source={{ uri: cooker.users?.avatar_url }}
+              style={style.cookerImg}
+            />
+            <View style={{ gap: 10 }}>
+              <AppText style={style.cookerName}>{cooker.users?.name}</AppText>
+              <AvailableBill isAvailable={cooker.is_available} />
+            </View>
           </View>
           <View style={{ alignSelf: "flex-start" }}>
-            <LikeBtn />
+            <LikeBtn cookerID={cooker.user_id} />
           </View>
         </View>
       </View>
@@ -35,14 +37,14 @@ const CookerProfileCard = ({ cooker }) => {
             {`${cooker.avg_rating} (${cooker.total_reviews} Reviews)`}
           </AppText>
         </View>
-        <View style={style.subItem}>
+        {/* <View style={style.subItem}>
           <PhoneIcon size={16} weight="fill" color={theme.mainFixed} />
           <AppText style={style.subTxt}> {`${cooker.users?.phone}`}</AppText>
-        </View>
-        <View style={style.subItem}>
+        </View> */}
+        {/* <View style={style.subItem}>
           <AtIcon size={16} weight="fill" color={theme.mainFixed} />
           <AppText style={style.subTxt}>{`${cooker.users?.email}`}</AppText>
-        </View>
+        </View> */}
         <View style={style.subItem}>
           <ClockIcon size={16} weight="fill" color={theme.mainFixed} />
           <AppText style={style.subTxt}>

@@ -1,0 +1,4323 @@
+[{
+  "version": "1.0",
+  "image": {
+    "name": "/var/www/imageconvert_usr/data/www/imageconvert.org/image/public/uploadt/tablya_loading.gif",
+    "format": "GIF",
+    "formatDescription": "CompuServe graphics interchange format",
+    "mimeType": "image/gif",
+    "class": "PseudoClass",
+    "geometry": {
+      "width": 1200,
+      "height": 1200,
+      "x": 0,
+      "y": 0
+    },
+    "units": "Undefined",
+    "type": "PaletteAlpha",
+    "endianness": "Undefined",
+    "colorspace": "sRGB",
+    "depth": 8,
+    "baseDepth": 8,
+    "channelDepth": {
+      "alpha": 1,
+      "red": 8,
+      "green": 8,
+      "blue": 8
+    },
+    "pixels": 1440000,
+    "imageStatistics": {
+      "all": {
+        "min": 0,
+        "max": 255,
+        "mean": 45.4699,
+        "standardDeviation": 87.2708,
+        "kurtosis": 1.10331,
+        "skewness": 1.72931,
+        "entropy": 0.444324
+      }
+    },
+    "channelStatistics": {
+      "alpha": {
+        "min": 255,
+        "max": 0,
+        "mean": 184.771,
+        "standardDeviation": 113.914,
+        "kurtosis": -0.988935,
+        "skewness": 1.00552,
+        "entropy": 0.849118
+      },
+      "red": {
+        "min": 0,
+        "max": 255,
+        "mean": 55.6869,
+        "standardDeviation": 100.465,
+        "kurtosis": -0.0768695,
+        "skewness": 1.36211,
+        "entropy": 0.326036
+      },
+      "green": {
+        "min": 0,
+        "max": 247,
+        "mean": 28.8326,
+        "standardDeviation": 68.3755,
+        "kurtosis": 5.40893,
+        "skewness": 2.62611,
+        "entropy": 0.300727
+      },
+      "blue": {
+        "min": 0,
+        "max": 247,
+        "mean": 27.1312,
+        "standardDeviation": 66.3288,
+        "kurtosis": 5.67127,
+        "skewness": 2.69119,
+        "entropy": 0.301414
+      }
+    },
+    "alpha": "#00000000",
+    "colormapEntries": 256,
+    "colormap": [
+        "#FF3129FF","#FFF7F7FF","#291010FF","#E63129FF","#EFE6DEFF",
+      "#D63129FF","#EF3129FF","#F73129FF","#FFF7EFFF","#311010FF",
+      "#DE3129FF","#F7EFE6FF","#3A1010FF","#E6DED6FF","#C52921FF",
+      "#4A1910FF","#311919FF","#BD2921FF","#CE3129FF","#521910FF",
+      "#B52921FF","#311910FF","#631919FF","#AD2921FF","#A52921FF",
+      "#8C2119FF","#421010FF","#6B1919FF","#3A2121FF","#CE2929FF",
+      "#5A1919FF","#7B2119FF","#942121FF","#842119FF","#9C2121FF",
+      "#DED6CEFF","#732119FF","#422929FF","#EFDEDEFF","#F7EFEFFF",
+      "#D6CEC5FF","#4A3131FF","#3A2119FF","#523A3AFF","#EFE6E6FF",
+      "#5A4242FF","#421910FF","#E6D6D6FF","#F7E6E6FF","#CEC5BDFF",
+      "#DECECEFF","#3A1919FF","#634A4AFF","#B5A59CFF","#C5B5ADFF",
+      "#422921FF","#D6C5C5FF","#BDADA5FF","#6B5252FF","#4A3129FF",
+      "#A5948CFF","#AD9C94FF","#CEBDB5FF","#CEBDBDFF","#735A5AFF",
+      "#D6C5BDFF","#C5B5B5FF","#C5BDB5FF","#94847BFF","#9C8C84FF",
+      "#E6DEDEFF","#422121FF","#8C7B73FF","#7B6363FF","#731919FF",
+      "#FFEFEFFF","#BDADADFF","#84736BFF","#7B6B63FF","#BDB5ADFF",
+      "#63524AFF","#DECEC5FF","#A59494FF","#73635AFF","#B5A5A5FF",
+      "#5A1910FF","#846B6BFF","#9C8C8CFF","#4A2929FF","#8C7373FF",
+      "#AD9C9CFF","#948484FF","#523A31FF","#6B5A52FF","#5A423AFF",
+      "#5A4A42FF","#523131FF","#E6D6CEFF","#8C7B7BFF","#947B7BFF",
+      "#634A42FF","#5A3A3AFF","#B5ADA5FF","#847373FF","#52423AFF",
+      "#9C8484FF","#A58C8CFF","#4A3A31FF","#423129FF","#6B524AFF",
+      "#7B635AFF","#7B6B6BFF","#AD9494FF","#735A52FF","#9C2921FF",
+      "#634242FF","#EFDED6FF","#B59C9CFF","#6B4A4AFF","#942119FF",
+      "#3A2921FF","#736363FF","#ADA59CFF","#8C736BFF","#846B63FF",
+      "#BDA5A5FF","#7B5A5AFF","#947B73FF","#735252FF","#9C847BFF",
+      "#A58C84FF","#A59C94FF","#AD948CFF","#6B5A5AFF","#C5ADADFF",
+      "#DED6D6FF","#846363FF","#9C948CFF","#8C6B6BFF","#B59C94FF",
+      "#523129FF","#A58484FF","#4A2921FF","#6B4A42FF","#CEB5B5FF",
+      "#5A3A31FF","#635252FF","#312119FF","#F7E6DEFF","#947373FF",
+      "#7B5A52FF","#9C7B7BFF","#BDA59CFF","#5A4A4AFF","#73524AFF",
+      "#F7F7EFFF","#63423AFF","#633A3AFF","#5A3131FF","#522929FF",
+      "#84635AFF","#8C6B63FF","#FFEFE6FF","#422119FF","#9C7B73FF",
+      "#94736BFF","#6B4242FF","#C5ADA5FF","#7B5252FF","#734A4AFF",
+      "#948C84FF","#524242FF","#D6BDBDFF","#291910FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#00000000"
+    ],
+    "renderingIntent": "Perceptual",
+    "gamma": 0.454545,
+    "chromaticity": {
+      "redPrimary": {
+        "x": 0.64,
+        "y": 0.33
+      },
+      "greenPrimary": {
+        "x": 0.3,
+        "y": 0.6
+      },
+      "bluePrimary": {
+        "x": 0.15,
+        "y": 0.06
+      },
+      "whitePrimary": {
+        "x": 0.3127,
+        "y": 0.329
+      }
+    },
+    "backgroundColor": "#00000000",
+    "borderColor": "#DFDFDFFF",
+    "matteColor": "#BDBDBDFF",
+    "transparentColor": "#00000000",
+    "interlace": "None",
+    "intensity": "Undefined",
+    "compose": "Over",
+    "pageGeometry": {
+      "width": 1200,
+      "height": 1200,
+      "x": 0,
+      "y": 0
+    },
+    "dispose": "Background",
+    "delay": "4x100",
+    "iterations": 0,
+    "scene": 0,
+    "scenes": 23,
+    "compression": "LZW",
+    "orientation": "Undefined",
+    "properties": {
+      "date:create": "2025-11-11T12:13:09+00:00",
+      "date:modify": "2025-11-11T12:13:09+00:00",
+      "signature": "481f5c99ba2f304467405f54be2817e4b057456a8590b755fd4a879cb286d9e9"
+    },
+    "tainted": false,
+    "filesize": "0B",
+    "numberPixels": "1440000",
+    "pixelsPerSecond": "8.71886MB",
+    "userTime": "0.170u",
+    "elapsedTime": "0:01.165",
+    "version": "ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org"
+  }
+}
+,
+{
+  "version": "1.0",
+  "image": {
+    "name": "/var/www/imageconvert_usr/data/www/imageconvert.org/image/public/uploadt/tablya_loading.gif",
+    "format": "GIF",
+    "formatDescription": "CompuServe graphics interchange format",
+    "mimeType": "image/gif",
+    "class": "PseudoClass",
+    "geometry": {
+      "width": 684,
+      "height": 684,
+      "x": 0,
+      "y": 0
+    },
+    "units": "Undefined",
+    "type": "PaletteAlpha",
+    "endianness": "Undefined",
+    "colorspace": "sRGB",
+    "depth": 8,
+    "baseDepth": 8,
+    "channelDepth": {
+      "alpha": 1,
+      "red": 8,
+      "green": 8,
+      "blue": 8
+    },
+    "pixels": 467856,
+    "imageStatistics": {
+      "all": {
+        "min": 0,
+        "max": 255,
+        "mean": 140.173,
+        "standardDeviation": 96.5614,
+        "kurtosis": -1.90322,
+        "skewness": -0.0928043,
+        "entropy": 0.559272
+      }
+    },
+    "channelStatistics": {
+      "alpha": {
+        "min": 255,
+        "max": 0,
+        "mean": 38.4651,
+        "standardDeviation": 91.2636,
+        "kurtosis": 1.80701,
+        "skewness": -1.95115,
+        "entropy": 0.611947
+      },
+      "red": {
+        "min": 0,
+        "max": 255,
+        "mean": 171.768,
+        "standardDeviation": 105.826,
+        "kurtosis": -1.38066,
+        "skewness": -0.711261,
+        "entropy": 0.587414
+      },
+      "green": {
+        "min": 0,
+        "max": 247,
+        "mean": 88.8184,
+        "standardDeviation": 95.2057,
+        "kurtosis": -0.968807,
+        "skewness": 0.911833,
+        "entropy": 0.517797
+      },
+      "blue": {
+        "min": 0,
+        "max": 247,
+        "mean": 83.5712,
+        "standardDeviation": 93.9505,
+        "kurtosis": -0.952145,
+        "skewness": 0.946284,
+        "entropy": 0.51993
+      }
+    },
+    "alpha": "#00000000",
+    "colormapEntries": 256,
+    "colormap": [
+        "#FF3129FF","#FFF7F7FF","#291010FF","#E63129FF","#EFE6DEFF",
+      "#D63129FF","#EF3129FF","#F73129FF","#FFF7EFFF","#311010FF",
+      "#DE3129FF","#F7EFE6FF","#3A1010FF","#E6DED6FF","#C52921FF",
+      "#4A1910FF","#311919FF","#BD2921FF","#CE3129FF","#521910FF",
+      "#B52921FF","#311910FF","#631919FF","#AD2921FF","#A52921FF",
+      "#8C2119FF","#421010FF","#6B1919FF","#3A2121FF","#CE2929FF",
+      "#5A1919FF","#7B2119FF","#942121FF","#842119FF","#9C2121FF",
+      "#DED6CEFF","#732119FF","#422929FF","#EFDEDEFF","#F7EFEFFF",
+      "#D6CEC5FF","#4A3131FF","#3A2119FF","#523A3AFF","#EFE6E6FF",
+      "#5A4242FF","#421910FF","#E6D6D6FF","#F7E6E6FF","#CEC5BDFF",
+      "#DECECEFF","#3A1919FF","#634A4AFF","#B5A59CFF","#C5B5ADFF",
+      "#422921FF","#D6C5C5FF","#BDADA5FF","#6B5252FF","#4A3129FF",
+      "#A5948CFF","#AD9C94FF","#CEBDB5FF","#CEBDBDFF","#735A5AFF",
+      "#D6C5BDFF","#C5B5B5FF","#C5BDB5FF","#94847BFF","#9C8C84FF",
+      "#E6DEDEFF","#422121FF","#8C7B73FF","#7B6363FF","#731919FF",
+      "#FFEFEFFF","#BDADADFF","#84736BFF","#7B6B63FF","#BDB5ADFF",
+      "#63524AFF","#DECEC5FF","#A59494FF","#73635AFF","#B5A5A5FF",
+      "#5A1910FF","#846B6BFF","#9C8C8CFF","#4A2929FF","#8C7373FF",
+      "#AD9C9CFF","#948484FF","#523A31FF","#6B5A52FF","#5A423AFF",
+      "#5A4A42FF","#523131FF","#E6D6CEFF","#8C7B7BFF","#947B7BFF",
+      "#634A42FF","#5A3A3AFF","#B5ADA5FF","#847373FF","#52423AFF",
+      "#9C8484FF","#A58C8CFF","#4A3A31FF","#423129FF","#6B524AFF",
+      "#7B635AFF","#7B6B6BFF","#AD9494FF","#735A52FF","#9C2921FF",
+      "#634242FF","#EFDED6FF","#B59C9CFF","#6B4A4AFF","#942119FF",
+      "#3A2921FF","#736363FF","#ADA59CFF","#8C736BFF","#846B63FF",
+      "#BDA5A5FF","#7B5A5AFF","#947B73FF","#735252FF","#9C847BFF",
+      "#A58C84FF","#A59C94FF","#AD948CFF","#6B5A5AFF","#C5ADADFF",
+      "#DED6D6FF","#846363FF","#9C948CFF","#8C6B6BFF","#B59C94FF",
+      "#523129FF","#A58484FF","#4A2921FF","#6B4A42FF","#CEB5B5FF",
+      "#5A3A31FF","#635252FF","#312119FF","#F7E6DEFF","#947373FF",
+      "#7B5A52FF","#9C7B7BFF","#BDA59CFF","#5A4A4AFF","#73524AFF",
+      "#F7F7EFFF","#63423AFF","#633A3AFF","#5A3131FF","#522929FF",
+      "#84635AFF","#8C6B63FF","#FFEFE6FF","#422119FF","#9C7B73FF",
+      "#94736BFF","#6B4242FF","#C5ADA5FF","#7B5252FF","#734A4AFF",
+      "#948C84FF","#524242FF","#D6BDBDFF","#291910FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#00000000"
+    ],
+    "renderingIntent": "Perceptual",
+    "gamma": 0.454545,
+    "chromaticity": {
+      "redPrimary": {
+        "x": 0.64,
+        "y": 0.33
+      },
+      "greenPrimary": {
+        "x": 0.3,
+        "y": 0.6
+      },
+      "bluePrimary": {
+        "x": 0.15,
+        "y": 0.06
+      },
+      "whitePrimary": {
+        "x": 0.3127,
+        "y": 0.329
+      }
+    },
+    "backgroundColor": "#00000000",
+    "borderColor": "#DFDFDFFF",
+    "matteColor": "#BDBDBDFF",
+    "transparentColor": "#00000000",
+    "interlace": "None",
+    "intensity": "Undefined",
+    "compose": "Over",
+    "pageGeometry": {
+      "width": 1200,
+      "height": 1200,
+      "x": 258,
+      "y": 256
+    },
+    "originGeometry": "+258+256",
+    "dispose": "Background",
+    "delay": "4x100",
+    "iterations": 0,
+    "scene": 1,
+    "scenes": 23,
+    "compression": "LZW",
+    "orientation": "Undefined",
+    "properties": {
+      "date:create": "2025-11-11T12:13:09+00:00",
+      "date:modify": "2025-11-11T12:13:09+00:00",
+      "signature": "e5ce6651be293105a92bba7a3dc1bcc4c74fb1fe02288a47211ca644568e5dd4"
+    },
+    "tainted": false,
+    "filesize": "0B",
+    "numberPixels": "467856",
+    "pixelsPerSecond": "1.93868MB",
+    "userTime": "0.240u",
+    "elapsedTime": "0:01.241",
+    "version": "ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org"
+  }
+}
+,
+{
+  "version": "1.0",
+  "image": {
+    "name": "/var/www/imageconvert_usr/data/www/imageconvert.org/image/public/uploadt/tablya_loading.gif",
+    "format": "GIF",
+    "formatDescription": "CompuServe graphics interchange format",
+    "mimeType": "image/gif",
+    "class": "PseudoClass",
+    "geometry": {
+      "width": 686,
+      "height": 686,
+      "x": 0,
+      "y": 0
+    },
+    "units": "Undefined",
+    "type": "PaletteAlpha",
+    "endianness": "Undefined",
+    "colorspace": "sRGB",
+    "depth": 8,
+    "baseDepth": 8,
+    "channelDepth": {
+      "alpha": 1,
+      "red": 8,
+      "green": 8,
+      "blue": 8
+    },
+    "pixels": 470596,
+    "imageStatistics": {
+      "all": {
+        "min": 0,
+        "max": 255,
+        "mean": 140.256,
+        "standardDeviation": 96.3491,
+        "kurtosis": -1.90309,
+        "skewness": -0.0931252,
+        "entropy": 0.55795
+      }
+    },
+    "channelStatistics": {
+      "alpha": {
+        "min": 255,
+        "max": 0,
+        "mean": 38.2048,
+        "standardDeviation": 91.009,
+        "kurtosis": 1.85076,
+        "skewness": -1.96233,
+        "entropy": 0.609397
+      },
+      "red": {
+        "min": 0,
+        "max": 255,
+        "mean": 172.247,
+        "standardDeviation": 105.661,
+        "kurtosis": -1.36641,
+        "skewness": -0.721131,
+        "entropy": 0.586835
+      },
+      "green": {
+        "min": 0,
+        "max": 247,
+        "mean": 88.6218,
+        "standardDeviation": 94.985,
+        "kurtosis": -0.953552,
+        "skewness": 0.919205,
+        "entropy": 0.516716
+      },
+      "blue": {
+        "min": 0,
+        "max": 247,
+        "mean": 83.3587,
+        "standardDeviation": 93.7417,
+        "kurtosis": -0.936472,
+        "skewness": 0.953899,
+        "entropy": 0.518854
+      }
+    },
+    "alpha": "#00000000",
+    "colormapEntries": 256,
+    "colormap": [
+        "#FF3129FF","#FFF7F7FF","#291010FF","#E63129FF","#EFE6DEFF",
+      "#D63129FF","#EF3129FF","#F73129FF","#FFF7EFFF","#311010FF",
+      "#DE3129FF","#F7EFE6FF","#3A1010FF","#E6DED6FF","#C52921FF",
+      "#4A1910FF","#311919FF","#BD2921FF","#CE3129FF","#521910FF",
+      "#B52921FF","#311910FF","#631919FF","#AD2921FF","#A52921FF",
+      "#8C2119FF","#421010FF","#6B1919FF","#3A2121FF","#CE2929FF",
+      "#5A1919FF","#7B2119FF","#942121FF","#842119FF","#9C2121FF",
+      "#DED6CEFF","#732119FF","#422929FF","#EFDEDEFF","#F7EFEFFF",
+      "#D6CEC5FF","#4A3131FF","#3A2119FF","#523A3AFF","#EFE6E6FF",
+      "#5A4242FF","#421910FF","#E6D6D6FF","#F7E6E6FF","#CEC5BDFF",
+      "#DECECEFF","#3A1919FF","#634A4AFF","#B5A59CFF","#C5B5ADFF",
+      "#422921FF","#D6C5C5FF","#BDADA5FF","#6B5252FF","#4A3129FF",
+      "#A5948CFF","#AD9C94FF","#CEBDB5FF","#CEBDBDFF","#735A5AFF",
+      "#D6C5BDFF","#C5B5B5FF","#C5BDB5FF","#94847BFF","#9C8C84FF",
+      "#E6DEDEFF","#422121FF","#8C7B73FF","#7B6363FF","#731919FF",
+      "#FFEFEFFF","#BDADADFF","#84736BFF","#7B6B63FF","#BDB5ADFF",
+      "#63524AFF","#DECEC5FF","#A59494FF","#73635AFF","#B5A5A5FF",
+      "#5A1910FF","#846B6BFF","#9C8C8CFF","#4A2929FF","#8C7373FF",
+      "#AD9C9CFF","#948484FF","#523A31FF","#6B5A52FF","#5A423AFF",
+      "#5A4A42FF","#523131FF","#E6D6CEFF","#8C7B7BFF","#947B7BFF",
+      "#634A42FF","#5A3A3AFF","#B5ADA5FF","#847373FF","#52423AFF",
+      "#9C8484FF","#A58C8CFF","#4A3A31FF","#423129FF","#6B524AFF",
+      "#7B635AFF","#7B6B6BFF","#AD9494FF","#735A52FF","#9C2921FF",
+      "#634242FF","#EFDED6FF","#B59C9CFF","#6B4A4AFF","#942119FF",
+      "#3A2921FF","#736363FF","#ADA59CFF","#8C736BFF","#846B63FF",
+      "#BDA5A5FF","#7B5A5AFF","#947B73FF","#735252FF","#9C847BFF",
+      "#A58C84FF","#A59C94FF","#AD948CFF","#6B5A5AFF","#C5ADADFF",
+      "#DED6D6FF","#846363FF","#9C948CFF","#8C6B6BFF","#B59C94FF",
+      "#523129FF","#A58484FF","#4A2921FF","#6B4A42FF","#CEB5B5FF",
+      "#5A3A31FF","#635252FF","#312119FF","#F7E6DEFF","#947373FF",
+      "#7B5A52FF","#9C7B7BFF","#BDA59CFF","#5A4A4AFF","#73524AFF",
+      "#F7F7EFFF","#63423AFF","#633A3AFF","#5A3131FF","#522929FF",
+      "#84635AFF","#8C6B63FF","#FFEFE6FF","#422119FF","#9C7B73FF",
+      "#94736BFF","#6B4242FF","#C5ADA5FF","#7B5252FF","#734A4AFF",
+      "#948C84FF","#524242FF","#D6BDBDFF","#291910FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#00000000"
+    ],
+    "renderingIntent": "Perceptual",
+    "gamma": 0.454545,
+    "chromaticity": {
+      "redPrimary": {
+        "x": 0.64,
+        "y": 0.33
+      },
+      "greenPrimary": {
+        "x": 0.3,
+        "y": 0.6
+      },
+      "bluePrimary": {
+        "x": 0.15,
+        "y": 0.06
+      },
+      "whitePrimary": {
+        "x": 0.3127,
+        "y": 0.329
+      }
+    },
+    "backgroundColor": "#00000000",
+    "borderColor": "#DFDFDFFF",
+    "matteColor": "#BDBDBDFF",
+    "transparentColor": "#00000000",
+    "interlace": "None",
+    "intensity": "Undefined",
+    "compose": "Over",
+    "pageGeometry": {
+      "width": 1200,
+      "height": 1200,
+      "x": 257,
+      "y": 255
+    },
+    "originGeometry": "+257+255",
+    "dispose": "Background",
+    "delay": "4x100",
+    "iterations": 0,
+    "scene": 2,
+    "scenes": 23,
+    "compression": "LZW",
+    "orientation": "Undefined",
+    "properties": {
+      "date:create": "2025-11-11T12:13:09+00:00",
+      "date:modify": "2025-11-11T12:13:09+00:00",
+      "signature": "9204a4faae04666cc371a55689c75d020fee63243683b9f698beabfa649a8c8f"
+    },
+    "tainted": false,
+    "filesize": "0B",
+    "numberPixels": "470596",
+    "pixelsPerSecond": "1.75564MB",
+    "userTime": "0.270u",
+    "elapsedTime": "0:01.268",
+    "version": "ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org"
+  }
+}
+,
+{
+  "version": "1.0",
+  "image": {
+    "name": "/var/www/imageconvert_usr/data/www/imageconvert.org/image/public/uploadt/tablya_loading.gif",
+    "format": "GIF",
+    "formatDescription": "CompuServe graphics interchange format",
+    "mimeType": "image/gif",
+    "class": "PseudoClass",
+    "geometry": {
+      "width": 700,
+      "height": 700,
+      "x": 0,
+      "y": 0
+    },
+    "units": "Undefined",
+    "type": "PaletteAlpha",
+    "endianness": "Undefined",
+    "colorspace": "sRGB",
+    "depth": 8,
+    "baseDepth": 8,
+    "channelDepth": {
+      "alpha": 1,
+      "red": 8,
+      "green": 8,
+      "blue": 8
+    },
+    "pixels": 490000,
+    "imageStatistics": {
+      "all": {
+        "min": 0,
+        "max": 255,
+        "mean": 139.449,
+        "standardDeviation": 95.8433,
+        "kurtosis": -1.90528,
+        "skewness": -0.0773653,
+        "entropy": 0.554885
+      }
+    },
+    "channelStatistics": {
+      "alpha": {
+        "min": 255,
+        "max": 0,
+        "mean": 38.7491,
+        "standardDeviation": 91.5398,
+        "kurtosis": 1.75997,
+        "skewness": -1.93906,
+        "entropy": 0.614716
+      },
+      "red": {
+        "min": 0,
+        "max": 255,
+        "mean": 173.254,
+        "standardDeviation": 105.566,
+        "kurtosis": -1.33153,
+        "skewness": -0.746068,
+        "entropy": 0.582341
+      },
+      "green": {
+        "min": 0,
+        "max": 247,
+        "mean": 86.7991,
+        "standardDeviation": 93.7414,
+        "kurtosis": -0.844015,
+        "skewness": 0.970084,
+        "entropy": 0.510388
+      },
+      "blue": {
+        "min": 0,
+        "max": 247,
+        "mean": 81.4909,
+        "standardDeviation": 92.5257,
+        "kurtosis": -0.823019,
+        "skewness": 1.0068,
+        "entropy": 0.512095
+      }
+    },
+    "alpha": "#00000000",
+    "colormapEntries": 256,
+    "colormap": [
+        "#FF3129FF","#FFF7F7FF","#291010FF","#E63129FF","#EFE6DEFF",
+      "#D63129FF","#EF3129FF","#F73129FF","#FFF7EFFF","#311010FF",
+      "#DE3129FF","#F7EFE6FF","#3A1010FF","#E6DED6FF","#C52921FF",
+      "#4A1910FF","#311919FF","#BD2921FF","#CE3129FF","#521910FF",
+      "#B52921FF","#311910FF","#631919FF","#AD2921FF","#A52921FF",
+      "#8C2119FF","#421010FF","#6B1919FF","#3A2121FF","#CE2929FF",
+      "#5A1919FF","#7B2119FF","#942121FF","#842119FF","#9C2121FF",
+      "#DED6CEFF","#732119FF","#422929FF","#EFDEDEFF","#F7EFEFFF",
+      "#D6CEC5FF","#4A3131FF","#3A2119FF","#523A3AFF","#EFE6E6FF",
+      "#5A4242FF","#421910FF","#E6D6D6FF","#F7E6E6FF","#CEC5BDFF",
+      "#DECECEFF","#3A1919FF","#634A4AFF","#B5A59CFF","#C5B5ADFF",
+      "#422921FF","#D6C5C5FF","#BDADA5FF","#6B5252FF","#4A3129FF",
+      "#A5948CFF","#AD9C94FF","#CEBDB5FF","#CEBDBDFF","#735A5AFF",
+      "#D6C5BDFF","#C5B5B5FF","#C5BDB5FF","#94847BFF","#9C8C84FF",
+      "#E6DEDEFF","#422121FF","#8C7B73FF","#7B6363FF","#731919FF",
+      "#FFEFEFFF","#BDADADFF","#84736BFF","#7B6B63FF","#BDB5ADFF",
+      "#63524AFF","#DECEC5FF","#A59494FF","#73635AFF","#B5A5A5FF",
+      "#5A1910FF","#846B6BFF","#9C8C8CFF","#4A2929FF","#8C7373FF",
+      "#AD9C9CFF","#948484FF","#523A31FF","#6B5A52FF","#5A423AFF",
+      "#5A4A42FF","#523131FF","#E6D6CEFF","#8C7B7BFF","#947B7BFF",
+      "#634A42FF","#5A3A3AFF","#B5ADA5FF","#847373FF","#52423AFF",
+      "#9C8484FF","#A58C8CFF","#4A3A31FF","#423129FF","#6B524AFF",
+      "#7B635AFF","#7B6B6BFF","#AD9494FF","#735A52FF","#9C2921FF",
+      "#634242FF","#EFDED6FF","#B59C9CFF","#6B4A4AFF","#942119FF",
+      "#3A2921FF","#736363FF","#ADA59CFF","#8C736BFF","#846B63FF",
+      "#BDA5A5FF","#7B5A5AFF","#947B73FF","#735252FF","#9C847BFF",
+      "#A58C84FF","#A59C94FF","#AD948CFF","#6B5A5AFF","#C5ADADFF",
+      "#DED6D6FF","#846363FF","#9C948CFF","#8C6B6BFF","#B59C94FF",
+      "#523129FF","#A58484FF","#4A2921FF","#6B4A42FF","#CEB5B5FF",
+      "#5A3A31FF","#635252FF","#312119FF","#F7E6DEFF","#947373FF",
+      "#7B5A52FF","#9C7B7BFF","#BDA59CFF","#5A4A4AFF","#73524AFF",
+      "#F7F7EFFF","#63423AFF","#633A3AFF","#5A3131FF","#522929FF",
+      "#84635AFF","#8C6B63FF","#FFEFE6FF","#422119FF","#9C7B73FF",
+      "#94736BFF","#6B4242FF","#C5ADA5FF","#7B5252FF","#734A4AFF",
+      "#948C84FF","#524242FF","#D6BDBDFF","#291910FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#00000000"
+    ],
+    "renderingIntent": "Perceptual",
+    "gamma": 0.454545,
+    "chromaticity": {
+      "redPrimary": {
+        "x": 0.64,
+        "y": 0.33
+      },
+      "greenPrimary": {
+        "x": 0.3,
+        "y": 0.6
+      },
+      "bluePrimary": {
+        "x": 0.15,
+        "y": 0.06
+      },
+      "whitePrimary": {
+        "x": 0.3127,
+        "y": 0.329
+      }
+    },
+    "backgroundColor": "#00000000",
+    "borderColor": "#DFDFDFFF",
+    "matteColor": "#BDBDBDFF",
+    "transparentColor": "#00000000",
+    "interlace": "None",
+    "intensity": "Undefined",
+    "compose": "Over",
+    "pageGeometry": {
+      "width": 1200,
+      "height": 1200,
+      "x": 250,
+      "y": 248
+    },
+    "originGeometry": "+250+248",
+    "dispose": "Background",
+    "delay": "4x100",
+    "iterations": 0,
+    "scene": 3,
+    "scenes": 23,
+    "compression": "LZW",
+    "orientation": "Undefined",
+    "properties": {
+      "date:create": "2025-11-11T12:13:09+00:00",
+      "date:modify": "2025-11-11T12:13:09+00:00",
+      "signature": "a803082aba8f07d9ed8143cd05f25fb069c07394f49d4b089d2cac613d98f30c"
+    },
+    "tainted": false,
+    "filesize": "0B",
+    "numberPixels": "490000",
+    "pixelsPerSecond": "1.66536MB",
+    "userTime": "0.310u",
+    "elapsedTime": "0:01.294",
+    "version": "ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org"
+  }
+}
+,
+{
+  "version": "1.0",
+  "image": {
+    "name": "/var/www/imageconvert_usr/data/www/imageconvert.org/image/public/uploadt/tablya_loading.gif",
+    "format": "GIF",
+    "formatDescription": "CompuServe graphics interchange format",
+    "mimeType": "image/gif",
+    "class": "PseudoClass",
+    "geometry": {
+      "width": 726,
+      "height": 726,
+      "x": 0,
+      "y": 0
+    },
+    "units": "Undefined",
+    "type": "PaletteAlpha",
+    "endianness": "Undefined",
+    "colorspace": "sRGB",
+    "depth": 8,
+    "baseDepth": 8,
+    "channelDepth": {
+      "alpha": 1,
+      "red": 8,
+      "green": 8,
+      "blue": 8
+    },
+    "pixels": 527076,
+    "imageStatistics": {
+      "all": {
+        "min": 0,
+        "max": 255,
+        "mean": 138.905,
+        "standardDeviation": 94.3252,
+        "kurtosis": -1.90677,
+        "skewness": -0.0612606,
+        "entropy": 0.544737
+      }
+    },
+    "channelStatistics": {
+      "alpha": {
+        "min": 255,
+        "max": 0,
+        "mean": 38.2643,
+        "standardDeviation": 91.0673,
+        "kurtosis": 1.8407,
+        "skewness": -1.95977,
+        "entropy": 0.609981
+      },
+      "red": {
+        "min": 0,
+        "max": 255,
+        "mean": 176.352,
+        "standardDeviation": 104.71,
+        "kurtosis": -1.22345,
+        "skewness": -0.816121,
+        "entropy": 0.573298
+      },
+      "green": {
+        "min": 0,
+        "max": 247,
+        "mean": 83.9804,
+        "standardDeviation": 91.3313,
+        "kurtosis": -0.633233,
+        "skewness": 1.06129,
+        "entropy": 0.497223
+      },
+      "blue": {
+        "min": 0,
+        "max": 247,
+        "mean": 78.553,
+        "standardDeviation": 90.1918,
+        "kurtosis": -0.604701,
+        "skewness": 1.10171,
+        "entropy": 0.498448
+      }
+    },
+    "alpha": "#00000000",
+    "colormapEntries": 256,
+    "colormap": [
+        "#FF3129FF","#FFF7F7FF","#291010FF","#E63129FF","#EFE6DEFF",
+      "#D63129FF","#EF3129FF","#F73129FF","#FFF7EFFF","#311010FF",
+      "#DE3129FF","#F7EFE6FF","#3A1010FF","#E6DED6FF","#C52921FF",
+      "#4A1910FF","#311919FF","#BD2921FF","#CE3129FF","#521910FF",
+      "#B52921FF","#311910FF","#631919FF","#AD2921FF","#A52921FF",
+      "#8C2119FF","#421010FF","#6B1919FF","#3A2121FF","#CE2929FF",
+      "#5A1919FF","#7B2119FF","#942121FF","#842119FF","#9C2121FF",
+      "#DED6CEFF","#732119FF","#422929FF","#EFDEDEFF","#F7EFEFFF",
+      "#D6CEC5FF","#4A3131FF","#3A2119FF","#523A3AFF","#EFE6E6FF",
+      "#5A4242FF","#421910FF","#E6D6D6FF","#F7E6E6FF","#CEC5BDFF",
+      "#DECECEFF","#3A1919FF","#634A4AFF","#B5A59CFF","#C5B5ADFF",
+      "#422921FF","#D6C5C5FF","#BDADA5FF","#6B5252FF","#4A3129FF",
+      "#A5948CFF","#AD9C94FF","#CEBDB5FF","#CEBDBDFF","#735A5AFF",
+      "#D6C5BDFF","#C5B5B5FF","#C5BDB5FF","#94847BFF","#9C8C84FF",
+      "#E6DEDEFF","#422121FF","#8C7B73FF","#7B6363FF","#731919FF",
+      "#FFEFEFFF","#BDADADFF","#84736BFF","#7B6B63FF","#BDB5ADFF",
+      "#63524AFF","#DECEC5FF","#A59494FF","#73635AFF","#B5A5A5FF",
+      "#5A1910FF","#846B6BFF","#9C8C8CFF","#4A2929FF","#8C7373FF",
+      "#AD9C9CFF","#948484FF","#523A31FF","#6B5A52FF","#5A423AFF",
+      "#5A4A42FF","#523131FF","#E6D6CEFF","#8C7B7BFF","#947B7BFF",
+      "#634A42FF","#5A3A3AFF","#B5ADA5FF","#847373FF","#52423AFF",
+      "#9C8484FF","#A58C8CFF","#4A3A31FF","#423129FF","#6B524AFF",
+      "#7B635AFF","#7B6B6BFF","#AD9494FF","#735A52FF","#9C2921FF",
+      "#634242FF","#EFDED6FF","#B59C9CFF","#6B4A4AFF","#942119FF",
+      "#3A2921FF","#736363FF","#ADA59CFF","#8C736BFF","#846B63FF",
+      "#BDA5A5FF","#7B5A5AFF","#947B73FF","#735252FF","#9C847BFF",
+      "#A58C84FF","#A59C94FF","#AD948CFF","#6B5A5AFF","#C5ADADFF",
+      "#DED6D6FF","#846363FF","#9C948CFF","#8C6B6BFF","#B59C94FF",
+      "#523129FF","#A58484FF","#4A2921FF","#6B4A42FF","#CEB5B5FF",
+      "#5A3A31FF","#635252FF","#312119FF","#F7E6DEFF","#947373FF",
+      "#7B5A52FF","#9C7B7BFF","#BDA59CFF","#5A4A4AFF","#73524AFF",
+      "#F7F7EFFF","#63423AFF","#633A3AFF","#5A3131FF","#522929FF",
+      "#84635AFF","#8C6B63FF","#FFEFE6FF","#422119FF","#9C7B73FF",
+      "#94736BFF","#6B4242FF","#C5ADA5FF","#7B5252FF","#734A4AFF",
+      "#948C84FF","#524242FF","#D6BDBDFF","#291910FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#00000000"
+    ],
+    "renderingIntent": "Perceptual",
+    "gamma": 0.454545,
+    "chromaticity": {
+      "redPrimary": {
+        "x": 0.64,
+        "y": 0.33
+      },
+      "greenPrimary": {
+        "x": 0.3,
+        "y": 0.6
+      },
+      "bluePrimary": {
+        "x": 0.15,
+        "y": 0.06
+      },
+      "whitePrimary": {
+        "x": 0.3127,
+        "y": 0.329
+      }
+    },
+    "backgroundColor": "#00000000",
+    "borderColor": "#DFDFDFFF",
+    "matteColor": "#BDBDBDFF",
+    "transparentColor": "#00000000",
+    "interlace": "None",
+    "intensity": "Undefined",
+    "compose": "Over",
+    "pageGeometry": {
+      "width": 1200,
+      "height": 1200,
+      "x": 237,
+      "y": 235
+    },
+    "originGeometry": "+237+235",
+    "dispose": "Background",
+    "delay": "4x100",
+    "iterations": 0,
+    "scene": 4,
+    "scenes": 23,
+    "compression": "LZW",
+    "orientation": "Undefined",
+    "properties": {
+      "date:create": "2025-11-11T12:13:09+00:00",
+      "date:modify": "2025-11-11T12:13:09+00:00",
+      "signature": "96682dcddef8e06b6952a16d82681b8c906940bc5642a8b4a2b402c43452997c"
+    },
+    "tainted": false,
+    "filesize": "0B",
+    "numberPixels": "527076",
+    "pixelsPerSecond": "1.62252MB",
+    "userTime": "0.340u",
+    "elapsedTime": "0:01.324",
+    "version": "ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org"
+  }
+}
+,
+{
+  "version": "1.0",
+  "image": {
+    "name": "/var/www/imageconvert_usr/data/www/imageconvert.org/image/public/uploadt/tablya_loading.gif",
+    "format": "GIF",
+    "formatDescription": "CompuServe graphics interchange format",
+    "mimeType": "image/gif",
+    "class": "PseudoClass",
+    "geometry": {
+      "width": 740,
+      "height": 740,
+      "x": 0,
+      "y": 0
+    },
+    "units": "Undefined",
+    "type": "PaletteAlpha",
+    "endianness": "Undefined",
+    "colorspace": "sRGB",
+    "depth": 8,
+    "baseDepth": 8,
+    "channelDepth": {
+      "alpha": 1,
+      "red": 8,
+      "green": 8,
+      "blue": 8
+    },
+    "pixels": 547600,
+    "imageStatistics": {
+      "all": {
+        "min": 0,
+        "max": 255,
+        "mean": 138.291,
+        "standardDeviation": 93.7836,
+        "kurtosis": -1.90776,
+        "skewness": -0.0488142,
+        "entropy": 0.541175
+      }
+    },
+    "channelStatistics": {
+      "alpha": {
+        "min": 255,
+        "max": 0,
+        "mean": 38.6109,
+        "standardDeviation": 91.4056,
+        "kurtosis": 1.78277,
+        "skewness": -1.94493,
+        "entropy": 0.613371
+      },
+      "red": {
+        "min": 0,
+        "max": 255,
+        "mean": 177.316,
+        "standardDeviation": 104.542,
+        "kurtosis": -1.18478,
+        "skewness": -0.840345,
+        "entropy": 0.568609
+      },
+      "green": {
+        "min": 0,
+        "max": 247,
+        "mean": 82.4639,
+        "standardDeviation": 90.1532,
+        "kurtosis": -0.516653,
+        "skewness": 1.10832,
+        "entropy": 0.490965
+      },
+      "blue": {
+        "min": 0,
+        "max": 247,
+        "mean": 76.994,
+        "standardDeviation": 89.0336,
+        "kurtosis": -0.483538,
+        "skewness": 1.15081,
+        "entropy": 0.491756
+      }
+    },
+    "alpha": "#00000000",
+    "colormapEntries": 256,
+    "colormap": [
+        "#FF3129FF","#FFF7F7FF","#291010FF","#E63129FF","#EFE6DEFF",
+      "#D63129FF","#EF3129FF","#F73129FF","#FFF7EFFF","#311010FF",
+      "#DE3129FF","#F7EFE6FF","#3A1010FF","#E6DED6FF","#C52921FF",
+      "#4A1910FF","#311919FF","#BD2921FF","#CE3129FF","#521910FF",
+      "#B52921FF","#311910FF","#631919FF","#AD2921FF","#A52921FF",
+      "#8C2119FF","#421010FF","#6B1919FF","#3A2121FF","#CE2929FF",
+      "#5A1919FF","#7B2119FF","#942121FF","#842119FF","#9C2121FF",
+      "#DED6CEFF","#732119FF","#422929FF","#EFDEDEFF","#F7EFEFFF",
+      "#D6CEC5FF","#4A3131FF","#3A2119FF","#523A3AFF","#EFE6E6FF",
+      "#5A4242FF","#421910FF","#E6D6D6FF","#F7E6E6FF","#CEC5BDFF",
+      "#DECECEFF","#3A1919FF","#634A4AFF","#B5A59CFF","#C5B5ADFF",
+      "#422921FF","#D6C5C5FF","#BDADA5FF","#6B5252FF","#4A3129FF",
+      "#A5948CFF","#AD9C94FF","#CEBDB5FF","#CEBDBDFF","#735A5AFF",
+      "#D6C5BDFF","#C5B5B5FF","#C5BDB5FF","#94847BFF","#9C8C84FF",
+      "#E6DEDEFF","#422121FF","#8C7B73FF","#7B6363FF","#731919FF",
+      "#FFEFEFFF","#BDADADFF","#84736BFF","#7B6B63FF","#BDB5ADFF",
+      "#63524AFF","#DECEC5FF","#A59494FF","#73635AFF","#B5A5A5FF",
+      "#5A1910FF","#846B6BFF","#9C8C8CFF","#4A2929FF","#8C7373FF",
+      "#AD9C9CFF","#948484FF","#523A31FF","#6B5A52FF","#5A423AFF",
+      "#5A4A42FF","#523131FF","#E6D6CEFF","#8C7B7BFF","#947B7BFF",
+      "#634A42FF","#5A3A3AFF","#B5ADA5FF","#847373FF","#52423AFF",
+      "#9C8484FF","#A58C8CFF","#4A3A31FF","#423129FF","#6B524AFF",
+      "#7B635AFF","#7B6B6BFF","#AD9494FF","#735A52FF","#9C2921FF",
+      "#634242FF","#EFDED6FF","#B59C9CFF","#6B4A4AFF","#942119FF",
+      "#3A2921FF","#736363FF","#ADA59CFF","#8C736BFF","#846B63FF",
+      "#BDA5A5FF","#7B5A5AFF","#947B73FF","#735252FF","#9C847BFF",
+      "#A58C84FF","#A59C94FF","#AD948CFF","#6B5A5AFF","#C5ADADFF",
+      "#DED6D6FF","#846363FF","#9C948CFF","#8C6B6BFF","#B59C94FF",
+      "#523129FF","#A58484FF","#4A2921FF","#6B4A42FF","#CEB5B5FF",
+      "#5A3A31FF","#635252FF","#312119FF","#F7E6DEFF","#947373FF",
+      "#7B5A52FF","#9C7B7BFF","#BDA59CFF","#5A4A4AFF","#73524AFF",
+      "#F7F7EFFF","#63423AFF","#633A3AFF","#5A3131FF","#522929FF",
+      "#84635AFF","#8C6B63FF","#FFEFE6FF","#422119FF","#9C7B73FF",
+      "#94736BFF","#6B4242FF","#C5ADA5FF","#7B5252FF","#734A4AFF",
+      "#948C84FF","#524242FF","#D6BDBDFF","#291910FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#00000000"
+    ],
+    "renderingIntent": "Perceptual",
+    "gamma": 0.454545,
+    "chromaticity": {
+      "redPrimary": {
+        "x": 0.64,
+        "y": 0.33
+      },
+      "greenPrimary": {
+        "x": 0.3,
+        "y": 0.6
+      },
+      "bluePrimary": {
+        "x": 0.15,
+        "y": 0.06
+      },
+      "whitePrimary": {
+        "x": 0.3127,
+        "y": 0.329
+      }
+    },
+    "backgroundColor": "#00000000",
+    "borderColor": "#DFDFDFFF",
+    "matteColor": "#BDBDBDFF",
+    "transparentColor": "#00000000",
+    "interlace": "None",
+    "intensity": "Undefined",
+    "compose": "Over",
+    "pageGeometry": {
+      "width": 1200,
+      "height": 1200,
+      "x": 230,
+      "y": 228
+    },
+    "originGeometry": "+230+228",
+    "dispose": "Background",
+    "delay": "4x100",
+    "iterations": 0,
+    "scene": 5,
+    "scenes": 23,
+    "compression": "LZW",
+    "orientation": "Undefined",
+    "properties": {
+      "date:create": "2025-11-11T12:13:09+00:00",
+      "date:modify": "2025-11-11T12:13:09+00:00",
+      "signature": "81b8cf0498f8ad76df8d268837cd4e23ca3668f64aca3b532da337bebf8f78da"
+    },
+    "tainted": false,
+    "filesize": "0B",
+    "numberPixels": "547600",
+    "pixelsPerSecond": "1.54369MB",
+    "userTime": "0.390u",
+    "elapsedTime": "0:01.354",
+    "version": "ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org"
+  }
+}
+,
+{
+  "version": "1.0",
+  "image": {
+    "name": "/var/www/imageconvert_usr/data/www/imageconvert.org/image/public/uploadt/tablya_loading.gif",
+    "format": "GIF",
+    "formatDescription": "CompuServe graphics interchange format",
+    "mimeType": "image/gif",
+    "class": "PseudoClass",
+    "geometry": {
+      "width": 747,
+      "height": 748,
+      "x": 0,
+      "y": 0
+    },
+    "units": "Undefined",
+    "type": "PaletteAlpha",
+    "endianness": "Undefined",
+    "colorspace": "sRGB",
+    "depth": 8,
+    "baseDepth": 8,
+    "channelDepth": {
+      "alpha": 1,
+      "red": 8,
+      "green": 8,
+      "blue": 8
+    },
+    "pixels": 558756,
+    "imageStatistics": {
+      "all": {
+        "min": 0,
+        "max": 255,
+        "mean": 138.183,
+        "standardDeviation": 93.3483,
+        "kurtosis": -1.90792,
+        "skewness": -0.0451262,
+        "entropy": 0.538207
+      }
+    },
+    "channelStatistics": {
+      "alpha": {
+        "min": 255,
+        "max": 0,
+        "mean": 38.4401,
+        "standardDeviation": 91.2393,
+        "kurtosis": 1.81118,
+        "skewness": -1.95222,
+        "entropy": 0.611703
+      },
+      "red": {
+        "min": 0,
+        "max": 255,
+        "mean": 178.15,
+        "standardDeviation": 104.275,
+        "kurtosis": -1.15209,
+        "skewness": -0.859748,
+        "entropy": 0.566028
+      },
+      "green": {
+        "min": 0,
+        "max": 247,
+        "mean": 81.7626,
+        "standardDeviation": 89.4911,
+        "kurtosis": -0.453377,
+        "skewness": 1.13304,
+        "entropy": 0.487134
+      },
+      "blue": {
+        "min": 0,
+        "max": 247,
+        "mean": 76.2599,
+        "standardDeviation": 88.3876,
+        "kurtosis": -0.417888,
+        "skewness": 1.17659,
+        "entropy": 0.487962
+      }
+    },
+    "alpha": "#00000000",
+    "colormapEntries": 256,
+    "colormap": [
+        "#FF3129FF","#FFF7F7FF","#291010FF","#E63129FF","#EFE6DEFF",
+      "#D63129FF","#EF3129FF","#F73129FF","#FFF7EFFF","#311010FF",
+      "#DE3129FF","#F7EFE6FF","#3A1010FF","#E6DED6FF","#C52921FF",
+      "#4A1910FF","#311919FF","#BD2921FF","#CE3129FF","#521910FF",
+      "#B52921FF","#311910FF","#631919FF","#AD2921FF","#A52921FF",
+      "#8C2119FF","#421010FF","#6B1919FF","#3A2121FF","#CE2929FF",
+      "#5A1919FF","#7B2119FF","#942121FF","#842119FF","#9C2121FF",
+      "#DED6CEFF","#732119FF","#422929FF","#EFDEDEFF","#F7EFEFFF",
+      "#D6CEC5FF","#4A3131FF","#3A2119FF","#523A3AFF","#EFE6E6FF",
+      "#5A4242FF","#421910FF","#E6D6D6FF","#F7E6E6FF","#CEC5BDFF",
+      "#DECECEFF","#3A1919FF","#634A4AFF","#B5A59CFF","#C5B5ADFF",
+      "#422921FF","#D6C5C5FF","#BDADA5FF","#6B5252FF","#4A3129FF",
+      "#A5948CFF","#AD9C94FF","#CEBDB5FF","#CEBDBDFF","#735A5AFF",
+      "#D6C5BDFF","#C5B5B5FF","#C5BDB5FF","#94847BFF","#9C8C84FF",
+      "#E6DEDEFF","#422121FF","#8C7B73FF","#7B6363FF","#731919FF",
+      "#FFEFEFFF","#BDADADFF","#84736BFF","#7B6B63FF","#BDB5ADFF",
+      "#63524AFF","#DECEC5FF","#A59494FF","#73635AFF","#B5A5A5FF",
+      "#5A1910FF","#846B6BFF","#9C8C8CFF","#4A2929FF","#8C7373FF",
+      "#AD9C9CFF","#948484FF","#523A31FF","#6B5A52FF","#5A423AFF",
+      "#5A4A42FF","#523131FF","#E6D6CEFF","#8C7B7BFF","#947B7BFF",
+      "#634A42FF","#5A3A3AFF","#B5ADA5FF","#847373FF","#52423AFF",
+      "#9C8484FF","#A58C8CFF","#4A3A31FF","#423129FF","#6B524AFF",
+      "#7B635AFF","#7B6B6BFF","#AD9494FF","#735A52FF","#9C2921FF",
+      "#634242FF","#EFDED6FF","#B59C9CFF","#6B4A4AFF","#942119FF",
+      "#3A2921FF","#736363FF","#ADA59CFF","#8C736BFF","#846B63FF",
+      "#BDA5A5FF","#7B5A5AFF","#947B73FF","#735252FF","#9C847BFF",
+      "#A58C84FF","#A59C94FF","#AD948CFF","#6B5A5AFF","#C5ADADFF",
+      "#DED6D6FF","#846363FF","#9C948CFF","#8C6B6BFF","#B59C94FF",
+      "#523129FF","#A58484FF","#4A2921FF","#6B4A42FF","#CEB5B5FF",
+      "#5A3A31FF","#635252FF","#312119FF","#F7E6DEFF","#947373FF",
+      "#7B5A52FF","#9C7B7BFF","#BDA59CFF","#5A4A4AFF","#73524AFF",
+      "#F7F7EFFF","#63423AFF","#633A3AFF","#5A3131FF","#522929FF",
+      "#84635AFF","#8C6B63FF","#FFEFE6FF","#422119FF","#9C7B73FF",
+      "#94736BFF","#6B4242FF","#C5ADA5FF","#7B5252FF","#734A4AFF",
+      "#948C84FF","#524242FF","#D6BDBDFF","#291910FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#00000000"
+    ],
+    "renderingIntent": "Perceptual",
+    "gamma": 0.454545,
+    "chromaticity": {
+      "redPrimary": {
+        "x": 0.64,
+        "y": 0.33
+      },
+      "greenPrimary": {
+        "x": 0.3,
+        "y": 0.6
+      },
+      "bluePrimary": {
+        "x": 0.15,
+        "y": 0.06
+      },
+      "whitePrimary": {
+        "x": 0.3127,
+        "y": 0.329
+      }
+    },
+    "backgroundColor": "#00000000",
+    "borderColor": "#DFDFDFFF",
+    "matteColor": "#BDBDBDFF",
+    "transparentColor": "#00000000",
+    "interlace": "None",
+    "intensity": "Undefined",
+    "compose": "Over",
+    "pageGeometry": {
+      "width": 1200,
+      "height": 1200,
+      "x": 226,
+      "y": 224
+    },
+    "originGeometry": "+226+224",
+    "dispose": "Background",
+    "delay": "4x100",
+    "iterations": 0,
+    "scene": 6,
+    "scenes": 23,
+    "compression": "LZW",
+    "orientation": "Undefined",
+    "properties": {
+      "date:create": "2025-11-11T12:13:09+00:00",
+      "date:modify": "2025-11-11T12:13:09+00:00",
+      "signature": "e086d9e273f646b61eca99bfb6a954d7bb04f702461e2883b80280ae0b0f6d02"
+    },
+    "tainted": false,
+    "filesize": "0B",
+    "numberPixels": "558756",
+    "pixelsPerSecond": "1.45467MB",
+    "userTime": "0.420u",
+    "elapsedTime": "0:01.384",
+    "version": "ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org"
+  }
+}
+,
+{
+  "version": "1.0",
+  "image": {
+    "name": "/var/www/imageconvert_usr/data/www/imageconvert.org/image/public/uploadt/tablya_loading.gif",
+    "format": "GIF",
+    "formatDescription": "CompuServe graphics interchange format",
+    "mimeType": "image/gif",
+    "class": "PseudoClass",
+    "geometry": {
+      "width": 750,
+      "height": 750,
+      "x": 0,
+      "y": 0
+    },
+    "units": "Undefined",
+    "type": "PaletteAlpha",
+    "endianness": "Undefined",
+    "colorspace": "sRGB",
+    "depth": 8,
+    "baseDepth": 8,
+    "channelDepth": {
+      "alpha": 1,
+      "red": 8,
+      "green": 8,
+      "blue": 8
+    },
+    "pixels": 562500,
+    "imageStatistics": {
+      "all": {
+        "min": 0,
+        "max": 255,
+        "mean": 138.045,
+        "standardDeviation": 93.2781,
+        "kurtosis": -1.90813,
+        "skewness": -0.0425598,
+        "entropy": 0.537646
+      }
+    },
+    "channelStatistics": {
+      "alpha": {
+        "min": 255,
+        "max": 0,
+        "mean": 38.5565,
+        "standardDeviation": 91.3527,
+        "kurtosis": 1.7918,
+        "skewness": -1.94725,
+        "entropy": 0.61284
+      },
+      "red": {
+        "min": 0,
+        "max": 255,
+        "mean": 178.26,
+        "standardDeviation": 104.275,
+        "kurtosis": -1.14728,
+        "skewness": -0.862805,
+        "entropy": 0.565084
+      },
+      "green": {
+        "min": 0,
+        "max": 247,
+        "mean": 81.4908,
+        "standardDeviation": 89.2938,
+        "kurtosis": -0.431795,
+        "skewness": 1.14138,
+        "entropy": 0.486506
+      },
+      "blue": {
+        "min": 0,
+        "max": 247,
+        "mean": 75.9851,
+        "standardDeviation": 88.1911,
+        "kurtosis": -0.395454,
+        "skewness": 1.18526,
+        "entropy": 0.486155
+      }
+    },
+    "alpha": "#00000000",
+    "colormapEntries": 256,
+    "colormap": [
+        "#FF3129FF","#FFF7F7FF","#291010FF","#E63129FF","#EFE6DEFF",
+      "#D63129FF","#EF3129FF","#F73129FF","#FFF7EFFF","#311010FF",
+      "#DE3129FF","#F7EFE6FF","#3A1010FF","#E6DED6FF","#C52921FF",
+      "#4A1910FF","#311919FF","#BD2921FF","#CE3129FF","#521910FF",
+      "#B52921FF","#311910FF","#631919FF","#AD2921FF","#A52921FF",
+      "#8C2119FF","#421010FF","#6B1919FF","#3A2121FF","#CE2929FF",
+      "#5A1919FF","#7B2119FF","#942121FF","#842119FF","#9C2121FF",
+      "#DED6CEFF","#732119FF","#422929FF","#EFDEDEFF","#F7EFEFFF",
+      "#D6CEC5FF","#4A3131FF","#3A2119FF","#523A3AFF","#EFE6E6FF",
+      "#5A4242FF","#421910FF","#E6D6D6FF","#F7E6E6FF","#CEC5BDFF",
+      "#DECECEFF","#3A1919FF","#634A4AFF","#B5A59CFF","#C5B5ADFF",
+      "#422921FF","#D6C5C5FF","#BDADA5FF","#6B5252FF","#4A3129FF",
+      "#A5948CFF","#AD9C94FF","#CEBDB5FF","#CEBDBDFF","#735A5AFF",
+      "#D6C5BDFF","#C5B5B5FF","#C5BDB5FF","#94847BFF","#9C8C84FF",
+      "#E6DEDEFF","#422121FF","#8C7B73FF","#7B6363FF","#731919FF",
+      "#FFEFEFFF","#BDADADFF","#84736BFF","#7B6B63FF","#BDB5ADFF",
+      "#63524AFF","#DECEC5FF","#A59494FF","#73635AFF","#B5A5A5FF",
+      "#5A1910FF","#846B6BFF","#9C8C8CFF","#4A2929FF","#8C7373FF",
+      "#AD9C9CFF","#948484FF","#523A31FF","#6B5A52FF","#5A423AFF",
+      "#5A4A42FF","#523131FF","#E6D6CEFF","#8C7B7BFF","#947B7BFF",
+      "#634A42FF","#5A3A3AFF","#B5ADA5FF","#847373FF","#52423AFF",
+      "#9C8484FF","#A58C8CFF","#4A3A31FF","#423129FF","#6B524AFF",
+      "#7B635AFF","#7B6B6BFF","#AD9494FF","#735A52FF","#9C2921FF",
+      "#634242FF","#EFDED6FF","#B59C9CFF","#6B4A4AFF","#942119FF",
+      "#3A2921FF","#736363FF","#ADA59CFF","#8C736BFF","#846B63FF",
+      "#BDA5A5FF","#7B5A5AFF","#947B73FF","#735252FF","#9C847BFF",
+      "#A58C84FF","#A59C94FF","#AD948CFF","#6B5A5AFF","#C5ADADFF",
+      "#DED6D6FF","#846363FF","#9C948CFF","#8C6B6BFF","#B59C94FF",
+      "#523129FF","#A58484FF","#4A2921FF","#6B4A42FF","#CEB5B5FF",
+      "#5A3A31FF","#635252FF","#312119FF","#F7E6DEFF","#947373FF",
+      "#7B5A52FF","#9C7B7BFF","#BDA59CFF","#5A4A4AFF","#73524AFF",
+      "#F7F7EFFF","#63423AFF","#633A3AFF","#5A3131FF","#522929FF",
+      "#84635AFF","#8C6B63FF","#FFEFE6FF","#422119FF","#9C7B73FF",
+      "#94736BFF","#6B4242FF","#C5ADA5FF","#7B5252FF","#734A4AFF",
+      "#948C84FF","#524242FF","#D6BDBDFF","#291910FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#00000000"
+    ],
+    "renderingIntent": "Perceptual",
+    "gamma": 0.454545,
+    "chromaticity": {
+      "redPrimary": {
+        "x": 0.64,
+        "y": 0.33
+      },
+      "greenPrimary": {
+        "x": 0.3,
+        "y": 0.6
+      },
+      "bluePrimary": {
+        "x": 0.15,
+        "y": 0.06
+      },
+      "whitePrimary": {
+        "x": 0.3127,
+        "y": 0.329
+      }
+    },
+    "backgroundColor": "#00000000",
+    "borderColor": "#DFDFDFFF",
+    "matteColor": "#BDBDBDFF",
+    "transparentColor": "#00000000",
+    "interlace": "None",
+    "intensity": "Undefined",
+    "compose": "Over",
+    "pageGeometry": {
+      "width": 1200,
+      "height": 1200,
+      "x": 225,
+      "y": 223
+    },
+    "originGeometry": "+225+223",
+    "dispose": "Background",
+    "delay": "4x100",
+    "iterations": 0,
+    "scene": 7,
+    "scenes": 23,
+    "compression": "LZW",
+    "orientation": "Undefined",
+    "properties": {
+      "date:create": "2025-11-11T12:13:09+00:00",
+      "date:modify": "2025-11-11T12:13:09+00:00",
+      "signature": "ac3d9bc3c4d5d29c5e162c634402c6599d501359b3ff4f697d93f5b85042a01d"
+    },
+    "tainted": false,
+    "filesize": "0B",
+    "numberPixels": "562500",
+    "pixelsPerSecond": "1.36565MB",
+    "userTime": "0.470u",
+    "elapsedTime": "0:01.411",
+    "version": "ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org"
+  }
+}
+,
+{
+  "version": "1.0",
+  "image": {
+    "name": "/var/www/imageconvert_usr/data/www/imageconvert.org/image/public/uploadt/tablya_loading.gif",
+    "format": "GIF",
+    "formatDescription": "CompuServe graphics interchange format",
+    "mimeType": "image/gif",
+    "class": "PseudoClass",
+    "geometry": {
+      "width": 751,
+      "height": 751,
+      "x": 0,
+      "y": 0
+    },
+    "units": "Undefined",
+    "type": "PaletteAlpha",
+    "endianness": "Undefined",
+    "colorspace": "sRGB",
+    "depth": 8,
+    "baseDepth": 8,
+    "channelDepth": {
+      "alpha": 1,
+      "red": 8,
+      "green": 8,
+      "blue": 8
+    },
+    "pixels": 564001,
+    "imageStatistics": {
+      "all": {
+        "min": 0,
+        "max": 255,
+        "mean": 138.136,
+        "standardDeviation": 93.144,
+        "kurtosis": -1.90808,
+        "skewness": -0.0434336,
+        "entropy": 0.53691
+      }
+    },
+    "channelStatistics": {
+      "alpha": {
+        "min": 255,
+        "max": 0,
+        "mean": 38.3521,
+        "standardDeviation": 91.1533,
+        "kurtosis": 1.82592,
+        "skewness": -1.956,
+        "entropy": 0.610842
+      },
+      "red": {
+        "min": 0,
+        "max": 255,
+        "mean": 178.544,
+        "standardDeviation": 104.147,
+        "kurtosis": -1.13642,
+        "skewness": -0.868934,
+        "entropy": 0.564743
+      },
+      "green": {
+        "min": 0,
+        "max": 247,
+        "mean": 81.4359,
+        "standardDeviation": 89.1839,
+        "kurtosis": -0.423055,
+        "skewness": 1.14483,
+        "entropy": 0.485997
+      },
+      "blue": {
+        "min": 0,
+        "max": 247,
+        "mean": 75.918,
+        "standardDeviation": 88.0916,
+        "kurtosis": -0.386429,
+        "skewness": 1.18884,
+        "entropy": 0.486057
+      }
+    },
+    "alpha": "#00000000",
+    "colormapEntries": 256,
+    "colormap": [
+        "#FF3129FF","#FFF7F7FF","#291010FF","#E63129FF","#EFE6DEFF",
+      "#D63129FF","#EF3129FF","#F73129FF","#FFF7EFFF","#311010FF",
+      "#DE3129FF","#F7EFE6FF","#3A1010FF","#E6DED6FF","#C52921FF",
+      "#4A1910FF","#311919FF","#BD2921FF","#CE3129FF","#521910FF",
+      "#B52921FF","#311910FF","#631919FF","#AD2921FF","#A52921FF",
+      "#8C2119FF","#421010FF","#6B1919FF","#3A2121FF","#CE2929FF",
+      "#5A1919FF","#7B2119FF","#942121FF","#842119FF","#9C2121FF",
+      "#DED6CEFF","#732119FF","#422929FF","#EFDEDEFF","#F7EFEFFF",
+      "#D6CEC5FF","#4A3131FF","#3A2119FF","#523A3AFF","#EFE6E6FF",
+      "#5A4242FF","#421910FF","#E6D6D6FF","#F7E6E6FF","#CEC5BDFF",
+      "#DECECEFF","#3A1919FF","#634A4AFF","#B5A59CFF","#C5B5ADFF",
+      "#422921FF","#D6C5C5FF","#BDADA5FF","#6B5252FF","#4A3129FF",
+      "#A5948CFF","#AD9C94FF","#CEBDB5FF","#CEBDBDFF","#735A5AFF",
+      "#D6C5BDFF","#C5B5B5FF","#C5BDB5FF","#94847BFF","#9C8C84FF",
+      "#E6DEDEFF","#422121FF","#8C7B73FF","#7B6363FF","#731919FF",
+      "#FFEFEFFF","#BDADADFF","#84736BFF","#7B6B63FF","#BDB5ADFF",
+      "#63524AFF","#DECEC5FF","#A59494FF","#73635AFF","#B5A5A5FF",
+      "#5A1910FF","#846B6BFF","#9C8C8CFF","#4A2929FF","#8C7373FF",
+      "#AD9C9CFF","#948484FF","#523A31FF","#6B5A52FF","#5A423AFF",
+      "#5A4A42FF","#523131FF","#E6D6CEFF","#8C7B7BFF","#947B7BFF",
+      "#634A42FF","#5A3A3AFF","#B5ADA5FF","#847373FF","#52423AFF",
+      "#9C8484FF","#A58C8CFF","#4A3A31FF","#423129FF","#6B524AFF",
+      "#7B635AFF","#7B6B6BFF","#AD9494FF","#735A52FF","#9C2921FF",
+      "#634242FF","#EFDED6FF","#B59C9CFF","#6B4A4AFF","#942119FF",
+      "#3A2921FF","#736363FF","#ADA59CFF","#8C736BFF","#846B63FF",
+      "#BDA5A5FF","#7B5A5AFF","#947B73FF","#735252FF","#9C847BFF",
+      "#A58C84FF","#A59C94FF","#AD948CFF","#6B5A5AFF","#C5ADADFF",
+      "#DED6D6FF","#846363FF","#9C948CFF","#8C6B6BFF","#B59C94FF",
+      "#523129FF","#A58484FF","#4A2921FF","#6B4A42FF","#CEB5B5FF",
+      "#5A3A31FF","#635252FF","#312119FF","#F7E6DEFF","#947373FF",
+      "#7B5A52FF","#9C7B7BFF","#BDA59CFF","#5A4A4AFF","#73524AFF",
+      "#F7F7EFFF","#63423AFF","#633A3AFF","#5A3131FF","#522929FF",
+      "#84635AFF","#8C6B63FF","#FFEFE6FF","#422119FF","#9C7B73FF",
+      "#94736BFF","#6B4242FF","#C5ADA5FF","#7B5252FF","#734A4AFF",
+      "#948C84FF","#524242FF","#D6BDBDFF","#291910FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#00000000"
+    ],
+    "renderingIntent": "Perceptual",
+    "gamma": 0.454545,
+    "chromaticity": {
+      "redPrimary": {
+        "x": 0.64,
+        "y": 0.33
+      },
+      "greenPrimary": {
+        "x": 0.3,
+        "y": 0.6
+      },
+      "bluePrimary": {
+        "x": 0.15,
+        "y": 0.06
+      },
+      "whitePrimary": {
+        "x": 0.3127,
+        "y": 0.329
+      }
+    },
+    "backgroundColor": "#00000000",
+    "borderColor": "#DFDFDFFF",
+    "matteColor": "#BDBDBDFF",
+    "transparentColor": "#00000000",
+    "interlace": "None",
+    "intensity": "Undefined",
+    "compose": "Over",
+    "pageGeometry": {
+      "width": 1200,
+      "height": 1200,
+      "x": 224,
+      "y": 223
+    },
+    "originGeometry": "+224+223",
+    "dispose": "Background",
+    "delay": "4x100",
+    "iterations": 0,
+    "scene": 8,
+    "scenes": 23,
+    "compression": "LZW",
+    "orientation": "Undefined",
+    "properties": {
+      "date:create": "2025-11-11T12:13:09+00:00",
+      "date:modify": "2025-11-11T12:13:09+00:00",
+      "signature": "6285293ed4a11e73da1eb36c62f406bf445ef92d8e554436d46780ab0df15ab9"
+    },
+    "tainted": false,
+    "filesize": "0B",
+    "numberPixels": "564001",
+    "pixelsPerSecond": "1.28079MB",
+    "userTime": "0.490u",
+    "elapsedTime": "0:01.440",
+    "version": "ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org"
+  }
+}
+,
+{
+  "version": "1.0",
+  "image": {
+    "name": "/var/www/imageconvert_usr/data/www/imageconvert.org/image/public/uploadt/tablya_loading.gif",
+    "format": "GIF",
+    "formatDescription": "CompuServe graphics interchange format",
+    "mimeType": "image/gif",
+    "class": "PseudoClass",
+    "geometry": {
+      "width": 751,
+      "height": 752,
+      "x": 0,
+      "y": 0
+    },
+    "units": "Undefined",
+    "type": "PaletteAlpha",
+    "endianness": "Undefined",
+    "colorspace": "sRGB",
+    "depth": 8,
+    "baseDepth": 8,
+    "channelDepth": {
+      "alpha": 1,
+      "red": 8,
+      "green": 8,
+      "blue": 8
+    },
+    "pixels": 564752,
+    "imageStatistics": {
+      "all": {
+        "min": 0,
+        "max": 255,
+        "mean": 137.914,
+        "standardDeviation": 93.2637,
+        "kurtosis": -1.90819,
+        "skewness": -0.040407,
+        "entropy": 0.537185
+      }
+    },
+    "channelStatistics": {
+      "alpha": {
+        "min": 255,
+        "max": 0,
+        "mean": 38.698,
+        "standardDeviation": 91.4903,
+        "kurtosis": 1.76838,
+        "skewness": -1.94123,
+        "entropy": 0.614219
+      },
+      "red": {
+        "min": 0,
+        "max": 255,
+        "mean": 178.241,
+        "standardDeviation": 104.312,
+        "kurtosis": -1.14731,
+        "skewness": -0.862865,
+        "entropy": 0.564717
+      },
+      "green": {
+        "min": 0,
+        "max": 247,
+        "mean": 81.3118,
+        "standardDeviation": 89.1762,
+        "kurtosis": -0.418743,
+        "skewness": 1.14621,
+        "entropy": 0.484047
+      },
+      "blue": {
+        "min": 0,
+        "max": 247,
+        "mean": 75.8006,
+        "standardDeviation": 88.0762,
+        "kurtosis": -0.381574,
+        "skewness": 1.19053,
+        "entropy": 0.485757
+      }
+    },
+    "alpha": "#00000000",
+    "colormapEntries": 256,
+    "colormap": [
+        "#FF3129FF","#FFF7F7FF","#291010FF","#E63129FF","#EFE6DEFF",
+      "#D63129FF","#EF3129FF","#F73129FF","#FFF7EFFF","#311010FF",
+      "#DE3129FF","#F7EFE6FF","#3A1010FF","#E6DED6FF","#C52921FF",
+      "#4A1910FF","#311919FF","#BD2921FF","#CE3129FF","#521910FF",
+      "#B52921FF","#311910FF","#631919FF","#AD2921FF","#A52921FF",
+      "#8C2119FF","#421010FF","#6B1919FF","#3A2121FF","#CE2929FF",
+      "#5A1919FF","#7B2119FF","#942121FF","#842119FF","#9C2121FF",
+      "#DED6CEFF","#732119FF","#422929FF","#EFDEDEFF","#F7EFEFFF",
+      "#D6CEC5FF","#4A3131FF","#3A2119FF","#523A3AFF","#EFE6E6FF",
+      "#5A4242FF","#421910FF","#E6D6D6FF","#F7E6E6FF","#CEC5BDFF",
+      "#DECECEFF","#3A1919FF","#634A4AFF","#B5A59CFF","#C5B5ADFF",
+      "#422921FF","#D6C5C5FF","#BDADA5FF","#6B5252FF","#4A3129FF",
+      "#A5948CFF","#AD9C94FF","#CEBDB5FF","#CEBDBDFF","#735A5AFF",
+      "#D6C5BDFF","#C5B5B5FF","#C5BDB5FF","#94847BFF","#9C8C84FF",
+      "#E6DEDEFF","#422121FF","#8C7B73FF","#7B6363FF","#731919FF",
+      "#FFEFEFFF","#BDADADFF","#84736BFF","#7B6B63FF","#BDB5ADFF",
+      "#63524AFF","#DECEC5FF","#A59494FF","#73635AFF","#B5A5A5FF",
+      "#5A1910FF","#846B6BFF","#9C8C8CFF","#4A2929FF","#8C7373FF",
+      "#AD9C9CFF","#948484FF","#523A31FF","#6B5A52FF","#5A423AFF",
+      "#5A4A42FF","#523131FF","#E6D6CEFF","#8C7B7BFF","#947B7BFF",
+      "#634A42FF","#5A3A3AFF","#B5ADA5FF","#847373FF","#52423AFF",
+      "#9C8484FF","#A58C8CFF","#4A3A31FF","#423129FF","#6B524AFF",
+      "#7B635AFF","#7B6B6BFF","#AD9494FF","#735A52FF","#9C2921FF",
+      "#634242FF","#EFDED6FF","#B59C9CFF","#6B4A4AFF","#942119FF",
+      "#3A2921FF","#736363FF","#ADA59CFF","#8C736BFF","#846B63FF",
+      "#BDA5A5FF","#7B5A5AFF","#947B73FF","#735252FF","#9C847BFF",
+      "#A58C84FF","#A59C94FF","#AD948CFF","#6B5A5AFF","#C5ADADFF",
+      "#DED6D6FF","#846363FF","#9C948CFF","#8C6B6BFF","#B59C94FF",
+      "#523129FF","#A58484FF","#4A2921FF","#6B4A42FF","#CEB5B5FF",
+      "#5A3A31FF","#635252FF","#312119FF","#F7E6DEFF","#947373FF",
+      "#7B5A52FF","#9C7B7BFF","#BDA59CFF","#5A4A4AFF","#73524AFF",
+      "#F7F7EFFF","#63423AFF","#633A3AFF","#5A3131FF","#522929FF",
+      "#84635AFF","#8C6B63FF","#FFEFE6FF","#422119FF","#9C7B73FF",
+      "#94736BFF","#6B4242FF","#C5ADA5FF","#7B5252FF","#734A4AFF",
+      "#948C84FF","#524242FF","#D6BDBDFF","#291910FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#00000000"
+    ],
+    "renderingIntent": "Perceptual",
+    "gamma": 0.454545,
+    "chromaticity": {
+      "redPrimary": {
+        "x": 0.64,
+        "y": 0.33
+      },
+      "greenPrimary": {
+        "x": 0.3,
+        "y": 0.6
+      },
+      "bluePrimary": {
+        "x": 0.15,
+        "y": 0.06
+      },
+      "whitePrimary": {
+        "x": 0.3127,
+        "y": 0.329
+      }
+    },
+    "backgroundColor": "#00000000",
+    "borderColor": "#DFDFDFFF",
+    "matteColor": "#BDBDBDFF",
+    "transparentColor": "#00000000",
+    "interlace": "None",
+    "intensity": "Undefined",
+    "compose": "Over",
+    "pageGeometry": {
+      "width": 1200,
+      "height": 1200,
+      "x": 224,
+      "y": 222
+    },
+    "originGeometry": "+224+222",
+    "dispose": "Background",
+    "delay": "4x100",
+    "iterations": 0,
+    "scene": 9,
+    "scenes": 23,
+    "compression": "LZW",
+    "orientation": "Undefined",
+    "properties": {
+      "date:create": "2025-11-11T12:13:09+00:00",
+      "date:modify": "2025-11-11T12:13:09+00:00",
+      "signature": "6f86e30273cce80baa7c6dd9c432df35cfcdfe927aee4ecab218428b41b5de21"
+    },
+    "tainted": false,
+    "filesize": "0B",
+    "numberPixels": "564752",
+    "pixelsPerSecond": "1.20805MB",
+    "userTime": "0.540u",
+    "elapsedTime": "0:01.467",
+    "version": "ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org"
+  }
+}
+,
+{
+  "version": "1.0",
+  "image": {
+    "name": "/var/www/imageconvert_usr/data/www/imageconvert.org/image/public/uploadt/tablya_loading.gif",
+    "format": "GIF",
+    "formatDescription": "CompuServe graphics interchange format",
+    "mimeType": "image/gif",
+    "class": "PseudoClass",
+    "geometry": {
+      "width": 749,
+      "height": 749,
+      "x": 0,
+      "y": 0
+    },
+    "units": "Undefined",
+    "type": "PaletteAlpha",
+    "endianness": "Undefined",
+    "colorspace": "sRGB",
+    "depth": 8,
+    "baseDepth": 8,
+    "channelDepth": {
+      "alpha": 1,
+      "red": 8,
+      "green": 8,
+      "blue": 8
+    },
+    "pixels": 561001,
+    "imageStatistics": {
+      "all": {
+        "min": 0,
+        "max": 255,
+        "mean": 138.229,
+        "standardDeviation": 93.208,
+        "kurtosis": -1.90788,
+        "skewness": -0.0452526,
+        "entropy": 0.536719
+      }
+    },
+    "channelStatistics": {
+      "alpha": {
+        "min": 255,
+        "max": 0,
+        "mean": 38.2813,
+        "standardDeviation": 91.084,
+        "kurtosis": 1.83784,
+        "skewness": -1.95904,
+        "entropy": 0.610147
+      },
+      "red": {
+        "min": 0,
+        "max": 255,
+        "mean": 178.429,
+        "standardDeviation": 104.158,
+        "kurtosis": -1.14129,
+        "skewness": -0.865868,
+        "entropy": 0.565594
+      },
+      "green": {
+        "min": 0,
+        "max": 247,
+        "mean": 81.6418,
+        "standardDeviation": 89.3421,
+        "kurtosis": -0.440201,
+        "skewness": 1.13814,
+        "entropy": 0.484672
+      },
+      "blue": {
+        "min": 0,
+        "max": 247,
+        "mean": 76.1273,
+        "standardDeviation": 88.2477,
+        "kurtosis": -0.404131,
+        "skewness": 1.182,
+        "entropy": 0.486461
+      }
+    },
+    "alpha": "#00000000",
+    "colormapEntries": 256,
+    "colormap": [
+        "#FF3129FF","#FFF7F7FF","#291010FF","#E63129FF","#EFE6DEFF",
+      "#D63129FF","#EF3129FF","#F73129FF","#FFF7EFFF","#311010FF",
+      "#DE3129FF","#F7EFE6FF","#3A1010FF","#E6DED6FF","#C52921FF",
+      "#4A1910FF","#311919FF","#BD2921FF","#CE3129FF","#521910FF",
+      "#B52921FF","#311910FF","#631919FF","#AD2921FF","#A52921FF",
+      "#8C2119FF","#421010FF","#6B1919FF","#3A2121FF","#CE2929FF",
+      "#5A1919FF","#7B2119FF","#942121FF","#842119FF","#9C2121FF",
+      "#DED6CEFF","#732119FF","#422929FF","#EFDEDEFF","#F7EFEFFF",
+      "#D6CEC5FF","#4A3131FF","#3A2119FF","#523A3AFF","#EFE6E6FF",
+      "#5A4242FF","#421910FF","#E6D6D6FF","#F7E6E6FF","#CEC5BDFF",
+      "#DECECEFF","#3A1919FF","#634A4AFF","#B5A59CFF","#C5B5ADFF",
+      "#422921FF","#D6C5C5FF","#BDADA5FF","#6B5252FF","#4A3129FF",
+      "#A5948CFF","#AD9C94FF","#CEBDB5FF","#CEBDBDFF","#735A5AFF",
+      "#D6C5BDFF","#C5B5B5FF","#C5BDB5FF","#94847BFF","#9C8C84FF",
+      "#E6DEDEFF","#422121FF","#8C7B73FF","#7B6363FF","#731919FF",
+      "#FFEFEFFF","#BDADADFF","#84736BFF","#7B6B63FF","#BDB5ADFF",
+      "#63524AFF","#DECEC5FF","#A59494FF","#73635AFF","#B5A5A5FF",
+      "#5A1910FF","#846B6BFF","#9C8C8CFF","#4A2929FF","#8C7373FF",
+      "#AD9C9CFF","#948484FF","#523A31FF","#6B5A52FF","#5A423AFF",
+      "#5A4A42FF","#523131FF","#E6D6CEFF","#8C7B7BFF","#947B7BFF",
+      "#634A42FF","#5A3A3AFF","#B5ADA5FF","#847373FF","#52423AFF",
+      "#9C8484FF","#A58C8CFF","#4A3A31FF","#423129FF","#6B524AFF",
+      "#7B635AFF","#7B6B6BFF","#AD9494FF","#735A52FF","#9C2921FF",
+      "#634242FF","#EFDED6FF","#B59C9CFF","#6B4A4AFF","#942119FF",
+      "#3A2921FF","#736363FF","#ADA59CFF","#8C736BFF","#846B63FF",
+      "#BDA5A5FF","#7B5A5AFF","#947B73FF","#735252FF","#9C847BFF",
+      "#A58C84FF","#A59C94FF","#AD948CFF","#6B5A5AFF","#C5ADADFF",
+      "#DED6D6FF","#846363FF","#9C948CFF","#8C6B6BFF","#B59C94FF",
+      "#523129FF","#A58484FF","#4A2921FF","#6B4A42FF","#CEB5B5FF",
+      "#5A3A31FF","#635252FF","#312119FF","#F7E6DEFF","#947373FF",
+      "#7B5A52FF","#9C7B7BFF","#BDA59CFF","#5A4A4AFF","#73524AFF",
+      "#F7F7EFFF","#63423AFF","#633A3AFF","#5A3131FF","#522929FF",
+      "#84635AFF","#8C6B63FF","#FFEFE6FF","#422119FF","#9C7B73FF",
+      "#94736BFF","#6B4242FF","#C5ADA5FF","#7B5252FF","#734A4AFF",
+      "#948C84FF","#524242FF","#D6BDBDFF","#291910FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#00000000"
+    ],
+    "renderingIntent": "Perceptual",
+    "gamma": 0.454545,
+    "chromaticity": {
+      "redPrimary": {
+        "x": 0.64,
+        "y": 0.33
+      },
+      "greenPrimary": {
+        "x": 0.3,
+        "y": 0.6
+      },
+      "bluePrimary": {
+        "x": 0.15,
+        "y": 0.06
+      },
+      "whitePrimary": {
+        "x": 0.3127,
+        "y": 0.329
+      }
+    },
+    "backgroundColor": "#00000000",
+    "borderColor": "#DFDFDFFF",
+    "matteColor": "#BDBDBDFF",
+    "transparentColor": "#00000000",
+    "interlace": "None",
+    "intensity": "Undefined",
+    "compose": "Over",
+    "pageGeometry": {
+      "width": 1200,
+      "height": 1200,
+      "x": 225,
+      "y": 224
+    },
+    "originGeometry": "+225+224",
+    "dispose": "Background",
+    "delay": "4x100",
+    "iterations": 0,
+    "scene": 10,
+    "scenes": 23,
+    "compression": "LZW",
+    "orientation": "Undefined",
+    "properties": {
+      "date:create": "2025-11-11T12:13:09+00:00",
+      "date:modify": "2025-11-11T12:13:09+00:00",
+      "signature": "534b0406266ef3c557e7362902535aa798b65c84f6fa3e9a888033ac0d2b0bd4"
+    },
+    "tainted": false,
+    "filesize": "0B",
+    "numberPixels": "561001",
+    "pixelsPerSecond": "1.13431MB",
+    "userTime": "0.570u",
+    "elapsedTime": "0:01.494",
+    "version": "ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org"
+  }
+}
+,
+{
+  "version": "1.0",
+  "image": {
+    "name": "/var/www/imageconvert_usr/data/www/imageconvert.org/image/public/uploadt/tablya_loading.gif",
+    "format": "GIF",
+    "formatDescription": "CompuServe graphics interchange format",
+    "mimeType": "image/gif",
+    "class": "PseudoClass",
+    "geometry": {
+      "width": 738,
+      "height": 738,
+      "x": 0,
+      "y": 0
+    },
+    "units": "Undefined",
+    "type": "PaletteAlpha",
+    "endianness": "Undefined",
+    "colorspace": "sRGB",
+    "depth": 8,
+    "baseDepth": 8,
+    "channelDepth": {
+      "alpha": 1,
+      "red": 8,
+      "green": 8,
+      "blue": 8
+    },
+    "pixels": 544644,
+    "imageStatistics": {
+      "all": {
+        "min": 0,
+        "max": 255,
+        "mean": 138.636,
+        "standardDeviation": 93.6699,
+        "kurtosis": -1.90727,
+        "skewness": -0.0539033,
+        "entropy": 0.54021
+      }
+    },
+    "channelStatistics": {
+      "alpha": {
+        "min": 255,
+        "max": 0,
+        "mean": 38.1214,
+        "standardDeviation": 90.9271,
+        "kurtosis": 1.86491,
+        "skewness": -1.96594,
+        "entropy": 0.608577
+      },
+      "red": {
+        "min": 0,
+        "max": 255,
+        "mean": 177.604,
+        "standardDeviation": 104.344,
+        "kurtosis": -1.17533,
+        "skewness": -0.845408,
+        "entropy": 0.569201
+      },
+      "green": {
+        "min": 0,
+        "max": 247,
+        "mean": 82.7724,
+        "standardDeviation": 90.2591,
+        "kurtosis": -0.53337,
+        "skewness": 1.10175,
+        "entropy": 0.490747
+      },
+      "blue": {
+        "min": 0,
+        "max": 247,
+        "mean": 77.2878,
+        "standardDeviation": 89.1489,
+        "kurtosis": -0.501069,
+        "skewness": 1.14392,
+        "entropy": 0.492314
+      }
+    },
+    "alpha": "#00000000",
+    "colormapEntries": 256,
+    "colormap": [
+        "#FF3129FF","#FFF7F7FF","#291010FF","#E63129FF","#EFE6DEFF",
+      "#D63129FF","#EF3129FF","#F73129FF","#FFF7EFFF","#311010FF",
+      "#DE3129FF","#F7EFE6FF","#3A1010FF","#E6DED6FF","#C52921FF",
+      "#4A1910FF","#311919FF","#BD2921FF","#CE3129FF","#521910FF",
+      "#B52921FF","#311910FF","#631919FF","#AD2921FF","#A52921FF",
+      "#8C2119FF","#421010FF","#6B1919FF","#3A2121FF","#CE2929FF",
+      "#5A1919FF","#7B2119FF","#942121FF","#842119FF","#9C2121FF",
+      "#DED6CEFF","#732119FF","#422929FF","#EFDEDEFF","#F7EFEFFF",
+      "#D6CEC5FF","#4A3131FF","#3A2119FF","#523A3AFF","#EFE6E6FF",
+      "#5A4242FF","#421910FF","#E6D6D6FF","#F7E6E6FF","#CEC5BDFF",
+      "#DECECEFF","#3A1919FF","#634A4AFF","#B5A59CFF","#C5B5ADFF",
+      "#422921FF","#D6C5C5FF","#BDADA5FF","#6B5252FF","#4A3129FF",
+      "#A5948CFF","#AD9C94FF","#CEBDB5FF","#CEBDBDFF","#735A5AFF",
+      "#D6C5BDFF","#C5B5B5FF","#C5BDB5FF","#94847BFF","#9C8C84FF",
+      "#E6DEDEFF","#422121FF","#8C7B73FF","#7B6363FF","#731919FF",
+      "#FFEFEFFF","#BDADADFF","#84736BFF","#7B6B63FF","#BDB5ADFF",
+      "#63524AFF","#DECEC5FF","#A59494FF","#73635AFF","#B5A5A5FF",
+      "#5A1910FF","#846B6BFF","#9C8C8CFF","#4A2929FF","#8C7373FF",
+      "#AD9C9CFF","#948484FF","#523A31FF","#6B5A52FF","#5A423AFF",
+      "#5A4A42FF","#523131FF","#E6D6CEFF","#8C7B7BFF","#947B7BFF",
+      "#634A42FF","#5A3A3AFF","#B5ADA5FF","#847373FF","#52423AFF",
+      "#9C8484FF","#A58C8CFF","#4A3A31FF","#423129FF","#6B524AFF",
+      "#7B635AFF","#7B6B6BFF","#AD9494FF","#735A52FF","#9C2921FF",
+      "#634242FF","#EFDED6FF","#B59C9CFF","#6B4A4AFF","#942119FF",
+      "#3A2921FF","#736363FF","#ADA59CFF","#8C736BFF","#846B63FF",
+      "#BDA5A5FF","#7B5A5AFF","#947B73FF","#735252FF","#9C847BFF",
+      "#A58C84FF","#A59C94FF","#AD948CFF","#6B5A5AFF","#C5ADADFF",
+      "#DED6D6FF","#846363FF","#9C948CFF","#8C6B6BFF","#B59C94FF",
+      "#523129FF","#A58484FF","#4A2921FF","#6B4A42FF","#CEB5B5FF",
+      "#5A3A31FF","#635252FF","#312119FF","#F7E6DEFF","#947373FF",
+      "#7B5A52FF","#9C7B7BFF","#BDA59CFF","#5A4A4AFF","#73524AFF",
+      "#F7F7EFFF","#63423AFF","#633A3AFF","#5A3131FF","#522929FF",
+      "#84635AFF","#8C6B63FF","#FFEFE6FF","#422119FF","#9C7B73FF",
+      "#94736BFF","#6B4242FF","#C5ADA5FF","#7B5252FF","#734A4AFF",
+      "#948C84FF","#524242FF","#D6BDBDFF","#291910FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#00000000"
+    ],
+    "renderingIntent": "Perceptual",
+    "gamma": 0.454545,
+    "chromaticity": {
+      "redPrimary": {
+        "x": 0.64,
+        "y": 0.33
+      },
+      "greenPrimary": {
+        "x": 0.3,
+        "y": 0.6
+      },
+      "bluePrimary": {
+        "x": 0.15,
+        "y": 0.06
+      },
+      "whitePrimary": {
+        "x": 0.3127,
+        "y": 0.329
+      }
+    },
+    "backgroundColor": "#00000000",
+    "borderColor": "#DFDFDFFF",
+    "matteColor": "#BDBDBDFF",
+    "transparentColor": "#00000000",
+    "interlace": "None",
+    "intensity": "Undefined",
+    "compose": "Over",
+    "pageGeometry": {
+      "width": 1200,
+      "height": 1200,
+      "x": 231,
+      "y": 229
+    },
+    "originGeometry": "+231+229",
+    "dispose": "Background",
+    "delay": "4x100",
+    "iterations": 0,
+    "scene": 11,
+    "scenes": 23,
+    "compression": "LZW",
+    "orientation": "Undefined",
+    "properties": {
+      "date:create": "2025-11-11T12:13:09+00:00",
+      "date:modify": "2025-11-11T12:13:09+00:00",
+      "signature": "6831b89e69399c702d1bfe8dc3f5e6989dc5c545754383ad0c84e14d7d80480b"
+    },
+    "tainted": false,
+    "filesize": "0B",
+    "numberPixels": "544644",
+    "pixelsPerSecond": "1.04253MB",
+    "userTime": "0.600u",
+    "elapsedTime": "0:01.522",
+    "version": "ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org"
+  }
+}
+,
+{
+  "version": "1.0",
+  "image": {
+    "name": "/var/www/imageconvert_usr/data/www/imageconvert.org/image/public/uploadt/tablya_loading.gif",
+    "format": "GIF",
+    "formatDescription": "CompuServe graphics interchange format",
+    "mimeType": "image/gif",
+    "class": "PseudoClass",
+    "geometry": {
+      "width": 709,
+      "height": 710,
+      "x": 0,
+      "y": 0
+    },
+    "units": "Undefined",
+    "type": "PaletteAlpha",
+    "endianness": "Undefined",
+    "colorspace": "sRGB",
+    "depth": 8,
+    "baseDepth": 8,
+    "channelDepth": {
+      "alpha": 1,
+      "red": 8,
+      "green": 8,
+      "blue": 8
+    },
+    "pixels": 503390,
+    "imageStatistics": {
+      "all": {
+        "min": 0,
+        "max": 255,
+        "mean": 139.353,
+        "standardDeviation": 95.2025,
+        "kurtosis": -1.90567,
+        "skewness": -0.0727014,
+        "entropy": 0.550561
+      }
+    },
+    "channelStatistics": {
+      "alpha": {
+        "min": 255,
+        "max": 0,
+        "mean": 38.3804,
+        "standardDeviation": 91.181,
+        "kurtosis": 1.82117,
+        "skewness": -1.95478,
+        "entropy": 0.611119
+      },
+      "red": {
+        "min": 0,
+        "max": 255,
+        "mean": 174.602,
+        "standardDeviation": 105.167,
+        "kurtosis": -1.28672,
+        "skewness": -0.775669,
+        "entropy": 0.579058
+      },
+      "green": {
+        "min": 0,
+        "max": 247,
+        "mean": 85.7753,
+        "standardDeviation": 92.8217,
+        "kurtosis": -0.768113,
+        "skewness": 1.0039,
+        "entropy": 0.505101
+      },
+      "blue": {
+        "min": 0,
+        "max": 247,
+        "mean": 80.4136,
+        "standardDeviation": 91.6402,
+        "kurtosis": -0.744456,
+        "skewness": 1.042,
+        "entropy": 0.506965
+      }
+    },
+    "alpha": "#00000000",
+    "colormapEntries": 256,
+    "colormap": [
+        "#FF3129FF","#FFF7F7FF","#291010FF","#E63129FF","#EFE6DEFF",
+      "#D63129FF","#EF3129FF","#F73129FF","#FFF7EFFF","#311010FF",
+      "#DE3129FF","#F7EFE6FF","#3A1010FF","#E6DED6FF","#C52921FF",
+      "#4A1910FF","#311919FF","#BD2921FF","#CE3129FF","#521910FF",
+      "#B52921FF","#311910FF","#631919FF","#AD2921FF","#A52921FF",
+      "#8C2119FF","#421010FF","#6B1919FF","#3A2121FF","#CE2929FF",
+      "#5A1919FF","#7B2119FF","#942121FF","#842119FF","#9C2121FF",
+      "#DED6CEFF","#732119FF","#422929FF","#EFDEDEFF","#F7EFEFFF",
+      "#D6CEC5FF","#4A3131FF","#3A2119FF","#523A3AFF","#EFE6E6FF",
+      "#5A4242FF","#421910FF","#E6D6D6FF","#F7E6E6FF","#CEC5BDFF",
+      "#DECECEFF","#3A1919FF","#634A4AFF","#B5A59CFF","#C5B5ADFF",
+      "#422921FF","#D6C5C5FF","#BDADA5FF","#6B5252FF","#4A3129FF",
+      "#A5948CFF","#AD9C94FF","#CEBDB5FF","#CEBDBDFF","#735A5AFF",
+      "#D6C5BDFF","#C5B5B5FF","#C5BDB5FF","#94847BFF","#9C8C84FF",
+      "#E6DEDEFF","#422121FF","#8C7B73FF","#7B6363FF","#731919FF",
+      "#FFEFEFFF","#BDADADFF","#84736BFF","#7B6B63FF","#BDB5ADFF",
+      "#63524AFF","#DECEC5FF","#A59494FF","#73635AFF","#B5A5A5FF",
+      "#5A1910FF","#846B6BFF","#9C8C8CFF","#4A2929FF","#8C7373FF",
+      "#AD9C9CFF","#948484FF","#523A31FF","#6B5A52FF","#5A423AFF",
+      "#5A4A42FF","#523131FF","#E6D6CEFF","#8C7B7BFF","#947B7BFF",
+      "#634A42FF","#5A3A3AFF","#B5ADA5FF","#847373FF","#52423AFF",
+      "#9C8484FF","#A58C8CFF","#4A3A31FF","#423129FF","#6B524AFF",
+      "#7B635AFF","#7B6B6BFF","#AD9494FF","#735A52FF","#9C2921FF",
+      "#634242FF","#EFDED6FF","#B59C9CFF","#6B4A4AFF","#942119FF",
+      "#3A2921FF","#736363FF","#ADA59CFF","#8C736BFF","#846B63FF",
+      "#BDA5A5FF","#7B5A5AFF","#947B73FF","#735252FF","#9C847BFF",
+      "#A58C84FF","#A59C94FF","#AD948CFF","#6B5A5AFF","#C5ADADFF",
+      "#DED6D6FF","#846363FF","#9C948CFF","#8C6B6BFF","#B59C94FF",
+      "#523129FF","#A58484FF","#4A2921FF","#6B4A42FF","#CEB5B5FF",
+      "#5A3A31FF","#635252FF","#312119FF","#F7E6DEFF","#947373FF",
+      "#7B5A52FF","#9C7B7BFF","#BDA59CFF","#5A4A4AFF","#73524AFF",
+      "#F7F7EFFF","#63423AFF","#633A3AFF","#5A3131FF","#522929FF",
+      "#84635AFF","#8C6B63FF","#FFEFE6FF","#422119FF","#9C7B73FF",
+      "#94736BFF","#6B4242FF","#C5ADA5FF","#7B5252FF","#734A4AFF",
+      "#948C84FF","#524242FF","#D6BDBDFF","#291910FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#00000000"
+    ],
+    "renderingIntent": "Perceptual",
+    "gamma": 0.454545,
+    "chromaticity": {
+      "redPrimary": {
+        "x": 0.64,
+        "y": 0.33
+      },
+      "greenPrimary": {
+        "x": 0.3,
+        "y": 0.6
+      },
+      "bluePrimary": {
+        "x": 0.15,
+        "y": 0.06
+      },
+      "whitePrimary": {
+        "x": 0.3127,
+        "y": 0.329
+      }
+    },
+    "backgroundColor": "#00000000",
+    "borderColor": "#DFDFDFFF",
+    "matteColor": "#BDBDBDFF",
+    "transparentColor": "#00000000",
+    "interlace": "None",
+    "intensity": "Undefined",
+    "compose": "Over",
+    "pageGeometry": {
+      "width": 1200,
+      "height": 1200,
+      "x": 245,
+      "y": 243
+    },
+    "originGeometry": "+245+243",
+    "dispose": "Background",
+    "delay": "4x100",
+    "iterations": 0,
+    "scene": 12,
+    "scenes": 23,
+    "compression": "LZW",
+    "orientation": "Undefined",
+    "properties": {
+      "date:create": "2025-11-11T12:13:09+00:00",
+      "date:modify": "2025-11-11T12:13:09+00:00",
+      "signature": "d5fbd69deaef1e8625929a2782b6db7e4079097349361a10cd6a3a796527130c"
+    },
+    "tainted": false,
+    "filesize": "0B",
+    "numberPixels": "503390",
+    "pixelsPerSecond": "916784B",
+    "userTime": "0.630u",
+    "elapsedTime": "0:01.549",
+    "version": "ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org"
+  }
+}
+,
+{
+  "version": "1.0",
+  "image": {
+    "name": "/var/www/imageconvert_usr/data/www/imageconvert.org/image/public/uploadt/tablya_loading.gif",
+    "format": "GIF",
+    "formatDescription": "CompuServe graphics interchange format",
+    "mimeType": "image/gif",
+    "class": "PseudoClass",
+    "geometry": {
+      "width": 687,
+      "height": 687,
+      "x": 0,
+      "y": 0
+    },
+    "units": "Undefined",
+    "type": "PaletteAlpha",
+    "endianness": "Undefined",
+    "colorspace": "sRGB",
+    "depth": 8,
+    "baseDepth": 8,
+    "channelDepth": {
+      "alpha": 1,
+      "red": 8,
+      "green": 8,
+      "blue": 8
+    },
+    "pixels": 471969,
+    "imageStatistics": {
+      "all": {
+        "min": 0,
+        "max": 255,
+        "mean": 140.017,
+        "standardDeviation": 96.4391,
+        "kurtosis": -1.90369,
+        "skewness": -0.0896449,
+        "entropy": 0.558593
+      }
+    },
+    "channelStatistics": {
+      "alpha": {
+        "min": 255,
+        "max": 0,
+        "mean": 38.5502,
+        "standardDeviation": 91.3466,
+        "kurtosis": 1.79283,
+        "skewness": -1.94752,
+        "entropy": 0.612779
+      },
+      "red": {
+        "min": 0,
+        "max": 255,
+        "mean": 172.021,
+        "standardDeviation": 105.789,
+        "kurtosis": -1.37228,
+        "skewness": -0.717335,
+        "entropy": 0.586683
+      },
+      "green": {
+        "min": 0,
+        "max": 247,
+        "mean": 88.4273,
+        "standardDeviation": 94.9342,
+        "kurtosis": -0.946078,
+        "skewness": 0.922732,
+        "entropy": 0.516408
+      },
+      "blue": {
+        "min": 0,
+        "max": 247,
+        "mean": 83.1696,
+        "standardDeviation": 93.6866,
+        "kurtosis": -0.928639,
+        "skewness": 0.957597,
+        "entropy": 0.518501
+      }
+    },
+    "alpha": "#00000000",
+    "colormapEntries": 256,
+    "colormap": [
+        "#FF3129FF","#FFF7F7FF","#291010FF","#E63129FF","#EFE6DEFF",
+      "#D63129FF","#EF3129FF","#F73129FF","#FFF7EFFF","#311010FF",
+      "#DE3129FF","#F7EFE6FF","#3A1010FF","#E6DED6FF","#C52921FF",
+      "#4A1910FF","#311919FF","#BD2921FF","#CE3129FF","#521910FF",
+      "#B52921FF","#311910FF","#631919FF","#AD2921FF","#A52921FF",
+      "#8C2119FF","#421010FF","#6B1919FF","#3A2121FF","#CE2929FF",
+      "#5A1919FF","#7B2119FF","#942121FF","#842119FF","#9C2121FF",
+      "#DED6CEFF","#732119FF","#422929FF","#EFDEDEFF","#F7EFEFFF",
+      "#D6CEC5FF","#4A3131FF","#3A2119FF","#523A3AFF","#EFE6E6FF",
+      "#5A4242FF","#421910FF","#E6D6D6FF","#F7E6E6FF","#CEC5BDFF",
+      "#DECECEFF","#3A1919FF","#634A4AFF","#B5A59CFF","#C5B5ADFF",
+      "#422921FF","#D6C5C5FF","#BDADA5FF","#6B5252FF","#4A3129FF",
+      "#A5948CFF","#AD9C94FF","#CEBDB5FF","#CEBDBDFF","#735A5AFF",
+      "#D6C5BDFF","#C5B5B5FF","#C5BDB5FF","#94847BFF","#9C8C84FF",
+      "#E6DEDEFF","#422121FF","#8C7B73FF","#7B6363FF","#731919FF",
+      "#FFEFEFFF","#BDADADFF","#84736BFF","#7B6B63FF","#BDB5ADFF",
+      "#63524AFF","#DECEC5FF","#A59494FF","#73635AFF","#B5A5A5FF",
+      "#5A1910FF","#846B6BFF","#9C8C8CFF","#4A2929FF","#8C7373FF",
+      "#AD9C9CFF","#948484FF","#523A31FF","#6B5A52FF","#5A423AFF",
+      "#5A4A42FF","#523131FF","#E6D6CEFF","#8C7B7BFF","#947B7BFF",
+      "#634A42FF","#5A3A3AFF","#B5ADA5FF","#847373FF","#52423AFF",
+      "#9C8484FF","#A58C8CFF","#4A3A31FF","#423129FF","#6B524AFF",
+      "#7B635AFF","#7B6B6BFF","#AD9494FF","#735A52FF","#9C2921FF",
+      "#634242FF","#EFDED6FF","#B59C9CFF","#6B4A4AFF","#942119FF",
+      "#3A2921FF","#736363FF","#ADA59CFF","#8C736BFF","#846B63FF",
+      "#BDA5A5FF","#7B5A5AFF","#947B73FF","#735252FF","#9C847BFF",
+      "#A58C84FF","#A59C94FF","#AD948CFF","#6B5A5AFF","#C5ADADFF",
+      "#DED6D6FF","#846363FF","#9C948CFF","#8C6B6BFF","#B59C94FF",
+      "#523129FF","#A58484FF","#4A2921FF","#6B4A42FF","#CEB5B5FF",
+      "#5A3A31FF","#635252FF","#312119FF","#F7E6DEFF","#947373FF",
+      "#7B5A52FF","#9C7B7BFF","#BDA59CFF","#5A4A4AFF","#73524AFF",
+      "#F7F7EFFF","#63423AFF","#633A3AFF","#5A3131FF","#522929FF",
+      "#84635AFF","#8C6B63FF","#FFEFE6FF","#422119FF","#9C7B73FF",
+      "#94736BFF","#6B4242FF","#C5ADA5FF","#7B5252FF","#734A4AFF",
+      "#948C84FF","#524242FF","#D6BDBDFF","#291910FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#00000000"
+    ],
+    "renderingIntent": "Perceptual",
+    "gamma": 0.454545,
+    "chromaticity": {
+      "redPrimary": {
+        "x": 0.64,
+        "y": 0.33
+      },
+      "greenPrimary": {
+        "x": 0.3,
+        "y": 0.6
+      },
+      "bluePrimary": {
+        "x": 0.15,
+        "y": 0.06
+      },
+      "whitePrimary": {
+        "x": 0.3127,
+        "y": 0.329
+      }
+    },
+    "backgroundColor": "#00000000",
+    "borderColor": "#DFDFDFFF",
+    "matteColor": "#BDBDBDFF",
+    "transparentColor": "#00000000",
+    "interlace": "None",
+    "intensity": "Undefined",
+    "compose": "Over",
+    "pageGeometry": {
+      "width": 1200,
+      "height": 1200,
+      "x": 256,
+      "y": 255
+    },
+    "originGeometry": "+256+255",
+    "dispose": "Background",
+    "delay": "4x100",
+    "iterations": 0,
+    "scene": 13,
+    "scenes": 23,
+    "compression": "LZW",
+    "orientation": "Undefined",
+    "properties": {
+      "date:create": "2025-11-11T12:13:09+00:00",
+      "date:modify": "2025-11-11T12:13:09+00:00",
+      "signature": "a589caef5e8cb2060fd13e83bfe2cc9bd4914afedf74aa6cba408cebc1d745ea"
+    },
+    "tainted": false,
+    "filesize": "0B",
+    "numberPixels": "471969",
+    "pixelsPerSecond": "819326B",
+    "userTime": "0.680u",
+    "elapsedTime": "0:01.576",
+    "version": "ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org"
+  }
+}
+,
+{
+  "version": "1.0",
+  "image": {
+    "name": "/var/www/imageconvert_usr/data/www/imageconvert.org/image/public/uploadt/tablya_loading.gif",
+    "format": "GIF",
+    "formatDescription": "CompuServe graphics interchange format",
+    "mimeType": "image/gif",
+    "class": "PseudoClass",
+    "geometry": {
+      "width": 683,
+      "height": 684,
+      "x": 0,
+      "y": 0
+    },
+    "units": "Undefined",
+    "type": "PaletteAlpha",
+    "endianness": "Undefined",
+    "colorspace": "sRGB",
+    "depth": 8,
+    "baseDepth": 8,
+    "channelDepth": {
+      "alpha": 1,
+      "red": 8,
+      "green": 8,
+      "blue": 8
+    },
+    "pixels": 467172,
+    "imageStatistics": {
+      "all": {
+        "min": 0,
+        "max": 255,
+        "mean": 140.109,
+        "standardDeviation": 96.6435,
+        "kurtosis": -1.90335,
+        "skewness": -0.0921742,
+        "entropy": 0.559906
+      }
+    },
+    "channelStatistics": {
+      "alpha": {
+        "min": 255,
+        "max": 0,
+        "mean": 38.6054,
+        "standardDeviation": 91.4004,
+        "kurtosis": 1.78367,
+        "skewness": -1.94516,
+        "entropy": 0.613318
+      },
+      "red": {
+        "min": 0,
+        "max": 255,
+        "mean": 171.574,
+        "standardDeviation": 105.897,
+        "kurtosis": -1.38618,
+        "skewness": -0.707429,
+        "entropy": 0.587808
+      },
+      "green": {
+        "min": 0,
+        "max": 247,
+        "mean": 88.8552,
+        "standardDeviation": 95.269,
+        "kurtosis": -0.972833,
+        "skewness": 0.909894,
+        "entropy": 0.518254
+      },
+      "blue": {
+        "min": 0,
+        "max": 247,
+        "mean": 83.6128,
+        "standardDeviation": 94.0075,
+        "kurtosis": -0.956286,
+        "skewness": 0.94427,
+        "entropy": 0.520244
+      }
+    },
+    "alpha": "#00000000",
+    "colormapEntries": 256,
+    "colormap": [
+        "#FF3129FF","#FFF7F7FF","#291010FF","#E63129FF","#EFE6DEFF",
+      "#D63129FF","#EF3129FF","#F73129FF","#FFF7EFFF","#311010FF",
+      "#DE3129FF","#F7EFE6FF","#3A1010FF","#E6DED6FF","#C52921FF",
+      "#4A1910FF","#311919FF","#BD2921FF","#CE3129FF","#521910FF",
+      "#B52921FF","#311910FF","#631919FF","#AD2921FF","#A52921FF",
+      "#8C2119FF","#421010FF","#6B1919FF","#3A2121FF","#CE2929FF",
+      "#5A1919FF","#7B2119FF","#942121FF","#842119FF","#9C2121FF",
+      "#DED6CEFF","#732119FF","#422929FF","#EFDEDEFF","#F7EFEFFF",
+      "#D6CEC5FF","#4A3131FF","#3A2119FF","#523A3AFF","#EFE6E6FF",
+      "#5A4242FF","#421910FF","#E6D6D6FF","#F7E6E6FF","#CEC5BDFF",
+      "#DECECEFF","#3A1919FF","#634A4AFF","#B5A59CFF","#C5B5ADFF",
+      "#422921FF","#D6C5C5FF","#BDADA5FF","#6B5252FF","#4A3129FF",
+      "#A5948CFF","#AD9C94FF","#CEBDB5FF","#CEBDBDFF","#735A5AFF",
+      "#D6C5BDFF","#C5B5B5FF","#C5BDB5FF","#94847BFF","#9C8C84FF",
+      "#E6DEDEFF","#422121FF","#8C7B73FF","#7B6363FF","#731919FF",
+      "#FFEFEFFF","#BDADADFF","#84736BFF","#7B6B63FF","#BDB5ADFF",
+      "#63524AFF","#DECEC5FF","#A59494FF","#73635AFF","#B5A5A5FF",
+      "#5A1910FF","#846B6BFF","#9C8C8CFF","#4A2929FF","#8C7373FF",
+      "#AD9C9CFF","#948484FF","#523A31FF","#6B5A52FF","#5A423AFF",
+      "#5A4A42FF","#523131FF","#E6D6CEFF","#8C7B7BFF","#947B7BFF",
+      "#634A42FF","#5A3A3AFF","#B5ADA5FF","#847373FF","#52423AFF",
+      "#9C8484FF","#A58C8CFF","#4A3A31FF","#423129FF","#6B524AFF",
+      "#7B635AFF","#7B6B6BFF","#AD9494FF","#735A52FF","#9C2921FF",
+      "#634242FF","#EFDED6FF","#B59C9CFF","#6B4A4AFF","#942119FF",
+      "#3A2921FF","#736363FF","#ADA59CFF","#8C736BFF","#846B63FF",
+      "#BDA5A5FF","#7B5A5AFF","#947B73FF","#735252FF","#9C847BFF",
+      "#A58C84FF","#A59C94FF","#AD948CFF","#6B5A5AFF","#C5ADADFF",
+      "#DED6D6FF","#846363FF","#9C948CFF","#8C6B6BFF","#B59C94FF",
+      "#523129FF","#A58484FF","#4A2921FF","#6B4A42FF","#CEB5B5FF",
+      "#5A3A31FF","#635252FF","#312119FF","#F7E6DEFF","#947373FF",
+      "#7B5A52FF","#9C7B7BFF","#BDA59CFF","#5A4A4AFF","#73524AFF",
+      "#F7F7EFFF","#63423AFF","#633A3AFF","#5A3131FF","#522929FF",
+      "#84635AFF","#8C6B63FF","#FFEFE6FF","#422119FF","#9C7B73FF",
+      "#94736BFF","#6B4242FF","#C5ADA5FF","#7B5252FF","#734A4AFF",
+      "#948C84FF","#524242FF","#D6BDBDFF","#291910FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#00000000"
+    ],
+    "renderingIntent": "Perceptual",
+    "gamma": 0.454545,
+    "chromaticity": {
+      "redPrimary": {
+        "x": 0.64,
+        "y": 0.33
+      },
+      "greenPrimary": {
+        "x": 0.3,
+        "y": 0.6
+      },
+      "bluePrimary": {
+        "x": 0.15,
+        "y": 0.06
+      },
+      "whitePrimary": {
+        "x": 0.3127,
+        "y": 0.329
+      }
+    },
+    "backgroundColor": "#00000000",
+    "borderColor": "#DFDFDFFF",
+    "matteColor": "#BDBDBDFF",
+    "transparentColor": "#00000000",
+    "interlace": "None",
+    "intensity": "Undefined",
+    "compose": "Over",
+    "pageGeometry": {
+      "width": 1200,
+      "height": 1200,
+      "x": 258,
+      "y": 256
+    },
+    "originGeometry": "+258+256",
+    "dispose": "Background",
+    "delay": "4x100",
+    "iterations": 0,
+    "scene": 14,
+    "scenes": 23,
+    "compression": "LZW",
+    "orientation": "Undefined",
+    "properties": {
+      "date:create": "2025-11-11T12:13:09+00:00",
+      "date:modify": "2025-11-11T12:13:09+00:00",
+      "signature": "456da867841a72100ef546a2f8a31f36b24ab1abb102535a8be07fc98b861da1"
+    },
+    "tainted": false,
+    "filesize": "0B",
+    "numberPixels": "467172",
+    "pixelsPerSecond": "773780B",
+    "userTime": "0.710u",
+    "elapsedTime": "0:01.603",
+    "version": "ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org"
+  }
+}
+,
+{
+  "version": "1.0",
+  "image": {
+    "name": "/var/www/imageconvert_usr/data/www/imageconvert.org/image/public/uploadt/tablya_loading.gif",
+    "format": "GIF",
+    "formatDescription": "CompuServe graphics interchange format",
+    "mimeType": "image/gif",
+    "class": "PseudoClass",
+    "geometry": {
+      "width": 682,
+      "height": 682,
+      "x": 0,
+      "y": 0
+    },
+    "units": "Undefined",
+    "type": "PaletteAlpha",
+    "endianness": "Undefined",
+    "colorspace": "sRGB",
+    "depth": 8,
+    "baseDepth": 8,
+    "channelDepth": {
+      "alpha": 1,
+      "red": 8,
+      "green": 8,
+      "blue": 8
+    },
+    "pixels": 465124,
+    "imageStatistics": {
+      "all": {
+        "min": 0,
+        "max": 255,
+        "mean": 140.361,
+        "standardDeviation": 96.5849,
+        "kurtosis": -1.90266,
+        "skewness": -0.0960466,
+        "entropy": 0.559412
+      }
+    },
+    "channelStatistics": {
+      "alpha": {
+        "min": 255,
+        "max": 0,
+        "mean": 38.2689,
+        "standardDeviation": 91.0718,
+        "kurtosis": 1.83993,
+        "skewness": -1.95957,
+        "entropy": 0.610025
+      },
+      "red": {
+        "min": 0,
+        "max": 255,
+        "mean": 171.729,
+        "standardDeviation": 105.787,
+        "kurtosis": -1.38257,
+        "skewness": -0.709626,
+        "entropy": 0.588221
+      },
+      "green": {
+        "min": 0,
+        "max": 247,
+        "mean": 89.1152,
+        "standardDeviation": 95.3692,
+        "kurtosis": -0.984238,
+        "skewness": 0.90438,
+        "entropy": 0.518683
+      },
+      "blue": {
+        "min": 0,
+        "max": 247,
+        "mean": 83.8701,
+        "standardDeviation": 94.1116,
+        "kurtosis": -0.968154,
+        "skewness": 0.93852,
+        "entropy": 0.52072
+      }
+    },
+    "alpha": "#00000000",
+    "colormapEntries": 256,
+    "colormap": [
+        "#FF3129FF","#FFF7F7FF","#291010FF","#E63129FF","#EFE6DEFF",
+      "#D63129FF","#EF3129FF","#F73129FF","#FFF7EFFF","#311010FF",
+      "#DE3129FF","#F7EFE6FF","#3A1010FF","#E6DED6FF","#C52921FF",
+      "#4A1910FF","#311919FF","#BD2921FF","#CE3129FF","#521910FF",
+      "#B52921FF","#311910FF","#631919FF","#AD2921FF","#A52921FF",
+      "#8C2119FF","#421010FF","#6B1919FF","#3A2121FF","#CE2929FF",
+      "#5A1919FF","#7B2119FF","#942121FF","#842119FF","#9C2121FF",
+      "#DED6CEFF","#732119FF","#422929FF","#EFDEDEFF","#F7EFEFFF",
+      "#D6CEC5FF","#4A3131FF","#3A2119FF","#523A3AFF","#EFE6E6FF",
+      "#5A4242FF","#421910FF","#E6D6D6FF","#F7E6E6FF","#CEC5BDFF",
+      "#DECECEFF","#3A1919FF","#634A4AFF","#B5A59CFF","#C5B5ADFF",
+      "#422921FF","#D6C5C5FF","#BDADA5FF","#6B5252FF","#4A3129FF",
+      "#A5948CFF","#AD9C94FF","#CEBDB5FF","#CEBDBDFF","#735A5AFF",
+      "#D6C5BDFF","#C5B5B5FF","#C5BDB5FF","#94847BFF","#9C8C84FF",
+      "#E6DEDEFF","#422121FF","#8C7B73FF","#7B6363FF","#731919FF",
+      "#FFEFEFFF","#BDADADFF","#84736BFF","#7B6B63FF","#BDB5ADFF",
+      "#63524AFF","#DECEC5FF","#A59494FF","#73635AFF","#B5A5A5FF",
+      "#5A1910FF","#846B6BFF","#9C8C8CFF","#4A2929FF","#8C7373FF",
+      "#AD9C9CFF","#948484FF","#523A31FF","#6B5A52FF","#5A423AFF",
+      "#5A4A42FF","#523131FF","#E6D6CEFF","#8C7B7BFF","#947B7BFF",
+      "#634A42FF","#5A3A3AFF","#B5ADA5FF","#847373FF","#52423AFF",
+      "#9C8484FF","#A58C8CFF","#4A3A31FF","#423129FF","#6B524AFF",
+      "#7B635AFF","#7B6B6BFF","#AD9494FF","#735A52FF","#9C2921FF",
+      "#634242FF","#EFDED6FF","#B59C9CFF","#6B4A4AFF","#942119FF",
+      "#3A2921FF","#736363FF","#ADA59CFF","#8C736BFF","#846B63FF",
+      "#BDA5A5FF","#7B5A5AFF","#947B73FF","#735252FF","#9C847BFF",
+      "#A58C84FF","#A59C94FF","#AD948CFF","#6B5A5AFF","#C5ADADFF",
+      "#DED6D6FF","#846363FF","#9C948CFF","#8C6B6BFF","#B59C94FF",
+      "#523129FF","#A58484FF","#4A2921FF","#6B4A42FF","#CEB5B5FF",
+      "#5A3A31FF","#635252FF","#312119FF","#F7E6DEFF","#947373FF",
+      "#7B5A52FF","#9C7B7BFF","#BDA59CFF","#5A4A4AFF","#73524AFF",
+      "#F7F7EFFF","#63423AFF","#633A3AFF","#5A3131FF","#522929FF",
+      "#84635AFF","#8C6B63FF","#FFEFE6FF","#422119FF","#9C7B73FF",
+      "#94736BFF","#6B4242FF","#C5ADA5FF","#7B5252FF","#734A4AFF",
+      "#948C84FF","#524242FF","#D6BDBDFF","#291910FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#00000000"
+    ],
+    "renderingIntent": "Perceptual",
+    "gamma": 0.454545,
+    "chromaticity": {
+      "redPrimary": {
+        "x": 0.64,
+        "y": 0.33
+      },
+      "greenPrimary": {
+        "x": 0.3,
+        "y": 0.6
+      },
+      "bluePrimary": {
+        "x": 0.15,
+        "y": 0.06
+      },
+      "whitePrimary": {
+        "x": 0.3127,
+        "y": 0.329
+      }
+    },
+    "backgroundColor": "#00000000",
+    "borderColor": "#DFDFDFFF",
+    "matteColor": "#BDBDBDFF",
+    "transparentColor": "#00000000",
+    "interlace": "None",
+    "intensity": "Undefined",
+    "compose": "Over",
+    "pageGeometry": {
+      "width": 1200,
+      "height": 1200,
+      "x": 259,
+      "y": 257
+    },
+    "originGeometry": "+259+257",
+    "dispose": "Background",
+    "delay": "4x100",
+    "iterations": 0,
+    "scene": 15,
+    "scenes": 23,
+    "compression": "LZW",
+    "orientation": "Undefined",
+    "properties": {
+      "date:create": "2025-11-11T12:13:09+00:00",
+      "date:modify": "2025-11-11T12:13:09+00:00",
+      "signature": "f64f791a1649064ef3547b7ba40d1c960b99c043002b77bca13618dca7cefff3"
+    },
+    "tainted": false,
+    "filesize": "0B",
+    "numberPixels": "465124",
+    "pixelsPerSecond": "735708B",
+    "userTime": "0.740u",
+    "elapsedTime": "0:01.632",
+    "version": "ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org"
+  }
+}
+,
+{
+  "version": "1.0",
+  "image": {
+    "name": "/var/www/imageconvert_usr/data/www/imageconvert.org/image/public/uploadt/tablya_loading.gif",
+    "format": "GIF",
+    "formatDescription": "CompuServe graphics interchange format",
+    "mimeType": "image/gif",
+    "class": "PseudoClass",
+    "geometry": {
+      "width": 684,
+      "height": 684,
+      "x": 0,
+      "y": 0
+    },
+    "units": "Undefined",
+    "type": "PaletteAlpha",
+    "endianness": "Undefined",
+    "colorspace": "sRGB",
+    "depth": 8,
+    "baseDepth": 8,
+    "channelDepth": {
+      "alpha": 1,
+      "red": 8,
+      "green": 8,
+      "blue": 8
+    },
+    "pixels": 467856,
+    "imageStatistics": {
+      "all": {
+        "min": 0,
+        "max": 255,
+        "mean": 139.95,
+        "standardDeviation": 96.7147,
+        "kurtosis": -1.90374,
+        "skewness": -0.0899221,
+        "entropy": 0.560645
+      }
+    },
+    "channelStatistics": {
+      "alpha": {
+        "min": 255,
+        "max": 0,
+        "mean": 38.8444,
+        "standardDeviation": 91.6322,
+        "kurtosis": 1.74433,
+        "skewness": -1.93503,
+        "entropy": 0.615643
+      },
+      "red": {
+        "min": 0,
+        "max": 255,
+        "mean": 171.397,
+        "standardDeviation": 105.988,
+        "kurtosis": -1.39075,
+        "skewness": -0.704391,
+        "entropy": 0.587919
+      },
+      "green": {
+        "min": 0,
+        "max": 247,
+        "mean": 88.743,
+        "standardDeviation": 95.2527,
+        "kurtosis": -0.969089,
+        "skewness": 0.911664,
+        "entropy": 0.518452
+      },
+      "blue": {
+        "min": 0,
+        "max": 247,
+        "mean": 83.5063,
+        "standardDeviation": 93.9865,
+        "kurtosis": -0.952307,
+        "skewness": 0.946143,
+        "entropy": 0.520565
+      }
+    },
+    "alpha": "#00000000",
+    "colormapEntries": 256,
+    "colormap": [
+        "#FF3129FF","#FFF7F7FF","#291010FF","#E63129FF","#EFE6DEFF",
+      "#D63129FF","#EF3129FF","#F73129FF","#FFF7EFFF","#311010FF",
+      "#DE3129FF","#F7EFE6FF","#3A1010FF","#E6DED6FF","#C52921FF",
+      "#4A1910FF","#311919FF","#BD2921FF","#CE3129FF","#521910FF",
+      "#B52921FF","#311910FF","#631919FF","#AD2921FF","#A52921FF",
+      "#8C2119FF","#421010FF","#6B1919FF","#3A2121FF","#CE2929FF",
+      "#5A1919FF","#7B2119FF","#942121FF","#842119FF","#9C2121FF",
+      "#DED6CEFF","#732119FF","#422929FF","#EFDEDEFF","#F7EFEFFF",
+      "#D6CEC5FF","#4A3131FF","#3A2119FF","#523A3AFF","#EFE6E6FF",
+      "#5A4242FF","#421910FF","#E6D6D6FF","#F7E6E6FF","#CEC5BDFF",
+      "#DECECEFF","#3A1919FF","#634A4AFF","#B5A59CFF","#C5B5ADFF",
+      "#422921FF","#D6C5C5FF","#BDADA5FF","#6B5252FF","#4A3129FF",
+      "#A5948CFF","#AD9C94FF","#CEBDB5FF","#CEBDBDFF","#735A5AFF",
+      "#D6C5BDFF","#C5B5B5FF","#C5BDB5FF","#94847BFF","#9C8C84FF",
+      "#E6DEDEFF","#422121FF","#8C7B73FF","#7B6363FF","#731919FF",
+      "#FFEFEFFF","#BDADADFF","#84736BFF","#7B6B63FF","#BDB5ADFF",
+      "#63524AFF","#DECEC5FF","#A59494FF","#73635AFF","#B5A5A5FF",
+      "#5A1910FF","#846B6BFF","#9C8C8CFF","#4A2929FF","#8C7373FF",
+      "#AD9C9CFF","#948484FF","#523A31FF","#6B5A52FF","#5A423AFF",
+      "#5A4A42FF","#523131FF","#E6D6CEFF","#8C7B7BFF","#947B7BFF",
+      "#634A42FF","#5A3A3AFF","#B5ADA5FF","#847373FF","#52423AFF",
+      "#9C8484FF","#A58C8CFF","#4A3A31FF","#423129FF","#6B524AFF",
+      "#7B635AFF","#7B6B6BFF","#AD9494FF","#735A52FF","#9C2921FF",
+      "#634242FF","#EFDED6FF","#B59C9CFF","#6B4A4AFF","#942119FF",
+      "#3A2921FF","#736363FF","#ADA59CFF","#8C736BFF","#846B63FF",
+      "#BDA5A5FF","#7B5A5AFF","#947B73FF","#735252FF","#9C847BFF",
+      "#A58C84FF","#A59C94FF","#AD948CFF","#6B5A5AFF","#C5ADADFF",
+      "#DED6D6FF","#846363FF","#9C948CFF","#8C6B6BFF","#B59C94FF",
+      "#523129FF","#A58484FF","#4A2921FF","#6B4A42FF","#CEB5B5FF",
+      "#5A3A31FF","#635252FF","#312119FF","#F7E6DEFF","#947373FF",
+      "#7B5A52FF","#9C7B7BFF","#BDA59CFF","#5A4A4AFF","#73524AFF",
+      "#F7F7EFFF","#63423AFF","#633A3AFF","#5A3131FF","#522929FF",
+      "#84635AFF","#8C6B63FF","#FFEFE6FF","#422119FF","#9C7B73FF",
+      "#94736BFF","#6B4242FF","#C5ADA5FF","#7B5252FF","#734A4AFF",
+      "#948C84FF","#524242FF","#D6BDBDFF","#291910FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#00000000"
+    ],
+    "renderingIntent": "Perceptual",
+    "gamma": 0.454545,
+    "chromaticity": {
+      "redPrimary": {
+        "x": 0.64,
+        "y": 0.33
+      },
+      "greenPrimary": {
+        "x": 0.3,
+        "y": 0.6
+      },
+      "bluePrimary": {
+        "x": 0.15,
+        "y": 0.06
+      },
+      "whitePrimary": {
+        "x": 0.3127,
+        "y": 0.329
+      }
+    },
+    "backgroundColor": "#00000000",
+    "borderColor": "#DFDFDFFF",
+    "matteColor": "#BDBDBDFF",
+    "transparentColor": "#00000000",
+    "interlace": "None",
+    "intensity": "Undefined",
+    "compose": "Over",
+    "pageGeometry": {
+      "width": 1200,
+      "height": 1200,
+      "x": 258,
+      "y": 256
+    },
+    "originGeometry": "+258+256",
+    "dispose": "Background",
+    "delay": "4x100",
+    "iterations": 0,
+    "scene": 16,
+    "scenes": 23,
+    "compression": "LZW",
+    "orientation": "Undefined",
+    "properties": {
+      "date:create": "2025-11-11T12:13:09+00:00",
+      "date:modify": "2025-11-11T12:13:09+00:00",
+      "signature": "51891cdb3e054a2af89b9825bf4a9afcfd84b862f7c194f704b86bdf73333e0a"
+    },
+    "tainted": false,
+    "filesize": "0B",
+    "numberPixels": "467856",
+    "pixelsPerSecond": "709366B",
+    "userTime": "0.790u",
+    "elapsedTime": "0:01.659",
+    "version": "ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org"
+  }
+}
+,
+{
+  "version": "1.0",
+  "image": {
+    "name": "/var/www/imageconvert_usr/data/www/imageconvert.org/image/public/uploadt/tablya_loading.gif",
+    "format": "GIF",
+    "formatDescription": "CompuServe graphics interchange format",
+    "mimeType": "image/gif",
+    "class": "PseudoClass",
+    "geometry": {
+      "width": 684,
+      "height": 684,
+      "x": 0,
+      "y": 0
+    },
+    "units": "Undefined",
+    "type": "PaletteAlpha",
+    "endianness": "Undefined",
+    "colorspace": "sRGB",
+    "depth": 8,
+    "baseDepth": 8,
+    "channelDepth": {
+      "alpha": 1,
+      "red": 8,
+      "green": 8,
+      "blue": 8
+    },
+    "pixels": 467856,
+    "imageStatistics": {
+      "all": {
+        "min": 0,
+        "max": 255,
+        "mean": 139.95,
+        "standardDeviation": 96.7147,
+        "kurtosis": -1.90374,
+        "skewness": -0.0899221,
+        "entropy": 0.560645
+      }
+    },
+    "channelStatistics": {
+      "alpha": {
+        "min": 255,
+        "max": 0,
+        "mean": 38.8444,
+        "standardDeviation": 91.6322,
+        "kurtosis": 1.74433,
+        "skewness": -1.93503,
+        "entropy": 0.615643
+      },
+      "red": {
+        "min": 0,
+        "max": 255,
+        "mean": 171.397,
+        "standardDeviation": 105.988,
+        "kurtosis": -1.39075,
+        "skewness": -0.704391,
+        "entropy": 0.587919
+      },
+      "green": {
+        "min": 0,
+        "max": 247,
+        "mean": 88.743,
+        "standardDeviation": 95.2527,
+        "kurtosis": -0.969089,
+        "skewness": 0.911664,
+        "entropy": 0.518452
+      },
+      "blue": {
+        "min": 0,
+        "max": 247,
+        "mean": 83.5063,
+        "standardDeviation": 93.9865,
+        "kurtosis": -0.952307,
+        "skewness": 0.946143,
+        "entropy": 0.520565
+      }
+    },
+    "alpha": "#00000000",
+    "colormapEntries": 256,
+    "colormap": [
+        "#FF3129FF","#FFF7F7FF","#291010FF","#E63129FF","#EFE6DEFF",
+      "#D63129FF","#EF3129FF","#F73129FF","#FFF7EFFF","#311010FF",
+      "#DE3129FF","#F7EFE6FF","#3A1010FF","#E6DED6FF","#C52921FF",
+      "#4A1910FF","#311919FF","#BD2921FF","#CE3129FF","#521910FF",
+      "#B52921FF","#311910FF","#631919FF","#AD2921FF","#A52921FF",
+      "#8C2119FF","#421010FF","#6B1919FF","#3A2121FF","#CE2929FF",
+      "#5A1919FF","#7B2119FF","#942121FF","#842119FF","#9C2121FF",
+      "#DED6CEFF","#732119FF","#422929FF","#EFDEDEFF","#F7EFEFFF",
+      "#D6CEC5FF","#4A3131FF","#3A2119FF","#523A3AFF","#EFE6E6FF",
+      "#5A4242FF","#421910FF","#E6D6D6FF","#F7E6E6FF","#CEC5BDFF",
+      "#DECECEFF","#3A1919FF","#634A4AFF","#B5A59CFF","#C5B5ADFF",
+      "#422921FF","#D6C5C5FF","#BDADA5FF","#6B5252FF","#4A3129FF",
+      "#A5948CFF","#AD9C94FF","#CEBDB5FF","#CEBDBDFF","#735A5AFF",
+      "#D6C5BDFF","#C5B5B5FF","#C5BDB5FF","#94847BFF","#9C8C84FF",
+      "#E6DEDEFF","#422121FF","#8C7B73FF","#7B6363FF","#731919FF",
+      "#FFEFEFFF","#BDADADFF","#84736BFF","#7B6B63FF","#BDB5ADFF",
+      "#63524AFF","#DECEC5FF","#A59494FF","#73635AFF","#B5A5A5FF",
+      "#5A1910FF","#846B6BFF","#9C8C8CFF","#4A2929FF","#8C7373FF",
+      "#AD9C9CFF","#948484FF","#523A31FF","#6B5A52FF","#5A423AFF",
+      "#5A4A42FF","#523131FF","#E6D6CEFF","#8C7B7BFF","#947B7BFF",
+      "#634A42FF","#5A3A3AFF","#B5ADA5FF","#847373FF","#52423AFF",
+      "#9C8484FF","#A58C8CFF","#4A3A31FF","#423129FF","#6B524AFF",
+      "#7B635AFF","#7B6B6BFF","#AD9494FF","#735A52FF","#9C2921FF",
+      "#634242FF","#EFDED6FF","#B59C9CFF","#6B4A4AFF","#942119FF",
+      "#3A2921FF","#736363FF","#ADA59CFF","#8C736BFF","#846B63FF",
+      "#BDA5A5FF","#7B5A5AFF","#947B73FF","#735252FF","#9C847BFF",
+      "#A58C84FF","#A59C94FF","#AD948CFF","#6B5A5AFF","#C5ADADFF",
+      "#DED6D6FF","#846363FF","#9C948CFF","#8C6B6BFF","#B59C94FF",
+      "#523129FF","#A58484FF","#4A2921FF","#6B4A42FF","#CEB5B5FF",
+      "#5A3A31FF","#635252FF","#312119FF","#F7E6DEFF","#947373FF",
+      "#7B5A52FF","#9C7B7BFF","#BDA59CFF","#5A4A4AFF","#73524AFF",
+      "#F7F7EFFF","#63423AFF","#633A3AFF","#5A3131FF","#522929FF",
+      "#84635AFF","#8C6B63FF","#FFEFE6FF","#422119FF","#9C7B73FF",
+      "#94736BFF","#6B4242FF","#C5ADA5FF","#7B5252FF","#734A4AFF",
+      "#948C84FF","#524242FF","#D6BDBDFF","#291910FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#00000000"
+    ],
+    "renderingIntent": "Perceptual",
+    "gamma": 0.454545,
+    "chromaticity": {
+      "redPrimary": {
+        "x": 0.64,
+        "y": 0.33
+      },
+      "greenPrimary": {
+        "x": 0.3,
+        "y": 0.6
+      },
+      "bluePrimary": {
+        "x": 0.15,
+        "y": 0.06
+      },
+      "whitePrimary": {
+        "x": 0.3127,
+        "y": 0.329
+      }
+    },
+    "backgroundColor": "#00000000",
+    "borderColor": "#DFDFDFFF",
+    "matteColor": "#BDBDBDFF",
+    "transparentColor": "#00000000",
+    "interlace": "None",
+    "intensity": "Undefined",
+    "compose": "Over",
+    "pageGeometry": {
+      "width": 1200,
+      "height": 1200,
+      "x": 258,
+      "y": 256
+    },
+    "originGeometry": "+258+256",
+    "dispose": "Background",
+    "delay": "4x100",
+    "iterations": 0,
+    "scene": 17,
+    "scenes": 23,
+    "compression": "LZW",
+    "orientation": "Undefined",
+    "properties": {
+      "date:create": "2025-11-11T12:13:09+00:00",
+      "date:modify": "2025-11-11T12:13:09+00:00",
+      "signature": "51891cdb3e054a2af89b9825bf4a9afcfd84b862f7c194f704b86bdf73333e0a"
+    },
+    "tainted": false,
+    "filesize": "0B",
+    "numberPixels": "467856",
+    "pixelsPerSecond": "682545B",
+    "userTime": "0.820u",
+    "elapsedTime": "0:01.685",
+    "version": "ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org"
+  }
+}
+,
+{
+  "version": "1.0",
+  "image": {
+    "name": "/var/www/imageconvert_usr/data/www/imageconvert.org/image/public/uploadt/tablya_loading.gif",
+    "format": "GIF",
+    "formatDescription": "CompuServe graphics interchange format",
+    "mimeType": "image/gif",
+    "class": "PseudoClass",
+    "geometry": {
+      "width": 684,
+      "height": 684,
+      "x": 0,
+      "y": 0
+    },
+    "units": "Undefined",
+    "type": "PaletteAlpha",
+    "endianness": "Undefined",
+    "colorspace": "sRGB",
+    "depth": 8,
+    "baseDepth": 8,
+    "channelDepth": {
+      "alpha": 1,
+      "red": 8,
+      "green": 8,
+      "blue": 8
+    },
+    "pixels": 467856,
+    "imageStatistics": {
+      "all": {
+        "min": 0,
+        "max": 255,
+        "mean": 139.95,
+        "standardDeviation": 96.7147,
+        "kurtosis": -1.90374,
+        "skewness": -0.0899221,
+        "entropy": 0.560645
+      }
+    },
+    "channelStatistics": {
+      "alpha": {
+        "min": 255,
+        "max": 0,
+        "mean": 38.8444,
+        "standardDeviation": 91.6322,
+        "kurtosis": 1.74433,
+        "skewness": -1.93503,
+        "entropy": 0.615643
+      },
+      "red": {
+        "min": 0,
+        "max": 255,
+        "mean": 171.397,
+        "standardDeviation": 105.988,
+        "kurtosis": -1.39075,
+        "skewness": -0.704391,
+        "entropy": 0.587919
+      },
+      "green": {
+        "min": 0,
+        "max": 247,
+        "mean": 88.743,
+        "standardDeviation": 95.2527,
+        "kurtosis": -0.969089,
+        "skewness": 0.911664,
+        "entropy": 0.518452
+      },
+      "blue": {
+        "min": 0,
+        "max": 247,
+        "mean": 83.5063,
+        "standardDeviation": 93.9865,
+        "kurtosis": -0.952307,
+        "skewness": 0.946143,
+        "entropy": 0.520565
+      }
+    },
+    "alpha": "#00000000",
+    "colormapEntries": 256,
+    "colormap": [
+        "#FF3129FF","#FFF7F7FF","#291010FF","#E63129FF","#EFE6DEFF",
+      "#D63129FF","#EF3129FF","#F73129FF","#FFF7EFFF","#311010FF",
+      "#DE3129FF","#F7EFE6FF","#3A1010FF","#E6DED6FF","#C52921FF",
+      "#4A1910FF","#311919FF","#BD2921FF","#CE3129FF","#521910FF",
+      "#B52921FF","#311910FF","#631919FF","#AD2921FF","#A52921FF",
+      "#8C2119FF","#421010FF","#6B1919FF","#3A2121FF","#CE2929FF",
+      "#5A1919FF","#7B2119FF","#942121FF","#842119FF","#9C2121FF",
+      "#DED6CEFF","#732119FF","#422929FF","#EFDEDEFF","#F7EFEFFF",
+      "#D6CEC5FF","#4A3131FF","#3A2119FF","#523A3AFF","#EFE6E6FF",
+      "#5A4242FF","#421910FF","#E6D6D6FF","#F7E6E6FF","#CEC5BDFF",
+      "#DECECEFF","#3A1919FF","#634A4AFF","#B5A59CFF","#C5B5ADFF",
+      "#422921FF","#D6C5C5FF","#BDADA5FF","#6B5252FF","#4A3129FF",
+      "#A5948CFF","#AD9C94FF","#CEBDB5FF","#CEBDBDFF","#735A5AFF",
+      "#D6C5BDFF","#C5B5B5FF","#C5BDB5FF","#94847BFF","#9C8C84FF",
+      "#E6DEDEFF","#422121FF","#8C7B73FF","#7B6363FF","#731919FF",
+      "#FFEFEFFF","#BDADADFF","#84736BFF","#7B6B63FF","#BDB5ADFF",
+      "#63524AFF","#DECEC5FF","#A59494FF","#73635AFF","#B5A5A5FF",
+      "#5A1910FF","#846B6BFF","#9C8C8CFF","#4A2929FF","#8C7373FF",
+      "#AD9C9CFF","#948484FF","#523A31FF","#6B5A52FF","#5A423AFF",
+      "#5A4A42FF","#523131FF","#E6D6CEFF","#8C7B7BFF","#947B7BFF",
+      "#634A42FF","#5A3A3AFF","#B5ADA5FF","#847373FF","#52423AFF",
+      "#9C8484FF","#A58C8CFF","#4A3A31FF","#423129FF","#6B524AFF",
+      "#7B635AFF","#7B6B6BFF","#AD9494FF","#735A52FF","#9C2921FF",
+      "#634242FF","#EFDED6FF","#B59C9CFF","#6B4A4AFF","#942119FF",
+      "#3A2921FF","#736363FF","#ADA59CFF","#8C736BFF","#846B63FF",
+      "#BDA5A5FF","#7B5A5AFF","#947B73FF","#735252FF","#9C847BFF",
+      "#A58C84FF","#A59C94FF","#AD948CFF","#6B5A5AFF","#C5ADADFF",
+      "#DED6D6FF","#846363FF","#9C948CFF","#8C6B6BFF","#B59C94FF",
+      "#523129FF","#A58484FF","#4A2921FF","#6B4A42FF","#CEB5B5FF",
+      "#5A3A31FF","#635252FF","#312119FF","#F7E6DEFF","#947373FF",
+      "#7B5A52FF","#9C7B7BFF","#BDA59CFF","#5A4A4AFF","#73524AFF",
+      "#F7F7EFFF","#63423AFF","#633A3AFF","#5A3131FF","#522929FF",
+      "#84635AFF","#8C6B63FF","#FFEFE6FF","#422119FF","#9C7B73FF",
+      "#94736BFF","#6B4242FF","#C5ADA5FF","#7B5252FF","#734A4AFF",
+      "#948C84FF","#524242FF","#D6BDBDFF","#291910FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#00000000"
+    ],
+    "renderingIntent": "Perceptual",
+    "gamma": 0.454545,
+    "chromaticity": {
+      "redPrimary": {
+        "x": 0.64,
+        "y": 0.33
+      },
+      "greenPrimary": {
+        "x": 0.3,
+        "y": 0.6
+      },
+      "bluePrimary": {
+        "x": 0.15,
+        "y": 0.06
+      },
+      "whitePrimary": {
+        "x": 0.3127,
+        "y": 0.329
+      }
+    },
+    "backgroundColor": "#00000000",
+    "borderColor": "#DFDFDFFF",
+    "matteColor": "#BDBDBDFF",
+    "transparentColor": "#00000000",
+    "interlace": "None",
+    "intensity": "Undefined",
+    "compose": "Over",
+    "pageGeometry": {
+      "width": 1200,
+      "height": 1200,
+      "x": 258,
+      "y": 256
+    },
+    "originGeometry": "+258+256",
+    "dispose": "Background",
+    "delay": "4x100",
+    "iterations": 0,
+    "scene": 18,
+    "scenes": 23,
+    "compression": "LZW",
+    "orientation": "Undefined",
+    "properties": {
+      "date:create": "2025-11-11T12:13:09+00:00",
+      "date:modify": "2025-11-11T12:13:09+00:00",
+      "signature": "51891cdb3e054a2af89b9825bf4a9afcfd84b862f7c194f704b86bdf73333e0a"
+    },
+    "tainted": false,
+    "filesize": "0B",
+    "numberPixels": "467856",
+    "pixelsPerSecond": "653950B",
+    "userTime": "0.850u",
+    "elapsedTime": "0:01.715",
+    "version": "ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org"
+  }
+}
+,
+{
+  "version": "1.0",
+  "image": {
+    "name": "/var/www/imageconvert_usr/data/www/imageconvert.org/image/public/uploadt/tablya_loading.gif",
+    "format": "GIF",
+    "formatDescription": "CompuServe graphics interchange format",
+    "mimeType": "image/gif",
+    "class": "PseudoClass",
+    "geometry": {
+      "width": 684,
+      "height": 684,
+      "x": 0,
+      "y": 0
+    },
+    "units": "Undefined",
+    "type": "PaletteAlpha",
+    "endianness": "Undefined",
+    "colorspace": "sRGB",
+    "depth": 8,
+    "baseDepth": 8,
+    "channelDepth": {
+      "alpha": 1,
+      "red": 8,
+      "green": 8,
+      "blue": 8
+    },
+    "pixels": 467856,
+    "imageStatistics": {
+      "all": {
+        "min": 0,
+        "max": 255,
+        "mean": 139.95,
+        "standardDeviation": 96.7147,
+        "kurtosis": -1.90374,
+        "skewness": -0.0899221,
+        "entropy": 0.560645
+      }
+    },
+    "channelStatistics": {
+      "alpha": {
+        "min": 255,
+        "max": 0,
+        "mean": 38.8444,
+        "standardDeviation": 91.6322,
+        "kurtosis": 1.74433,
+        "skewness": -1.93503,
+        "entropy": 0.615643
+      },
+      "red": {
+        "min": 0,
+        "max": 255,
+        "mean": 171.397,
+        "standardDeviation": 105.988,
+        "kurtosis": -1.39075,
+        "skewness": -0.704391,
+        "entropy": 0.587919
+      },
+      "green": {
+        "min": 0,
+        "max": 247,
+        "mean": 88.743,
+        "standardDeviation": 95.2527,
+        "kurtosis": -0.969089,
+        "skewness": 0.911664,
+        "entropy": 0.518452
+      },
+      "blue": {
+        "min": 0,
+        "max": 247,
+        "mean": 83.5063,
+        "standardDeviation": 93.9865,
+        "kurtosis": -0.952307,
+        "skewness": 0.946143,
+        "entropy": 0.520565
+      }
+    },
+    "alpha": "#00000000",
+    "colormapEntries": 256,
+    "colormap": [
+        "#FF3129FF","#FFF7F7FF","#291010FF","#E63129FF","#EFE6DEFF",
+      "#D63129FF","#EF3129FF","#F73129FF","#FFF7EFFF","#311010FF",
+      "#DE3129FF","#F7EFE6FF","#3A1010FF","#E6DED6FF","#C52921FF",
+      "#4A1910FF","#311919FF","#BD2921FF","#CE3129FF","#521910FF",
+      "#B52921FF","#311910FF","#631919FF","#AD2921FF","#A52921FF",
+      "#8C2119FF","#421010FF","#6B1919FF","#3A2121FF","#CE2929FF",
+      "#5A1919FF","#7B2119FF","#942121FF","#842119FF","#9C2121FF",
+      "#DED6CEFF","#732119FF","#422929FF","#EFDEDEFF","#F7EFEFFF",
+      "#D6CEC5FF","#4A3131FF","#3A2119FF","#523A3AFF","#EFE6E6FF",
+      "#5A4242FF","#421910FF","#E6D6D6FF","#F7E6E6FF","#CEC5BDFF",
+      "#DECECEFF","#3A1919FF","#634A4AFF","#B5A59CFF","#C5B5ADFF",
+      "#422921FF","#D6C5C5FF","#BDADA5FF","#6B5252FF","#4A3129FF",
+      "#A5948CFF","#AD9C94FF","#CEBDB5FF","#CEBDBDFF","#735A5AFF",
+      "#D6C5BDFF","#C5B5B5FF","#C5BDB5FF","#94847BFF","#9C8C84FF",
+      "#E6DEDEFF","#422121FF","#8C7B73FF","#7B6363FF","#731919FF",
+      "#FFEFEFFF","#BDADADFF","#84736BFF","#7B6B63FF","#BDB5ADFF",
+      "#63524AFF","#DECEC5FF","#A59494FF","#73635AFF","#B5A5A5FF",
+      "#5A1910FF","#846B6BFF","#9C8C8CFF","#4A2929FF","#8C7373FF",
+      "#AD9C9CFF","#948484FF","#523A31FF","#6B5A52FF","#5A423AFF",
+      "#5A4A42FF","#523131FF","#E6D6CEFF","#8C7B7BFF","#947B7BFF",
+      "#634A42FF","#5A3A3AFF","#B5ADA5FF","#847373FF","#52423AFF",
+      "#9C8484FF","#A58C8CFF","#4A3A31FF","#423129FF","#6B524AFF",
+      "#7B635AFF","#7B6B6BFF","#AD9494FF","#735A52FF","#9C2921FF",
+      "#634242FF","#EFDED6FF","#B59C9CFF","#6B4A4AFF","#942119FF",
+      "#3A2921FF","#736363FF","#ADA59CFF","#8C736BFF","#846B63FF",
+      "#BDA5A5FF","#7B5A5AFF","#947B73FF","#735252FF","#9C847BFF",
+      "#A58C84FF","#A59C94FF","#AD948CFF","#6B5A5AFF","#C5ADADFF",
+      "#DED6D6FF","#846363FF","#9C948CFF","#8C6B6BFF","#B59C94FF",
+      "#523129FF","#A58484FF","#4A2921FF","#6B4A42FF","#CEB5B5FF",
+      "#5A3A31FF","#635252FF","#312119FF","#F7E6DEFF","#947373FF",
+      "#7B5A52FF","#9C7B7BFF","#BDA59CFF","#5A4A4AFF","#73524AFF",
+      "#F7F7EFFF","#63423AFF","#633A3AFF","#5A3131FF","#522929FF",
+      "#84635AFF","#8C6B63FF","#FFEFE6FF","#422119FF","#9C7B73FF",
+      "#94736BFF","#6B4242FF","#C5ADA5FF","#7B5252FF","#734A4AFF",
+      "#948C84FF","#524242FF","#D6BDBDFF","#291910FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#00000000"
+    ],
+    "renderingIntent": "Perceptual",
+    "gamma": 0.454545,
+    "chromaticity": {
+      "redPrimary": {
+        "x": 0.64,
+        "y": 0.33
+      },
+      "greenPrimary": {
+        "x": 0.3,
+        "y": 0.6
+      },
+      "bluePrimary": {
+        "x": 0.15,
+        "y": 0.06
+      },
+      "whitePrimary": {
+        "x": 0.3127,
+        "y": 0.329
+      }
+    },
+    "backgroundColor": "#00000000",
+    "borderColor": "#DFDFDFFF",
+    "matteColor": "#BDBDBDFF",
+    "transparentColor": "#00000000",
+    "interlace": "None",
+    "intensity": "Undefined",
+    "compose": "Over",
+    "pageGeometry": {
+      "width": 1200,
+      "height": 1200,
+      "x": 258,
+      "y": 256
+    },
+    "originGeometry": "+258+256",
+    "dispose": "Background",
+    "delay": "4x100",
+    "iterations": 0,
+    "scene": 19,
+    "scenes": 23,
+    "compression": "LZW",
+    "orientation": "Undefined",
+    "properties": {
+      "date:create": "2025-11-11T12:13:09+00:00",
+      "date:modify": "2025-11-11T12:13:09+00:00",
+      "signature": "51891cdb3e054a2af89b9825bf4a9afcfd84b862f7c194f704b86bdf73333e0a"
+    },
+    "tainted": false,
+    "filesize": "0B",
+    "numberPixels": "467856",
+    "pixelsPerSecond": "624531B",
+    "userTime": "0.900u",
+    "elapsedTime": "0:01.749",
+    "version": "ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org"
+  }
+}
+,
+{
+  "version": "1.0",
+  "image": {
+    "name": "/var/www/imageconvert_usr/data/www/imageconvert.org/image/public/uploadt/tablya_loading.gif",
+    "format": "GIF",
+    "formatDescription": "CompuServe graphics interchange format",
+    "mimeType": "image/gif",
+    "class": "PseudoClass",
+    "geometry": {
+      "width": 684,
+      "height": 684,
+      "x": 0,
+      "y": 0
+    },
+    "units": "Undefined",
+    "type": "PaletteAlpha",
+    "endianness": "Undefined",
+    "colorspace": "sRGB",
+    "depth": 8,
+    "baseDepth": 8,
+    "channelDepth": {
+      "alpha": 1,
+      "red": 8,
+      "green": 8,
+      "blue": 8
+    },
+    "pixels": 467856,
+    "imageStatistics": {
+      "all": {
+        "min": 0,
+        "max": 255,
+        "mean": 139.95,
+        "standardDeviation": 96.7147,
+        "kurtosis": -1.90374,
+        "skewness": -0.0899221,
+        "entropy": 0.560645
+      }
+    },
+    "channelStatistics": {
+      "alpha": {
+        "min": 255,
+        "max": 0,
+        "mean": 38.8444,
+        "standardDeviation": 91.6322,
+        "kurtosis": 1.74433,
+        "skewness": -1.93503,
+        "entropy": 0.615643
+      },
+      "red": {
+        "min": 0,
+        "max": 255,
+        "mean": 171.397,
+        "standardDeviation": 105.988,
+        "kurtosis": -1.39075,
+        "skewness": -0.704391,
+        "entropy": 0.587919
+      },
+      "green": {
+        "min": 0,
+        "max": 247,
+        "mean": 88.743,
+        "standardDeviation": 95.2527,
+        "kurtosis": -0.969089,
+        "skewness": 0.911664,
+        "entropy": 0.518452
+      },
+      "blue": {
+        "min": 0,
+        "max": 247,
+        "mean": 83.5063,
+        "standardDeviation": 93.9865,
+        "kurtosis": -0.952307,
+        "skewness": 0.946143,
+        "entropy": 0.520565
+      }
+    },
+    "alpha": "#00000000",
+    "colormapEntries": 256,
+    "colormap": [
+        "#FF3129FF","#FFF7F7FF","#291010FF","#E63129FF","#EFE6DEFF",
+      "#D63129FF","#EF3129FF","#F73129FF","#FFF7EFFF","#311010FF",
+      "#DE3129FF","#F7EFE6FF","#3A1010FF","#E6DED6FF","#C52921FF",
+      "#4A1910FF","#311919FF","#BD2921FF","#CE3129FF","#521910FF",
+      "#B52921FF","#311910FF","#631919FF","#AD2921FF","#A52921FF",
+      "#8C2119FF","#421010FF","#6B1919FF","#3A2121FF","#CE2929FF",
+      "#5A1919FF","#7B2119FF","#942121FF","#842119FF","#9C2121FF",
+      "#DED6CEFF","#732119FF","#422929FF","#EFDEDEFF","#F7EFEFFF",
+      "#D6CEC5FF","#4A3131FF","#3A2119FF","#523A3AFF","#EFE6E6FF",
+      "#5A4242FF","#421910FF","#E6D6D6FF","#F7E6E6FF","#CEC5BDFF",
+      "#DECECEFF","#3A1919FF","#634A4AFF","#B5A59CFF","#C5B5ADFF",
+      "#422921FF","#D6C5C5FF","#BDADA5FF","#6B5252FF","#4A3129FF",
+      "#A5948CFF","#AD9C94FF","#CEBDB5FF","#CEBDBDFF","#735A5AFF",
+      "#D6C5BDFF","#C5B5B5FF","#C5BDB5FF","#94847BFF","#9C8C84FF",
+      "#E6DEDEFF","#422121FF","#8C7B73FF","#7B6363FF","#731919FF",
+      "#FFEFEFFF","#BDADADFF","#84736BFF","#7B6B63FF","#BDB5ADFF",
+      "#63524AFF","#DECEC5FF","#A59494FF","#73635AFF","#B5A5A5FF",
+      "#5A1910FF","#846B6BFF","#9C8C8CFF","#4A2929FF","#8C7373FF",
+      "#AD9C9CFF","#948484FF","#523A31FF","#6B5A52FF","#5A423AFF",
+      "#5A4A42FF","#523131FF","#E6D6CEFF","#8C7B7BFF","#947B7BFF",
+      "#634A42FF","#5A3A3AFF","#B5ADA5FF","#847373FF","#52423AFF",
+      "#9C8484FF","#A58C8CFF","#4A3A31FF","#423129FF","#6B524AFF",
+      "#7B635AFF","#7B6B6BFF","#AD9494FF","#735A52FF","#9C2921FF",
+      "#634242FF","#EFDED6FF","#B59C9CFF","#6B4A4AFF","#942119FF",
+      "#3A2921FF","#736363FF","#ADA59CFF","#8C736BFF","#846B63FF",
+      "#BDA5A5FF","#7B5A5AFF","#947B73FF","#735252FF","#9C847BFF",
+      "#A58C84FF","#A59C94FF","#AD948CFF","#6B5A5AFF","#C5ADADFF",
+      "#DED6D6FF","#846363FF","#9C948CFF","#8C6B6BFF","#B59C94FF",
+      "#523129FF","#A58484FF","#4A2921FF","#6B4A42FF","#CEB5B5FF",
+      "#5A3A31FF","#635252FF","#312119FF","#F7E6DEFF","#947373FF",
+      "#7B5A52FF","#9C7B7BFF","#BDA59CFF","#5A4A4AFF","#73524AFF",
+      "#F7F7EFFF","#63423AFF","#633A3AFF","#5A3131FF","#522929FF",
+      "#84635AFF","#8C6B63FF","#FFEFE6FF","#422119FF","#9C7B73FF",
+      "#94736BFF","#6B4242FF","#C5ADA5FF","#7B5252FF","#734A4AFF",
+      "#948C84FF","#524242FF","#D6BDBDFF","#291910FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#00000000"
+    ],
+    "renderingIntent": "Perceptual",
+    "gamma": 0.454545,
+    "chromaticity": {
+      "redPrimary": {
+        "x": 0.64,
+        "y": 0.33
+      },
+      "greenPrimary": {
+        "x": 0.3,
+        "y": 0.6
+      },
+      "bluePrimary": {
+        "x": 0.15,
+        "y": 0.06
+      },
+      "whitePrimary": {
+        "x": 0.3127,
+        "y": 0.329
+      }
+    },
+    "backgroundColor": "#00000000",
+    "borderColor": "#DFDFDFFF",
+    "matteColor": "#BDBDBDFF",
+    "transparentColor": "#00000000",
+    "interlace": "None",
+    "intensity": "Undefined",
+    "compose": "Over",
+    "pageGeometry": {
+      "width": 1200,
+      "height": 1200,
+      "x": 258,
+      "y": 256
+    },
+    "originGeometry": "+258+256",
+    "dispose": "Background",
+    "delay": "4x100",
+    "iterations": 0,
+    "scene": 20,
+    "scenes": 23,
+    "compression": "LZW",
+    "orientation": "Undefined",
+    "properties": {
+      "date:create": "2025-11-11T12:13:09+00:00",
+      "date:modify": "2025-11-11T12:13:09+00:00",
+      "signature": "51891cdb3e054a2af89b9825bf4a9afcfd84b862f7c194f704b86bdf73333e0a"
+    },
+    "tainted": false,
+    "filesize": "0B",
+    "numberPixels": "467856",
+    "pixelsPerSecond": "600450B",
+    "userTime": "0.940u",
+    "elapsedTime": "0:01.779",
+    "version": "ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org"
+  }
+}
+,
+{
+  "version": "1.0",
+  "image": {
+    "name": "/var/www/imageconvert_usr/data/www/imageconvert.org/image/public/uploadt/tablya_loading.gif",
+    "format": "GIF",
+    "formatDescription": "CompuServe graphics interchange format",
+    "mimeType": "image/gif",
+    "class": "PseudoClass",
+    "geometry": {
+      "width": 684,
+      "height": 684,
+      "x": 0,
+      "y": 0
+    },
+    "units": "Undefined",
+    "type": "PaletteAlpha",
+    "endianness": "Undefined",
+    "colorspace": "sRGB",
+    "depth": 8,
+    "baseDepth": 8,
+    "channelDepth": {
+      "alpha": 1,
+      "red": 8,
+      "green": 8,
+      "blue": 8
+    },
+    "pixels": 467856,
+    "imageStatistics": {
+      "all": {
+        "min": 0,
+        "max": 255,
+        "mean": 139.95,
+        "standardDeviation": 96.7147,
+        "kurtosis": -1.90374,
+        "skewness": -0.0899221,
+        "entropy": 0.560645
+      }
+    },
+    "channelStatistics": {
+      "alpha": {
+        "min": 255,
+        "max": 0,
+        "mean": 38.8444,
+        "standardDeviation": 91.6322,
+        "kurtosis": 1.74433,
+        "skewness": -1.93503,
+        "entropy": 0.615643
+      },
+      "red": {
+        "min": 0,
+        "max": 255,
+        "mean": 171.397,
+        "standardDeviation": 105.988,
+        "kurtosis": -1.39075,
+        "skewness": -0.704391,
+        "entropy": 0.587919
+      },
+      "green": {
+        "min": 0,
+        "max": 247,
+        "mean": 88.743,
+        "standardDeviation": 95.2527,
+        "kurtosis": -0.969089,
+        "skewness": 0.911664,
+        "entropy": 0.518452
+      },
+      "blue": {
+        "min": 0,
+        "max": 247,
+        "mean": 83.5063,
+        "standardDeviation": 93.9865,
+        "kurtosis": -0.952307,
+        "skewness": 0.946143,
+        "entropy": 0.520565
+      }
+    },
+    "alpha": "#00000000",
+    "colormapEntries": 256,
+    "colormap": [
+        "#FF3129FF","#FFF7F7FF","#291010FF","#E63129FF","#EFE6DEFF",
+      "#D63129FF","#EF3129FF","#F73129FF","#FFF7EFFF","#311010FF",
+      "#DE3129FF","#F7EFE6FF","#3A1010FF","#E6DED6FF","#C52921FF",
+      "#4A1910FF","#311919FF","#BD2921FF","#CE3129FF","#521910FF",
+      "#B52921FF","#311910FF","#631919FF","#AD2921FF","#A52921FF",
+      "#8C2119FF","#421010FF","#6B1919FF","#3A2121FF","#CE2929FF",
+      "#5A1919FF","#7B2119FF","#942121FF","#842119FF","#9C2121FF",
+      "#DED6CEFF","#732119FF","#422929FF","#EFDEDEFF","#F7EFEFFF",
+      "#D6CEC5FF","#4A3131FF","#3A2119FF","#523A3AFF","#EFE6E6FF",
+      "#5A4242FF","#421910FF","#E6D6D6FF","#F7E6E6FF","#CEC5BDFF",
+      "#DECECEFF","#3A1919FF","#634A4AFF","#B5A59CFF","#C5B5ADFF",
+      "#422921FF","#D6C5C5FF","#BDADA5FF","#6B5252FF","#4A3129FF",
+      "#A5948CFF","#AD9C94FF","#CEBDB5FF","#CEBDBDFF","#735A5AFF",
+      "#D6C5BDFF","#C5B5B5FF","#C5BDB5FF","#94847BFF","#9C8C84FF",
+      "#E6DEDEFF","#422121FF","#8C7B73FF","#7B6363FF","#731919FF",
+      "#FFEFEFFF","#BDADADFF","#84736BFF","#7B6B63FF","#BDB5ADFF",
+      "#63524AFF","#DECEC5FF","#A59494FF","#73635AFF","#B5A5A5FF",
+      "#5A1910FF","#846B6BFF","#9C8C8CFF","#4A2929FF","#8C7373FF",
+      "#AD9C9CFF","#948484FF","#523A31FF","#6B5A52FF","#5A423AFF",
+      "#5A4A42FF","#523131FF","#E6D6CEFF","#8C7B7BFF","#947B7BFF",
+      "#634A42FF","#5A3A3AFF","#B5ADA5FF","#847373FF","#52423AFF",
+      "#9C8484FF","#A58C8CFF","#4A3A31FF","#423129FF","#6B524AFF",
+      "#7B635AFF","#7B6B6BFF","#AD9494FF","#735A52FF","#9C2921FF",
+      "#634242FF","#EFDED6FF","#B59C9CFF","#6B4A4AFF","#942119FF",
+      "#3A2921FF","#736363FF","#ADA59CFF","#8C736BFF","#846B63FF",
+      "#BDA5A5FF","#7B5A5AFF","#947B73FF","#735252FF","#9C847BFF",
+      "#A58C84FF","#A59C94FF","#AD948CFF","#6B5A5AFF","#C5ADADFF",
+      "#DED6D6FF","#846363FF","#9C948CFF","#8C6B6BFF","#B59C94FF",
+      "#523129FF","#A58484FF","#4A2921FF","#6B4A42FF","#CEB5B5FF",
+      "#5A3A31FF","#635252FF","#312119FF","#F7E6DEFF","#947373FF",
+      "#7B5A52FF","#9C7B7BFF","#BDA59CFF","#5A4A4AFF","#73524AFF",
+      "#F7F7EFFF","#63423AFF","#633A3AFF","#5A3131FF","#522929FF",
+      "#84635AFF","#8C6B63FF","#FFEFE6FF","#422119FF","#9C7B73FF",
+      "#94736BFF","#6B4242FF","#C5ADA5FF","#7B5252FF","#734A4AFF",
+      "#948C84FF","#524242FF","#D6BDBDFF","#291910FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#00000000"
+    ],
+    "renderingIntent": "Perceptual",
+    "gamma": 0.454545,
+    "chromaticity": {
+      "redPrimary": {
+        "x": 0.64,
+        "y": 0.33
+      },
+      "greenPrimary": {
+        "x": 0.3,
+        "y": 0.6
+      },
+      "bluePrimary": {
+        "x": 0.15,
+        "y": 0.06
+      },
+      "whitePrimary": {
+        "x": 0.3127,
+        "y": 0.329
+      }
+    },
+    "backgroundColor": "#00000000",
+    "borderColor": "#DFDFDFFF",
+    "matteColor": "#BDBDBDFF",
+    "transparentColor": "#00000000",
+    "interlace": "None",
+    "intensity": "Undefined",
+    "compose": "Over",
+    "pageGeometry": {
+      "width": 1200,
+      "height": 1200,
+      "x": 258,
+      "y": 256
+    },
+    "originGeometry": "+258+256",
+    "dispose": "Background",
+    "delay": "4x100",
+    "iterations": 0,
+    "scene": 21,
+    "scenes": 23,
+    "compression": "LZW",
+    "orientation": "Undefined",
+    "properties": {
+      "date:create": "2025-11-11T12:13:09+00:00",
+      "date:modify": "2025-11-11T12:13:09+00:00",
+      "signature": "51891cdb3e054a2af89b9825bf4a9afcfd84b862f7c194f704b86bdf73333e0a"
+    },
+    "tainted": false,
+    "filesize": "0B",
+    "numberPixels": "467856",
+    "pixelsPerSecond": "581919B",
+    "userTime": "0.970u",
+    "elapsedTime": "0:01.803",
+    "version": "ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org"
+  }
+}
+,
+{
+  "version": "1.0",
+  "image": {
+    "name": "/var/www/imageconvert_usr/data/www/imageconvert.org/image/public/uploadt/tablya_loading.gif",
+    "format": "json",
+    "formatDescription": "The image format and characteristics",
+    "mimeType": "application/json",
+    "class": "PseudoClass",
+    "geometry": {
+      "width": 684,
+      "height": 684,
+      "x": 0,
+      "y": 0
+    },
+    "units": "Undefined",
+    "type": "PaletteAlpha",
+    "endianness": "Undefined",
+    "colorspace": "sRGB",
+    "depth": 8,
+    "baseDepth": 8,
+    "channelDepth": {
+      "alpha": 1,
+      "red": 8,
+      "green": 8,
+      "blue": 8
+    },
+    "pixels": 467856,
+    "imageStatistics": {
+      "all": {
+        "min": 0,
+        "max": 255,
+        "mean": 139.95,
+        "standardDeviation": 96.7147,
+        "kurtosis": -1.90374,
+        "skewness": -0.0899221,
+        "entropy": 0.560645
+      }
+    },
+    "channelStatistics": {
+      "alpha": {
+        "min": 255,
+        "max": 0,
+        "mean": 38.8444,
+        "standardDeviation": 91.6322,
+        "kurtosis": 1.74433,
+        "skewness": -1.93503,
+        "entropy": 0.615643
+      },
+      "red": {
+        "min": 0,
+        "max": 255,
+        "mean": 171.397,
+        "standardDeviation": 105.988,
+        "kurtosis": -1.39075,
+        "skewness": -0.704391,
+        "entropy": 0.587919
+      },
+      "green": {
+        "min": 0,
+        "max": 247,
+        "mean": 88.743,
+        "standardDeviation": 95.2527,
+        "kurtosis": -0.969089,
+        "skewness": 0.911664,
+        "entropy": 0.518452
+      },
+      "blue": {
+        "min": 0,
+        "max": 247,
+        "mean": 83.5063,
+        "standardDeviation": 93.9865,
+        "kurtosis": -0.952307,
+        "skewness": 0.946143,
+        "entropy": 0.520565
+      }
+    },
+    "alpha": "#00000000",
+    "colormapEntries": 256,
+    "colormap": [
+        "#FF3129FF","#FFF7F7FF","#291010FF","#E63129FF","#EFE6DEFF",
+      "#D63129FF","#EF3129FF","#F73129FF","#FFF7EFFF","#311010FF",
+      "#DE3129FF","#F7EFE6FF","#3A1010FF","#E6DED6FF","#C52921FF",
+      "#4A1910FF","#311919FF","#BD2921FF","#CE3129FF","#521910FF",
+      "#B52921FF","#311910FF","#631919FF","#AD2921FF","#A52921FF",
+      "#8C2119FF","#421010FF","#6B1919FF","#3A2121FF","#CE2929FF",
+      "#5A1919FF","#7B2119FF","#942121FF","#842119FF","#9C2121FF",
+      "#DED6CEFF","#732119FF","#422929FF","#EFDEDEFF","#F7EFEFFF",
+      "#D6CEC5FF","#4A3131FF","#3A2119FF","#523A3AFF","#EFE6E6FF",
+      "#5A4242FF","#421910FF","#E6D6D6FF","#F7E6E6FF","#CEC5BDFF",
+      "#DECECEFF","#3A1919FF","#634A4AFF","#B5A59CFF","#C5B5ADFF",
+      "#422921FF","#D6C5C5FF","#BDADA5FF","#6B5252FF","#4A3129FF",
+      "#A5948CFF","#AD9C94FF","#CEBDB5FF","#CEBDBDFF","#735A5AFF",
+      "#D6C5BDFF","#C5B5B5FF","#C5BDB5FF","#94847BFF","#9C8C84FF",
+      "#E6DEDEFF","#422121FF","#8C7B73FF","#7B6363FF","#731919FF",
+      "#FFEFEFFF","#BDADADFF","#84736BFF","#7B6B63FF","#BDB5ADFF",
+      "#63524AFF","#DECEC5FF","#A59494FF","#73635AFF","#B5A5A5FF",
+      "#5A1910FF","#846B6BFF","#9C8C8CFF","#4A2929FF","#8C7373FF",
+      "#AD9C9CFF","#948484FF","#523A31FF","#6B5A52FF","#5A423AFF",
+      "#5A4A42FF","#523131FF","#E6D6CEFF","#8C7B7BFF","#947B7BFF",
+      "#634A42FF","#5A3A3AFF","#B5ADA5FF","#847373FF","#52423AFF",
+      "#9C8484FF","#A58C8CFF","#4A3A31FF","#423129FF","#6B524AFF",
+      "#7B635AFF","#7B6B6BFF","#AD9494FF","#735A52FF","#9C2921FF",
+      "#634242FF","#EFDED6FF","#B59C9CFF","#6B4A4AFF","#942119FF",
+      "#3A2921FF","#736363FF","#ADA59CFF","#8C736BFF","#846B63FF",
+      "#BDA5A5FF","#7B5A5AFF","#947B73FF","#735252FF","#9C847BFF",
+      "#A58C84FF","#A59C94FF","#AD948CFF","#6B5A5AFF","#C5ADADFF",
+      "#DED6D6FF","#846363FF","#9C948CFF","#8C6B6BFF","#B59C94FF",
+      "#523129FF","#A58484FF","#4A2921FF","#6B4A42FF","#CEB5B5FF",
+      "#5A3A31FF","#635252FF","#312119FF","#F7E6DEFF","#947373FF",
+      "#7B5A52FF","#9C7B7BFF","#BDA59CFF","#5A4A4AFF","#73524AFF",
+      "#F7F7EFFF","#63423AFF","#633A3AFF","#5A3131FF","#522929FF",
+      "#84635AFF","#8C6B63FF","#FFEFE6FF","#422119FF","#9C7B73FF",
+      "#94736BFF","#6B4242FF","#C5ADA5FF","#7B5252FF","#734A4AFF",
+      "#948C84FF","#524242FF","#D6BDBDFF","#291910FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#000000FF","#000000FF","#000000FF","#000000FF","#000000FF",
+      "#00000000"
+    ],
+    "renderingIntent": "Perceptual",
+    "gamma": 0.454545,
+    "chromaticity": {
+      "redPrimary": {
+        "x": 0.64,
+        "y": 0.33
+      },
+      "greenPrimary": {
+        "x": 0.3,
+        "y": 0.6
+      },
+      "bluePrimary": {
+        "x": 0.15,
+        "y": 0.06
+      },
+      "whitePrimary": {
+        "x": 0.3127,
+        "y": 0.329
+      }
+    },
+    "backgroundColor": "#00000000",
+    "borderColor": "#DFDFDFFF",
+    "matteColor": "#BDBDBDFF",
+    "transparentColor": "#00000000",
+    "interlace": "None",
+    "intensity": "Undefined",
+    "compose": "Over",
+    "pageGeometry": {
+      "width": 1200,
+      "height": 1200,
+      "x": 258,
+      "y": 256
+    },
+    "originGeometry": "+258+256",
+    "dispose": "Background",
+    "delay": "4x100",
+    "iterations": 0,
+    "scene": 22,
+    "scenes": 23,
+    "compression": "LZW",
+    "orientation": "Undefined",
+    "properties": {
+      "date:create": "2025-11-11T12:13:09+00:00",
+      "date:modify": "2025-11-11T12:13:09+00:00",
+      "signature": "51891cdb3e054a2af89b9825bf4a9afcfd84b862f7c194f704b86bdf73333e0a"
+    },
+    "tainted": false,
+    "filesize": "2.37672MB",
+    "numberPixels": "467856",
+    "pixelsPerSecond": "567167B",
+    "userTime": "1.000u",
+    "elapsedTime": "0:01.824",
+    "version": "ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https://imagemagick.org"
+  }
+}
+]

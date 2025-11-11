@@ -1,17 +1,17 @@
 import { View, Image, TouchableOpacity } from "react-native";
-import { HeartIcon, StarIcon } from "phosphor-react-native";
+import { StarIcon } from "phosphor-react-native";
 import { useSelector } from "react-redux";
 import { getCookerCardStyle } from "../../../assets/styles/customer/cookerCardStyle";
 import AppText from "../../shared/AppText";
-import { useState } from "react";
 import { useNavigation } from "@react-navigation/native";
 import { PATHS } from "../../../router/paths";
 import LikeBtn from "../../shared/buttons/LikeBtn";
+import { truncateText } from "../../../lib/helper/truncateText";
 // import LikeBtn from "../../../shared/LikeBtn";
 
 const CookerCard = ({ cooker }) => {
   const { navigate } = useNavigation();
-  const [isFavourite, setFavourite] = useState(false);
+
   const theme = useSelector((state) => state.theme.colors);
   const style = getCookerCardStyle(theme);
 
@@ -27,7 +27,9 @@ const CookerCard = ({ cooker }) => {
           style={style.cookerImg}
         />
         <View style={{ gap: 10 }}>
-          <AppText style={style.cookerTitle}>{cooker.users?.name}</AppText>
+          <AppText style={style.cookerTitle}>
+            {truncateText(cooker.kitchen_name || cooker.users?.name, 17)}
+          </AppText>
           <View style={style.reviewContainer}>
             <StarIcon size={16} weight="fill" color={theme.warning} />
             <AppText style={style.reviewTxt}>
@@ -44,7 +46,7 @@ const CookerCard = ({ cooker }) => {
       </View>
       {/* TODO: add favorite functionality later */}
       <View style={{ alignSelf: "flex-end" }}>
-        <LikeBtn />
+        <LikeBtn cookerID={cooker.user_id} />
       </View>
     </View>
   );

@@ -7,6 +7,7 @@ import MealScreen from "../../src/screens/customer/home/MealScreen";
 import CartScreen from "../../src/screens/customer/cart/CartScreen";
 import CustomerMainRouter from "./CustomerMainRouter";
 import CookerProfileScreen from "../../src/screens/customer/home/CookerProfileScreen";
+import AllCookersScreen from "../../src/screens/customer/home/AllCookersScreen";
 const Stack = createNativeStackNavigator();
 const { Navigator, Screen } = Stack;
 
@@ -28,6 +29,7 @@ const CustomerHomeRouter = () => {
         name={PATHS.COOKER_PROFILE_SCREEN}
         component={CookerProfileScreen}
       />
+      <Screen name={PATHS.ALL_COOKER_SCREEN} component={AllCookersScreen} />
       <Screen
         name={PATHS.PERSONEL_INFO_SCREEN}
         component={PersonalInfoScreen}

@@ -1,11 +1,19 @@
-import { TouchableOpacity, View } from "react-native";
-import { useSelector } from "react-redux";
+import { View } from "react-native";
+import { useDispatch, useSelector } from "react-redux";
 import { getMenuStyle } from "../../../assets/styles/customer/menuStyle";
 import AppText from "../../shared/AppText";
 import DropdownSelector from "../../shared/DropdownSelector";
 import { useState } from "react";
+import Loading from "../../shared/Loading";
 
-const Menu = ({ menu }) => {
+import {
+  addToCart,
+  decreaseQuantity,
+  increaseQuantity,
+} from "../../../lib/redux/features/cartSlice";
+import MenuItem from "./MenuItem";
+
+const Menu = ({ menu, isLoading }) => {
   const theme = useSelector((state) => state.theme.colors);
   const style = getMenuStyle(theme);
 
@@ -21,6 +29,11 @@ const Menu = ({ menu }) => {
   ];
 
   // --------------------------------------------------- //
+
+  // loading till data is loaded
+  if (isLoading) return <Loading visible={isLoading} message={"loading"} />;
+  // console.log(menu);
+
   // Check if menu is undefined, null, or empty array
   if (!menu || menu.length === 0) {
     return (
@@ -32,6 +45,8 @@ const Menu = ({ menu }) => {
     );
   }
 
+  // console.log(menu[0]);
+  // displaying menu items
   return (
     <View style={style.container}>
       <View style={style.header}>
@@ -42,11 +57,9 @@ const Menu = ({ menu }) => {
           setSelectedCategory={setSelectedCategory}
         />
       </View>
-      <View>
+      <View style={style.list}>
         {menu.map((item) => (
-          <View key={item.id} style={style.itemCard}>
-            <AppText style={style.itemTitle}>{item.title}</AppText>
-          </View>
+          <MenuItem key={item.id} item={item} />
         ))}
       </View>
     </View>

@@ -26,6 +26,7 @@ const CookerProfileScreen = () => {
   } = useGetMenuItemsByCookerIdQuery(cooker.user_id);
   // console.log(cooker);
   //   if (!isLoading) console.log(menu[0]);
+  // console.log(menu);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
@@ -34,7 +35,7 @@ const CookerProfileScreen = () => {
       <View style={style.container}>
         <ScrollView>
           <CookerProfileCard cooker={cooker} />
-          <Menu menu={menu} />
+          <Menu menu={menu} isLoading={isLoading} />
         </ScrollView>
       </View>
     </SafeAreaView>
