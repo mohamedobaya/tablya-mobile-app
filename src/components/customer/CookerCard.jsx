@@ -46,7 +46,10 @@ const CookerCard = ({ cooker }) => {
       </View>
       {/* TODO: add favorite functionality later */}
       <View style={{ alignSelf: "flex-end" }}>
-        <LikeBtn cookerID={cooker.user_id} />
+        <LikeBtn
+          cookerID={cooker.user_id}
+          cookerName={cooker.kitchen_name || cooker.users?.name}
+        />
       </View>
     </View>
   );

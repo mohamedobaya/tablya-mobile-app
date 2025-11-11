@@ -13,6 +13,7 @@ import {
   selectItemQuantity,
 } from "../../../lib/redux/features/cartSlice";
 import AppText from "../AppText";
+import { showToast } from "../feedback/toasters";
 
 const CartItemBtn = ({ item }) => {
   const dispatch = useDispatch();
@@ -26,10 +27,16 @@ const CartItemBtn = ({ item }) => {
   // cart logic
   const handleAddToCart = (item) => {
     dispatch(addToCart(item));
+    if (itemQuantity === 0) {
+      showToast(`${item.title} is added to cart`);
+    }
   };
 
   const handleIncreaseQuantity = (id, stock) => {
     if (itemQuantity < stock) dispatch(increaseQuantity(id));
+    if (itemQuantity === item.stock) {
+      showToast("Maximum stock reached", `Can't get more ${item.title}`);
+    }
   };
 
   const handleDecreaseQuantity = (id) => {

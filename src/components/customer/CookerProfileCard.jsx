@@ -26,7 +26,10 @@ const CookerProfileCard = ({ cooker }) => {
             </View>
           </View>
           <View style={{ alignSelf: "flex-start" }}>
-            <LikeBtn cookerID={cooker.user_id} />
+            <LikeBtn
+              cookerID={cooker.user_id}
+              cookerName={cooker.kitchen_name || cooker.users?.name}
+            />
           </View>
         </View>
       </View>

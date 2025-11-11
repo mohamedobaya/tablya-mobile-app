@@ -5,8 +5,9 @@ import {
   useToggleFavoriteCookerMutation,
   useGetFavoriteCookersByCustomerQuery,
 } from "../../../lib/redux/APIs/favouritesAPI";
+import { showToast } from "../feedback/toasters";
 
-const LikeBtn = ({ cookerID }) => {
+const LikeBtn = ({ cookerID, cookerName }) => {
   const userData = useSelector((state) => state.auth.userData);
   const theme = useSelector((state) => state.theme.colors);
   const style = getStyle(theme);
@@ -33,12 +34,15 @@ const LikeBtn = ({ cookerID }) => {
       console.warn("User not logged in");
       return;
     }
-
+    // successToast("Liked", "Liked");
     try {
       await toggleFavorite({
         customerId: userId,
         cookerId: cookerID,
       }).unwrap();
+
+      if (!isFavourite) showToast(`You liked ${cookerName}`, "");
+      else showToast(`You unliked ${cookerName}`, "");
     } catch (error) {
       console.error("Failed to toggle favorite:", error);
     }
