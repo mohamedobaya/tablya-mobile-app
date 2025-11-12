@@ -151,11 +151,11 @@ export const getFormStyle = (theme) => {
 
     inputError: {
       borderWidth: 1,
-      borderColor: theme.Error,
+      borderColor: theme.error,
     },
 
     errorText: {
-      color: theme.Error,
+      color: theme.error,
       marginTop: 4,
       marginLeft: 4,
     },

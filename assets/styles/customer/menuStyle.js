@@ -10,6 +10,7 @@ export const getMenuStyle = (theme) => {
       paddingVertical: 16,
       paddingHorizontal: 16,
       marginVertical: 10,
+      marginBottom: 50,
     },
     header: {
       flexDirection: "row",

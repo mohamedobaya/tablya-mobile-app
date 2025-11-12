@@ -20,6 +20,7 @@ import { PATHS } from "../../router/paths";
 import { loginUser } from "../../lib/redux/features/auth/loginSlice";
 import { loginSchema } from "../../lib/validation/loginValidation";
 import Loading from "../shared/Loading";
+import { showToast } from "../shared/feedback/toasters";
 
 const LoginScreen = () => {
   // navigation
@@ -60,11 +61,12 @@ const LoginScreen = () => {
 
       if (resultAction.error) {
         console.log("Login error:", resultAction.error);
-        Alert.alert(
-          "Login Failed",
-          resultAction.error.message || "Invalid email or password",
-          [{ text: "OK" }]
-        );
+        // Alert.alert(
+        //   "Login Failed",
+        //   resultAction.error.message || "Invalid email or password",
+        //   [{ text: "OK" }]
+        // );
+        showToast("Login Failed", "Invalid email or password");
         return;
       }
 
@@ -92,15 +94,17 @@ const LoginScreen = () => {
         navigation.navigate(targetRoute);
       } else {
         // Handle login error
-        Alert.alert(
-          "Login Failed",
-          resultAction.payload || "Invalid email or password",
-          [{ text: "OK" }]
-        );
+        // Alert.alert(
+        //   "Login Failed",
+        //   resultAction.payload || "Invalid email or password",
+        //   [{ text: "OK" }]
+        // );
+        showToast("Login Failed", "Invalid email or password");
       }
     } catch (err) {
       console.log("Login error:", err);
-      Alert.alert("Error", "An unexpected error occurred", [{ text: "OK" }]);
+      // Alert.alert("Error", "An unexpected error occurred", [{ text: "OK" }]);
+      showToast("Error", "An unexpected error occurred");
     }
   };
 
@@ -121,7 +125,7 @@ const LoginScreen = () => {
               Continue your homemade {"\n"}experience
             </AppText>
 
-            {error && (
+            {/* {error && (
               <View
                 style={{
                   marginBottom: 15,
@@ -130,11 +134,13 @@ const LoginScreen = () => {
                   borderRadius: 8,
                 }}
               >
-                <AppText style={{ color: "#c00", textAlign: "center" }}>
+                <AppText
+                  style={{ color: theme.mainFixed, textAlign: "center" }}
+                >
                   {error}
                 </AppText>
               </View>
-            )}
+            )} */}
 
             <FormInput
               name="email"

@@ -1,7 +1,13 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet, Dimensions } from "react-native";
+
+const { height: screenHeight } = Dimensions.get("window");
 
 export const getCookerProfileStyle = (theme) => {
   return StyleSheet.create({
+    container: {
+      borderRadius: 16,
+      paddingBottom: screenHeight * 0.1, // 10% of screen height
+    },
     card: {
       width: "95%",
       marginHorizontal: "auto",

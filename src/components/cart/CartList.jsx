@@ -8,7 +8,7 @@ import { useNavigation } from "@react-navigation/native";
 import { PATHS } from "../../../router/paths";
 
 const CartList = () => {
-  const { navigate } = useNavigation();
+  const { navigate, goBack } = useNavigation();
   const cart = useSelector((state) => state.cart);
   const theme = useSelector((state) => state.theme.colors);
   const style = getCartListStyle(theme);
@@ -43,10 +43,7 @@ const CartList = () => {
           </View>
         )}
       </View>
-      <TouchableOpacity
-        style={style.continueBtn}
-        onPress={() => navigate(PATHS.CUSTOMER_MAIN_ROUTER)}
-      >
+      <TouchableOpacity style={style.continueBtn} onPress={goBack}>
         <CaretLeftIcon size={26} weight="bold" color={theme.mainFixed} />
         <AppText style={style.continueTxt}>Continue Shopping</AppText>
       </TouchableOpacity>

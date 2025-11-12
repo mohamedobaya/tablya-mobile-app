@@ -77,11 +77,48 @@ export const getOrderSummaryStyle = (theme) => {
       flexDirection: "row",
       alignItems: "center",
       gap: 8,
+      paddingRight: 60,
     },
     deliveryItemTxt: {
       fontSize: 16,
       fontWeight: 300,
       color: theme.textMain,
+      lineHeight: 25,
+    },
+    subSection: {
+      marginBottom: 20,
+    },
+    subTitleContainer: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 5,
+    },
+    subTitle: {
+      fontWeight: 500,
+      fontSize: 18,
+      marginVertical: 10,
+      color: theme.textMain,
+    },
+    subOptional: {
+      fontWeight: 300,
+      fontSize: 12,
+      color: theme.textMain,
+    },
+    checkOutBtn: {
+      backgroundColor: theme.mainFixed,
+      alignItems: "center",
+      paddingVertical: 16,
+      paddingHorizontal: 16,
+      borderRadius: 16,
+      borderWidth: 2,
+      borderColor: theme.mainFixed,
+      marginBottom: 10,
+    },
+    checkOutTxt: {
+      fontWeight: 500,
+      fontSize: 20,
+      color: theme.white,
+      textTransform: "capitalize",
     },
   });
 };

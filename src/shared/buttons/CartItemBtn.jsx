@@ -43,6 +43,8 @@ const CartItemBtn = ({ item }) => {
     if (itemQuantity > 0) dispatch(decreaseQuantity(id));
   };
 
+  // console.log(itemQuantity, item.stock);
+
   return (
     <View>
       {itemQuantity === 0 ? (
