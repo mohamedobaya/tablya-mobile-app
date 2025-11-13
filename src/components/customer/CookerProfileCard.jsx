@@ -6,6 +6,7 @@ import AvailableBill from "../../shared/AvailableBill";
 import LikeBtn from "../../shared/buttons/LikeBtn";
 import { AtIcon, ClockIcon, PhoneIcon, StarIcon } from "phosphor-react-native";
 import { convertTo12Hour } from "../../../lib/helper/timeConvert";
+import { truncateText } from "../../../lib/helper/truncateText";
 
 const CookerProfileCard = ({ cooker }) => {
   const theme = useSelector((state) => state.theme.colors);
@@ -21,7 +22,9 @@ const CookerProfileCard = ({ cooker }) => {
               style={style.cookerImg}
             />
             <View style={{ gap: 10 }}>
-              <AppText style={style.cookerName}>{cooker.users?.name}</AppText>
+              <AppText style={style.cookerName}>
+                {truncateText(cooker.kitchen_name || cooker.users?.name, 15)}
+              </AppText>
               <AvailableBill isAvailable={cooker.is_available} />
             </View>
           </View>

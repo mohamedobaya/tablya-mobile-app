@@ -61,7 +61,10 @@ const OrderSummary = () => {
         <View style={style.deliveryInfo}>
           <View style={style.deliveryItem}>
             <MapPinIcon color={theme.mainFixed} weight="fill" />
-            <AppText style={style.deliveryItemTxt}>{user.address}</AppText>
+            <AppText style={style.deliveryItemTxt}>
+              {truncateText(user.address, 35)}
+              {/* {user.address} */}
+            </AppText>
           </View>
           <View style={style.deliveryItem}>
             <ClockIcon color={theme.mainFixed} weight="fill" />

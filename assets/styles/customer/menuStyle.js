@@ -51,6 +51,7 @@ export const getMenuStyle = (theme) => {
       color: theme.textMain,
       marginBottom: 4,
       flexShrink: 1,
+      textTransform: "capitalize",
     },
     itemDescription: {
       fontSize: 12,

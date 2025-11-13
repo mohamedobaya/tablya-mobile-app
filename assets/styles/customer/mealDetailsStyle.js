@@ -26,6 +26,7 @@ export const getMealDetailsStyle = (theme) => {
       fontWeight: 600,
       fontSize: 24,
       color: theme.textMain,
+      textTransform: "capitalize",
     },
     mealDescription: {
       fontWeight: 400,

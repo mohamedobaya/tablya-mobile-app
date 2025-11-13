@@ -39,6 +39,7 @@ export const getCookerProfileStyle = (theme) => {
       color: theme.textMain,
       fontSize: 20,
       fontWeight: "600",
+      textTransform: "capitalize",
     },
     subInfo: {
       marginVertical: 20,

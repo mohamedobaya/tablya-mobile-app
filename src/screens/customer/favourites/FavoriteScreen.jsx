@@ -42,14 +42,14 @@ const FavoriteScreen = () => {
       <View style={style.container}>
         <View style={style.headingContainer}>
           <AppText style={style.mainHeading}>My Favourites</AppText>
-          <TouchableOpacity style={style.subActionBtn}>
+          {/* <TouchableOpacity style={style.subActionBtn}>
             <AppText
               style={style.subActionTxt}
               onPress={() => navigate(PATHS.ALL_COOKER_SCREEN)}
             >
               View All
             </AppText>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
         </View>
         {favouriteCookers.length !== 0 ? (
           <CookerList cookers={favouriteCookers} />
