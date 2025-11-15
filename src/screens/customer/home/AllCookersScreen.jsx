@@ -14,6 +14,8 @@ import CookerList from "../../../components/customer/CookerList";
 import Loading from "../../../shared/Loading";
 import { setLocation } from "../../../../lib/redux/features/locationSlice";
 import BackChefBtn from "../../../shared/buttons/BackChefBtn";
+import AppInput from "../../../shared/AppInput";
+import { MagnifyingGlassIcon } from "phosphor-react-native";
 
 const AllCookersScreen = () => {
   const theme = useSelector((state) => state.theme.colors);
@@ -33,7 +35,8 @@ const AllCookersScreen = () => {
             <AppText style={style.subActionTxt}>View All</AppText>
           </TouchableOpacity>
         </View> */}
-        <CookerList cookers={cookers} />
+
+        <CookerList cookers={cookers} isSearchable={true} />
       </View>
     </SafeAreaView>
   );

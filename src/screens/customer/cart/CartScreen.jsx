@@ -1,4 +1,4 @@
-import { View, Text, ScrollView } from "react-native";
+import { View, KeyboardAvoidingView, ScrollView, Platform } from "react-native";
 import { useSelector } from "react-redux";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Navbar from "../../../layouts/Navbar";
@@ -13,13 +13,22 @@ const CartScreen = () => {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
-      <Navbar />
-      <ScrollView>
-        <View style={style.container}>
-          <CartList />
-          {cart.items.length !== 0 && <OrderSummary />}
-        </View>
-      </ScrollView>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        style={{ flex: 1 }}
+      >
+        <Navbar />
+        <ScrollView
+          contentContainerStyle={{ flexGrow: 1, paddingBottom: 20 }}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          <View style={style.container}>
+            <CartList />
+            {cart.items.length !== 0 && <OrderSummary />}
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 };

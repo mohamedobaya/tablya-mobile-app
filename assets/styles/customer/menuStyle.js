@@ -52,6 +52,7 @@ export const getMenuStyle = (theme) => {
       marginBottom: 4,
       flexShrink: 1,
       textTransform: "capitalize",
+      padding: 1,
     },
     itemDescription: {
       fontSize: 12,
@@ -104,6 +105,7 @@ export const getMenuStyle = (theme) => {
     itemTag: {
       fontSize: 12,
       color: theme.warning,
+      textTransform: "capitalize",
     },
   });
 };

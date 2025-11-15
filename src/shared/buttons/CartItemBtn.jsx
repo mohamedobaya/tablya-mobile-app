@@ -27,7 +27,7 @@ const CartItemBtn = ({ item }) => {
     selectItemQuantity(state, item.id)
   );
   const [showModal, setShowModal] = useState(false);
-  console.log(item, cart);
+  // console.log(item, cart);
 
   // cart logic
   const handleAddToCart = (item) => {
