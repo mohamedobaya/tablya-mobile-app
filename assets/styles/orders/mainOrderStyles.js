@@ -1,0 +1,70 @@
+import { StyleSheet } from "react-native";
+
+export const getOrdersStyle = (theme) => {
+  return StyleSheet.create({
+    container: {
+      flex: 1,
+      width: "95%",
+      marginHorizontal: "auto",
+    },
+    headingContainer: {
+      flexDirection: "row",
+      alignItems: "center",
+      marginVertical: 20,
+      gap: 10,
+    },
+    mainHeading: {
+      fontSize: 30,
+      fontWeight: 700,
+      color: theme.textMain,
+    },
+    card: {
+      backgroundColor: theme.bgThird,
+      marginVertical: 10,
+      paddingVertical: 16,
+      paddingHorizontal: 16,
+      borderRadius: 16,
+    },
+    cardHeader: {
+      marginBottom: 20,
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+    },
+    cardIdentifiers: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+      //   paddingHorizontal: 4,
+    },
+    totalTxt: {
+      paddingTop: 5,
+      fontWeight: 500,
+      fontSize: 15,
+      color: theme.textSub,
+    },
+    totalValue: {
+      fontWeight: 700,
+      fontSize: 20,
+      color: theme.textMain,
+    },
+    cardIdentifiersTxt: {
+      color: theme.textSub,
+    },
+    actionGroup: {
+      flexDirection: "row-reverse",
+      paddingTop: 10,
+    },
+    actionBtn: {
+      backgroundColor: theme.mainFixed,
+      borderRadius: 16,
+      paddingVertical: 12,
+      paddingHorizontal: 16,
+    },
+    actionTxt: {
+      color: theme.white,
+      padding: 1,
+      textTransform: "capitalize",
+    },
+  });
+};

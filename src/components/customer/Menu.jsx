@@ -1,17 +1,16 @@
 import { View } from "react-native";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { getMenuStyle } from "../../../assets/styles/customer/menuStyle";
 import AppText from "../../shared/AppText";
 import DropdownSelector from "../../shared/DropdownSelector";
 import { useState } from "react";
 import Loading from "../../shared/Loading";
-
-import {
-  addToCart,
-  decreaseQuantity,
-  increaseQuantity,
-} from "../../../lib/redux/features/cartSlice";
 import MenuItem from "./MenuItem";
+import {
+  BowlFoodIcon,
+  BowlSteamIcon,
+  CookingPotIcon,
+} from "phosphor-react-native";
 
 const Menu = ({ menu, isLoading }) => {
   const theme = useSelector((state) => state.theme.colors);
@@ -20,14 +19,11 @@ const Menu = ({ menu, isLoading }) => {
   // categories test and logic
   const [selectedCategory, setSelectedCategory] = useState("all");
   const categoryOptions = [
-    { label: "All Categories", value: "all" },
-    { label: "Breakfast", value: "breakfast" },
-    { label: "Lunch", value: "lunch" },
-    { label: "Dinner", value: "dinner" },
-    { label: "Desserts", value: "desserts" },
-    { label: "Beverages", value: "beverages" },
+    { label: "all categories", value: "all" },
+    { label: "main dishes", value: "main dishes" },
+    { label: "drinks", value: "drinks" },
+    { label: "desserts", value: "desserts" },
   ];
-
   // --------------------------------------------------- //
 
   // loading till data is loaded
@@ -37,13 +33,30 @@ const Menu = ({ menu, isLoading }) => {
   // Check if menu is undefined, null, or empty array
   if (!menu || menu.length === 0) {
     return (
-      <View style={style.container}>
-        <AppText style={{ color: theme.textMain }}>
-          No Menu Items Available
+      <View
+        style={[
+          style.container,
+          { alignItems: "center", paddingVertical: 50, gap: 20 },
+        ]}
+      >
+        <BowlSteamIcon color={theme.mainFixed} weight="duotone" size={70} />
+        <AppText
+          style={{
+            color: theme.textMain,
+            textTransform: "capitalize",
+            fontSize: 20,
+          }}
+        >
+          No Menu Items available !
         </AppText>
       </View>
     );
   }
+
+  const filteredMenu = menu.filter((item) => {
+    if (selectedCategory === "all") return true;
+    return item.category?.toLowerCase() === selectedCategory.toLowerCase();
+  });
 
   // console.log(menu[0]);
   // displaying menu items
@@ -58,9 +71,18 @@ const Menu = ({ menu, isLoading }) => {
         />
       </View>
       <View style={style.list}>
-        {menu.map((item) => (
-          <MenuItem key={item.id} item={item} />
-        ))}
+        {filteredMenu.length !== 0 ? (
+          filteredMenu.map((item) => <MenuItem key={item.id} item={item} />)
+        ) : (
+          <View style={{ alignItems: "center", paddingVertical: 50, gap: 20 }}>
+            <BowlSteamIcon color={theme.mainFixed} weight="duotone" size={50} />
+            <AppText
+              style={{ textTransform: "capitalize", color: theme.textMain }}
+            >
+              No {selectedCategory} available !
+            </AppText>
+          </View>
+        )}
       </View>
     </View>
   );

@@ -22,7 +22,7 @@ const MealScreen = () => {
   const {
     data: cooker,
     isLoading,
-    erro,
+    error,
   } = useGetCookerByIDQuery(meal.cooker_id);
 
   if (isLoading) return <Loading visible={isLoading} />;

@@ -101,7 +101,7 @@ const getStyle = (theme) => {
     },
     countTxt: {
       fontWeight: 600,
-      fontSize: 16,
+      fontSize: 18,
       color: theme.textMain,
     },
     cartGroup: {

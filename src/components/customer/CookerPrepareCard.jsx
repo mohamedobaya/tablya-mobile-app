@@ -34,12 +34,13 @@ const getStyle = (theme) => {
   return StyleSheet.create({
     title: {
       fontWeight: 600,
-      fontSize: 16,
+      fontSize: 18,
       color: theme.textMain,
     },
     card: {
       backgroundColor: theme.warning10a,
       marginVertical: 20,
+      marginTop: 10,
       borderRadius: 16,
       flexDirection: "row",
       paddingVertical: 20,

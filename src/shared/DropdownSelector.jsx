@@ -127,6 +127,7 @@ const getStyle = (theme) => {
     menuButtonTxt: {
       color: theme.white,
       fontSize: 12,
+      textTransform: "capitalize",
     },
     modalOverlay: {
       flex: 1,
@@ -166,10 +167,12 @@ const getStyle = (theme) => {
       color: theme.white70a,
     },
     menuText: {
+      flex: 1,
       color: theme.white70a,
       marginLeft: 12,
       fontSize: 16,
       fontWeight: "300",
+      textTransform: "capitalize",
     },
     switchContainer: {
       marginLeft: 10,

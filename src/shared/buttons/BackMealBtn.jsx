@@ -7,6 +7,7 @@ import {
   CaretRightIcon,
   HeartIcon,
   HouseIcon,
+  ScrollIcon,
 } from "phosphor-react-native";
 import AppText from "../AppText";
 
@@ -23,8 +24,10 @@ const BackMealBtn = ({ text = "Meal Details" }) => {
         <View style={style.index}>
           {location.value === "Favourites" ? (
             <HeartIcon size={22} color={theme.textSub} />
-          ) : (
+          ) : location.value === "Home" ? (
             <HouseIcon size={22} color={theme.textSub} />
+          ) : (
+            <ScrollIcon size={22} color={theme.textSub} />
           )}
           <AppText style={style.txt}> {location.value}</AppText>
         </View>

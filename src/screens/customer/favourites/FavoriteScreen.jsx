@@ -14,7 +14,6 @@ import { setLocation } from "../../../../lib/redux/features/locationSlice";
 import { PATHS } from "../../../../router/paths";
 
 const FavoriteScreen = () => {
-  const { navigate } = useNavigation();
   const dispatch = useDispatch();
 
   useFocusEffect(
@@ -42,14 +41,6 @@ const FavoriteScreen = () => {
       <View style={style.container}>
         <View style={style.headingContainer}>
           <AppText style={style.mainHeading}>My Favourites</AppText>
-          {/* <TouchableOpacity style={style.subActionBtn}>
-            <AppText
-              style={style.subActionTxt}
-              onPress={() => navigate(PATHS.ALL_COOKER_SCREEN)}
-            >
-              View All
-            </AppText>
-          </TouchableOpacity> */}
         </View>
         {favouriteCookers.length !== 0 ? (
           <CookerList cookers={favouriteCookers} />
