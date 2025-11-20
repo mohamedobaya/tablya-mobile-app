@@ -4,7 +4,6 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import Navbar from "../../../layouts/Navbar";
 import { useGetCustomerOrdersQuery } from "../../../../lib/redux/APIs/ordersRealtimeAPI";
 import Loading from "../../../shared/Loading";
-import { useGetCustomerOrderHistoryQuery } from "../../../../lib/redux/APIs/orderHistoryAPI";
 import AppText from "../../../shared/AppText";
 import { getOrdersStyle } from "../../../../assets/styles/orders/mainOrderStyles";
 import OrderList from "../../../components/orders/OrderList";
@@ -14,7 +13,9 @@ import { setLocation } from "../../../../lib/redux/features/locationSlice";
 
 const OrderScreen = () => {
   const dispatch = useDispatch();
-  const { id } = useSelector((state) => state.auth.userData.session.user);
+  const { id } = useSelector(
+    (state) => state.auth.userData?.session?.user || {}
+  );
   const theme = useSelector((state) => state.theme.colors);
   const style = getOrdersStyle(theme);
 
@@ -23,12 +24,30 @@ const OrderScreen = () => {
       dispatch(setLocation("Orders"));
     }, [dispatch])
   );
-  // all orders
+
+  // Skip query if no user id
   const {
     data: orders,
     isLoading: isOrdersLoading,
     error: ordersError,
-  } = useGetCustomerOrdersQuery(id);
+  } = useGetCustomerOrdersQuery(id, {
+    skip: !id,
+  });
+
+  if (!id) {
+    return (
+      <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
+        <Navbar />
+        <View
+          style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
+        >
+          <AppText style={{ color: theme.textMain }}>
+            Please log in to view orders
+          </AppText>
+        </View>
+      </SafeAreaView>
+    );
+  }
 
   if (isOrdersLoading) return <Loading visible={isOrdersLoading} />;
 
@@ -40,19 +59,22 @@ const OrderScreen = () => {
           style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
         >
           <AppText style={{ color: theme.textMain }}>
-            Error loading orders: {error?.message || "Unknown error"}
+            Error loading orders: {ordersError?.message || "Unknown error"}
           </AppText>
         </View>
       </SafeAreaView>
     );
   }
 
-  const activeOrders = orders.filter(
-    (order) => order.status !== "delivered" && order.status !== "cancelled"
-  );
-  const completedOrders = orders.filter(
-    (order) => order.status === "delivered" || order.status === "cancelled"
-  );
+  const activeOrders =
+    orders?.filter(
+      (order) => order.status !== "delivered" && order.status !== "cancelled"
+    ) || [];
+
+  const completedOrders =
+    orders?.filter(
+      (order) => order.status === "delivered" || order.status === "cancelled"
+    ) || [];
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>

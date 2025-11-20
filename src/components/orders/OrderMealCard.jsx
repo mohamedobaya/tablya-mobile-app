@@ -1,21 +1,24 @@
-import { View, Text, StyleSheet, Image } from "react-native";
-import React from "react";
+import { View, StyleSheet, Image } from "react-native";
 import { useSelector } from "react-redux";
 import AppText from "../../shared/AppText";
 import { truncateText } from "../../../lib/helper/truncateText";
+import TablyaIcon from "../../../assets/icon.png";
 
 const OrderMealCard = ({ meal }) => {
   const theme = useSelector((state) => state.theme.colors);
   const style = getStyle(theme);
-  //   console.log(meal);
 
   return (
     <View style={style.card}>
       <View style={style.itemDetails}>
-        <Image
-          style={style.cardImg}
-          source={{ uri: meal.menu_items.menu_img }}
-        />
+        {meal.menu_items.menu_img ? (
+          <Image
+            style={style.cardImg}
+            source={{ uri: meal.menu_items.menu_img }}
+          />
+        ) : (
+          <Image style={style.cardImg} source={TablyaIcon} />
+        )}
         <View style={style.cardInfo}>
           <AppText style={style.cardTitle}>
             {truncateText(meal.menu_items.title, 20)}

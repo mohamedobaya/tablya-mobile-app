@@ -4,8 +4,8 @@ import AppText from "../AppText";
 const CustomModal = ({
   visible,
   onClose,
-  title,
-  message,
+  title = "test",
+  message = "test",
   showConfirm = true,
   showCancel = true,
   confirmText = "Confirm",

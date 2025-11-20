@@ -66,5 +66,19 @@ export const getOrdersStyle = (theme) => {
       padding: 1,
       textTransform: "capitalize",
     },
+    cancelBtn: {
+      borderWidth: 2,
+      borderColor: theme.mainFixed,
+      borderRadius: 16,
+      paddingVertical: 16,
+      alignItems: "center",
+    },
+    cancelTxt: {
+      color: theme.mainFixed,
+      fontWeight: 500,
+      fontSize: 20,
+      textTransform: "capitalize",
+      padding: 1,
+    },
   });
 };

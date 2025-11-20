@@ -1,50 +1,44 @@
-import { TouchableOpacity } from "react-native";
+import { TouchableOpacity, View } from "react-native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { PATHS } from "../paths";
 import HomeScreen from "../../src/screens/customer/home/HomeScreen";
 import OrderScreen from "../../src/screens/customer/orders/OrderScreen";
 import FavoriteScreen from "../../src/screens/customer/favourites/FavoriteScreen";
 import { HeartIcon, HouseIcon, ScrollIcon } from "phosphor-react-native";
-// import colors from "../src/assets/themes/color"; // Import your colors
-// import colors from "../assets/themes/color";
 import { useSelector } from "react-redux";
+import AppText from "../../src/shared/AppText";
+import Loading from "../../src/shared/Loading";
 
 const { Navigator, Screen } = createBottomTabNavigator();
 
 const CustomerMainRouter = () => {
   const theme = useSelector((state) => state.theme.colors);
+  const userData = useSelector((state) => state.auth.userData);
+
+  // Guard: Check if user data is loaded
+  if (!userData?.session?.user) return;
+  <Loading visible={true} />;
 
   return (
     <Navigator
       screenOptions={{
-        // headerShown: Platform.OS === "ios",
-
-        // Tab Bar Styling
         tabBarStyle: {
-          backgroundColor: theme.bgMain, // Background color
-          borderTopWidth: 1, // ✅ Top border width
+          backgroundColor: theme.bgMain,
+          borderTopWidth: 1,
           borderTopColor: theme.textMain10a,
-          // height: 80, // Tab bar height
           paddingBottom: 40,
           paddingTop: 20,
         },
-
-        // Active/Inactive Tab Colors
-        tabBarActiveTintColor: theme.mainFixed, // Active icon/label color
-        tabBarInactiveTintColor: theme.textSub, // Inactive icon/label color
-
-        // Label Styling
+        tabBarActiveTintColor: theme.mainFixed,
+        tabBarInactiveTintColor: theme.textSub,
         tabBarLabelStyle: {
           fontSize: 12,
           fontWeight: "600",
           marginTop: 4,
         },
-
-        // Icon Styling
         tabBarIconStyle: {
           marginTop: 5,
         },
-
         tabBarButton: (props) => (
           <TouchableOpacity
             {...props}

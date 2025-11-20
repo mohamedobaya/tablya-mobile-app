@@ -1,16 +1,10 @@
 import { StyleSheet, View } from "react-native";
-import { useGetUserDataQuery } from "../../../lib/redux/APIs/authAPI";
-import Loading from "../../shared/Loading";
 import { useSelector } from "react-redux";
 import AppText from "../../shared/AppText";
-import { ClockIcon, MapPinIcon, PhoneIcon } from "phosphor-react-native";
-import { truncateText } from "../../../lib/helper/truncateText";
-import { convertTime } from "../../../lib/helper/timeConvert";
 
 const DeliveryInfoCard = ({ order }) => {
   const theme = useSelector((state) => state.theme.colors);
   const style = getStyle(theme);
-  console.log(order);
 
   return (
     <View style={style.billCard}>

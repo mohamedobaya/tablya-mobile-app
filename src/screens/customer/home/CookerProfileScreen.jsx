@@ -8,6 +8,8 @@ import { useGetMenuItemsByCookerIdQuery } from "../../../../lib/redux/APIs/cooke
 import CookerProfileCard from "../../../components/customer/CookerProfileCard";
 import BackChefBtn from "../../../shared/buttons/BackChefBtn";
 import Menu from "../../../components/customer/Menu";
+import CookerReview from "../../../components/customer/CookerReview";
+import Loading from "../../../shared/Loading";
 
 const CookerProfileScreen = () => {
   // styling
@@ -25,8 +27,7 @@ const CookerProfileScreen = () => {
     error,
   } = useGetMenuItemsByCookerIdQuery(cooker.user_id);
   // console.log(cooker);
-  //   if (!isLoading) console.log(menu[0]);
-  // console.log(menu);
+  if (isLoading) return <Loading visible={isLoading} />;
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
@@ -36,6 +37,7 @@ const CookerProfileScreen = () => {
         <ScrollView>
           <CookerProfileCard cooker={cooker} />
           <Menu menu={menu} isLoading={isLoading} />
+          {menu.length !== 0 && <CookerReview cooker={cooker} />}
         </ScrollView>
       </View>
     </SafeAreaView>

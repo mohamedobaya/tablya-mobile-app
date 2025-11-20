@@ -1,11 +1,10 @@
 import { useSelector } from "react-redux";
-import { View } from "react-native";
+import { TouchableOpacity, View, ScrollView } from "react-native";
 import { useRoute } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Navbar from "../../../layouts/Navbar";
 import CustomBackBtn from "../../../shared/buttons/CustomBackBtn";
 import { PackageIcon } from "phosphor-react-native";
-import { ScrollView } from "react-native";
 import { getOrdersStyle } from "../../../../assets/styles/orders/mainOrderStyles";
 import AppText from "../../../shared/AppText";
 import { formatDate, formatTime } from "../../../../lib/helper/timeConvert";
@@ -17,6 +16,8 @@ import Loading from "../../../shared/Loading";
 import CookerPrepareCard from "../../../components/customer/CookerPrepareCard";
 import DeliveryInfoCard from "../../../components/orders/DeliveryInfoCard";
 import BillInfoCard from "../../../components/orders/BillInfoCard";
+import { useState } from "react";
+import CustomModal from "../../../shared/feedback/CustomModal";
 
 const OrderTrackingScreen = () => {
   const theme = useSelector((state) => state.theme.colors);
@@ -24,12 +25,26 @@ const OrderTrackingScreen = () => {
   const { order } = params;
   const style = getOrdersStyle(theme);
 
+  // State for Modal visibility
+  const [isModalVisible, setModalVisible] = useState(false);
+
   const { data: cooker, isLoading: isCookerLoading } = useGetCookerByIDQuery(
     order.cooker_id
   );
 
+  // Handler to open modal
+  const handleCancelPress = () => {
+    setModalVisible(true);
+  };
+
+  // Handler for confirmation
+  const handleConfirmCancel = () => {
+    console.log("Cancel order confirmed for Order ID:", order.id);
+    // Add your actual API cancel logic here
+    setModalVisible(false);
+  };
+
   if (isCookerLoading) return <Loading visible={isCookerLoading} />;
-  // console.log(order.updated_at);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
@@ -68,9 +83,29 @@ const OrderTrackingScreen = () => {
               <DeliveryInfoCard date={order.updated_at} />
             </View>
             <CookerPrepareCard cooker={cooker} />
+
+            {/* Updated Cancel Button */}
+            <TouchableOpacity
+              style={style.cancelBtn}
+              onPress={handleCancelPress}
+            >
+              <AppText style={style.cancelTxt}>cancel order</AppText>
+            </TouchableOpacity>
           </View>
         </View>
       </ScrollView>
+
+      {/* Modal Implementation */}
+      <CustomModal
+        visible={isModalVisible}
+        onClose={() => setModalVisible(false)}
+        onConfirm={handleConfirmCancel}
+        title="Cancel Order"
+        message="Are you sure you want to cancel this order? This action cannot be undone."
+        confirmText="Yes, Cancel"
+        cancelText="No, Keep Order"
+        theme={theme}
+      />
     </SafeAreaView>
   );
 };

@@ -1,4 +1,4 @@
-import { View } from "react-native";
+import { StyleSheet, TouchableOpacity, View } from "react-native";
 import OrderStatusIcon from "./OrderStatusIcon";
 import {
   CheckIcon,
@@ -10,8 +10,11 @@ import {
   TimerIcon,
 } from "phosphor-react-native";
 import { useSelector } from "react-redux";
+import AppText from "../../shared/AppText";
 
 const OrderStatusBar = ({ status, size = 30 }) => {
+  const theme = useSelector((state) => state.theme.colors);
+  const style = getStyle(theme);
   // Define the status flow
   const statuses = [
     { key: "confirmed", text: "Order Placed", icon: ScrollIcon },
@@ -61,12 +64,17 @@ const OrderStatusBar = ({ status, size = 30 }) => {
         />
       )}
       {status === "created" && (
-        <OrderStatusIcon
-          text={"Pending"}
-          icon={TimerIcon}
-          size={size}
-          isCreated={true}
-        />
+        <View style={style.pendingContainer}>
+          <OrderStatusIcon
+            text={"Pending"}
+            icon={TimerIcon}
+            size={size}
+            isCreated={true}
+          />
+          <AppText style={style.pendingMessage}>
+            Waiting chef's confirmation
+          </AppText>
+        </View>
       )}
     </View>
   );
@@ -93,6 +101,23 @@ const StatusBar = ({ isActive = false, size = 40, iconSize = 30 }) => {
       />
     </View>
   );
+};
+
+const getStyle = (theme) => {
+  return StyleSheet.create({
+    pendingContainer: {
+      width: "100%",
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      padding: 16,
+    },
+    pendingMessage: {
+      color: theme.textMain,
+      textTransform: "capitalize",
+      padding: 1,
+    },
+  });
 };
 
 export default OrderStatusBar;
