@@ -4,36 +4,53 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
-  Alert,
   ActivityIndicator,
 } from "react-native";
 import { useSelector } from "react-redux";
 import { SafeAreaView } from "react-native-safe-area-context";
-// import Navbar from "../../../../layouts/Navbar";
 import Navbar from "../../../layouts/Navbar";
-import {
-  ArrowLeftIcon,
-  EnvelopeSimpleIcon,
-  PhoneIcon,
-} from "phosphor-react-native";
+import { EnvelopeSimpleIcon, PhoneIcon, UserIcon } from "phosphor-react-native";
 import AppText from "../../../shared/AppText";
 import { useNavigation } from "@react-navigation/native";
 import FormInput from "../../../components/forms/FormInput";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
-import { UserIcon } from "phosphor-react-native";
 import { useGetUserDataQuery } from "../../../../lib/redux/APIs/authAPI";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { getPersonalInfoStyle } from "../../../../assets/styles/customer/personalInfoStyle";
 import { personalInfoSchema } from "../../../../lib/validation/personalInfoValidation";
+import CustomBackBtn from "../../../shared/buttons/CustomBackBtn";
+// import CustomModal from "../../../components/shared/CustomModal"; // Adjusted path back to standard if needed, or keep yours
+import CustomModal from "../../../shared/feedback/CustomModal"; // Use your specific path if different
+import {
+  useGetUserProfileQuery,
+  useUpdateUserProfileMutation,
+} from "../../../../lib/redux/APIs/personalInfoSlice";
+import Loading from "../../../shared/Loading";
 
 const PersonalInfoScreen = () => {
   const navigation = useNavigation();
   const theme = useSelector((state) => state.theme.colors);
+  const [updateUserProfile, { isLoading: isSubmitting }] =
+    useUpdateUserProfileMutation();
 
-  // Getting user data with loading and error states
-  const { data: user, isLoading, isError } = useGetUserDataQuery();
+  // Modal State
+  const [modalConfig, setModalConfig] = useState({
+    visible: false,
+    title: "",
+    message: "",
+    showConfirm: true,
+    showCancel: true,
+    confirmText: "Confirm",
+    cancelText: "Cancel",
+    onConfirm: null,
+    onCancel: null,
+  });
+
+  // Getting user data
+  const { data: user, isLoading, isError } = useGetUserProfileQuery();
   const formStyle = getPersonalInfoStyle(theme);
+
   const {
     control,
     handleSubmit,
@@ -46,96 +63,125 @@ const PersonalInfoScreen = () => {
       lname: "",
       email: "",
       phone: "",
-      location: "",
     },
   });
 
   // Update form values when user data is loaded
   useEffect(() => {
     if (user) {
-      const nameParts = user.name?.trim().split("  ") || ["", ""];
-      // console.log(user.name, nameParts);
-
+      const nameParts = user.name?.trim().split(" ") || ["", ""];
       reset({
         fname: nameParts[0] || "",
         lname: nameParts[1] || "",
         email: user.email || "",
         phone: user.phone || "",
-        location: user.address || "",
       });
     }
   }, [user, reset]);
 
-  const onSubmit = (data) => {
-    // console.log("Form submitted with data:", data);
+  const hideModal = () => {
+    setModalConfig((prev) => ({ ...prev, visible: false }));
+  };
 
-    // TODO: Add your API call here to update user data
+  const onSubmit = async (data) => {
+    try {
+      // 1. Call the API with the FORM DATA, not the old 'user' data
+      // 2. Map 'fname/lname' to 'firstName/lastName' as expected by your Slice
+      await updateUserProfile({
+        firstName: data.fname,
+        lastName: data.lname,
+        email: data.email,
+        phone: data.phone,
+      }).unwrap();
 
-    Alert.alert(
-      "Success",
-      "Your personal information has been updated successfully!",
-      [
-        {
-          text: "OK",
-          onPress: () => navigation.goBack(),
+      // 3. Show Success Modal ONLY after the API call succeeds
+      setModalConfig({
+        visible: true,
+        title: "Success",
+        message: "Your personal information has been updated successfully!",
+        showConfirm: true,
+        showCancel: false,
+        confirmText: "OK",
+        onConfirm: () => {
+          hideModal();
+          navigation.goBack();
         },
-      ]
-    );
+        onCancel: hideModal,
+      });
+    } catch (error) {
+      console.error("Update failed", error);
+      // Show Error Modal
+      setModalConfig({
+        visible: true,
+        title: "Update Failed",
+        message:
+          error?.message || "Could not update profile. Please try again.",
+        showConfirm: true,
+        showCancel: false,
+        confirmText: "OK",
+        onConfirm: hideModal,
+        onCancel: hideModal,
+      });
+    }
   };
 
   const onError = (errors) => {
     console.log("Form validation errors:", errors);
-    Alert.alert("Validation Error", "Please check all fields and try again.");
+
+    setModalConfig({
+      visible: true,
+      title: "Validation Error",
+      message: "Please check all fields and try again.",
+      showConfirm: true,
+      showCancel: false,
+      confirmText: "OK",
+      onConfirm: hideModal,
+      onCancel: hideModal,
+    });
   };
 
   const handleDiscard = () => {
-    Alert.alert(
-      "Discard Changes",
-      "Are you sure you want to discard all changes?",
-      [
-        {
-          text: "Cancel",
-          style: "cancel",
-        },
-        {
-          text: "Discard",
-          style: "destructive",
-          onPress: () => {
-            // Reset form to original values
-            if (user) {
-              const nameParts = user.name?.trim().split("  ") || ["", ""];
-              // console.log(user.name, nameParts);
-
-              reset({
-                fname: nameParts[0] || "",
-                lname: nameParts[1] || "",
-                email: user.email || "",
-                phone: user.phone || "",
-                location: user.address || "",
-              });
-            }
-            navigation.goBack();
-          },
-        },
-      ]
-    );
+    setModalConfig({
+      visible: true,
+      title: "Discard Changes",
+      message: "Are you sure you want to discard all changes?",
+      showConfirm: true,
+      showCancel: true,
+      confirmText: "Discard",
+      cancelText: "Cancel",
+      onConfirm: () => {
+        // Reset form to original values
+        if (user) {
+          const nameParts = user.name?.trim().split(" ") || ["", ""];
+          reset({
+            fname: nameParts[0] || "",
+            lname: nameParts[1] || "",
+            email: user.email || "",
+            phone: user.phone || "",
+            location: user.address || "",
+          });
+        }
+        hideModal();
+        navigation.goBack();
+      },
+      onCancel: hideModal,
+    });
   };
 
-  // Show loading state
-  if (isLoading) {
+  if (isLoading || isSubmitting) {
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
         <Navbar />
         <View
           style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
         >
-          <ActivityIndicator size="large" color={theme.mainFixed} />
+          {/* <ActivityIndicator size="large" color={theme.mainFixed} /> */}
+          <Loading visible={isLoading || isSubmitting} />
         </View>
       </SafeAreaView>
     );
   }
 
-  // Show error state
   if (isError || !user) {
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
@@ -146,12 +192,7 @@ const PersonalInfoScreen = () => {
           <AppText style={{ color: theme.textMain }}>
             Failed to load user data
           </AppText>
-          <TouchableOpacity
-            onPress={() => navigation.goBack()}
-            style={{ marginTop: 20 }}
-          >
-            <AppText style={{ color: theme.mainFixed }}>Go Back</AppText>
-          </TouchableOpacity>
+          <CustomBackBtn text="Personal Info" icon={UserIcon} />
         </View>
       </SafeAreaView>
     );
@@ -164,23 +205,12 @@ const PersonalInfoScreen = () => {
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         style={{ flex: 1 }}
       >
-        <ScrollView contentContainerStyle={{ flexGrow: 1, padding: 20 }}>
-          <TouchableOpacity
-            onPress={() => navigation.goBack()}
-            style={{
-              flexDirection: "row",
-              gap: 10,
-              alignItems: "center",
-              marginBottom: 20,
-            }}
-          >
-            <ArrowLeftIcon size={24} weight="bold" color={theme.textMain} />
-            <AppText
-              style={{ fontSize: 24, color: theme.textMain, fontWeight: "700" }}
-            >
-              Personal Info
-            </AppText>
-          </TouchableOpacity>
+        <ScrollView
+          contentContainerStyle={{
+            flexGrow: 1,
+          }}
+        >
+          <CustomBackBtn text="Personal Info" icon={UserIcon} />
 
           <View style={formStyle.container}>
             <FormInput
@@ -207,7 +237,7 @@ const PersonalInfoScreen = () => {
               error={errors.email}
               icon={EnvelopeSimpleIcon}
               label="Email"
-              showEditIcon={true}
+              editable={false}
               placeholder="Enter your email"
               keyboardType="email-address"
               autoCapitalize="none"
@@ -226,7 +256,7 @@ const PersonalInfoScreen = () => {
             <TouchableOpacity
               style={formStyle.submitBtn}
               activeOpacity={0.8}
-              onPress={handleSubmit(onSubmit)}
+              onPress={handleSubmit(onSubmit, onError)}
             >
               <AppText style={formStyle.submitText}>Save Changes</AppText>
             </TouchableOpacity>
@@ -240,6 +270,21 @@ const PersonalInfoScreen = () => {
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
+
+      {/* Reusable Custom Modal Instance */}
+      <CustomModal
+        visible={modalConfig.visible}
+        title={modalConfig.title}
+        message={modalConfig.message}
+        showConfirm={modalConfig.showConfirm}
+        showCancel={modalConfig.showCancel}
+        confirmText={modalConfig.confirmText}
+        cancelText={modalConfig.cancelText}
+        onConfirm={modalConfig.onConfirm}
+        onCancel={modalConfig.onCancel}
+        onClose={hideModal}
+        theme={theme}
+      />
     </SafeAreaView>
   );
 };

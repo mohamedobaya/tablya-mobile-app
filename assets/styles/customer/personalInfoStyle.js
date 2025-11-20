@@ -4,6 +4,9 @@ export const getPersonalInfoStyle = (theme) => {
   return StyleSheet.create({
     container: {
       // flex: 1,
+      width: "95%",
+
+      marginHorizontal: "auto",
       borderRadius: 16,
       backgroundColor: theme.bgThird,
       alignItems: "center",

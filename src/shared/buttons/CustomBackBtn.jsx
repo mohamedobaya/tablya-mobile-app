@@ -10,6 +10,7 @@ import {
   TestTubeIcon,
 } from "phosphor-react-native";
 import AppText from "../AppText";
+import { PATHS } from "../../../router/paths";
 
 const CustomBackBtn = ({
   text = "Test Details",

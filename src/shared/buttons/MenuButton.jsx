@@ -16,6 +16,8 @@ import {
   MoonIcon,
   TranslateIcon,
   SignOutIcon,
+  MapPinIcon,
+  LockKeyIcon,
 } from "phosphor-react-native";
 import { useState, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -85,17 +87,28 @@ const MenuButton = () => {
     },
     {
       id: 2,
-      label: "Payment method",
-      icon: <WalletIcon size={16} color={styles.menuIcon.color} />,
+      label: "Address",
+      icon: <MapPinIcon size={16} color={styles.menuIcon.color} />,
       color: colors.dark.white70a,
       type: "navigation",
       action: () => {
-        navigate(PATHS.PAYMENT_METHODS_SCREEN);
+        navigate(PATHS.ADDRESS_SCREEN);
         handleClose();
       },
     },
     {
       id: 3,
+      label: "Password",
+      icon: <LockKeyIcon size={16} color={styles.menuIcon.color} />,
+      color: colors.dark.white70a,
+      type: "navigation",
+      action: () => {
+        navigate(PATHS.PASSWORD_SCREEN);
+        handleClose();
+      },
+    },
+    {
+      id: 4,
       label: `${isDarkMode ? "Light" : "Dark"} mode`,
       icon: themeIcon,
       color: colors.dark.white70a,
@@ -108,7 +121,7 @@ const MenuButton = () => {
       },
     },
     {
-      id: 4,
+      id: 5,
       label: "Arabic",
       color: colors.dark.white70a,
       icon: <TranslateIcon size={16} color={styles.menuIcon.color} />,
@@ -120,7 +133,7 @@ const MenuButton = () => {
       },
     },
     {
-      id: 5,
+      id: 6,
       label: "Log out",
       color: colors.dark.mainFixed,
       icon: <SignOutIcon size={16} color={colors.dark.mainFixed} />,
@@ -207,7 +220,7 @@ const MenuButton = () => {
                     )}
                   </View>
                 </TouchableOpacity>
-                {(index === 1 || index === 3) && (
+                {(index === 2 || index === 4) && (
                   <View style={styles.divider} />
                 )}
               </View>
@@ -264,6 +277,7 @@ const styles = StyleSheet.create({
     fontWeight: "300",
   },
   switchContainer: {
+    margin: 0,
     marginLeft: 10,
     alignSelf: "center",
   },

@@ -9,6 +9,8 @@ import CustomerMainRouter from "./CustomerMainRouter";
 import CookerProfileScreen from "../../src/screens/customer/home/CookerProfileScreen";
 import AllCookersScreen from "../../src/screens/customer/home/AllCookersScreen";
 import OrderHistoryScreen from "../../src/screens/customer/orders/OrderHistoryScreen";
+import AddressScreen from "../../src/screens/customer/settings/AddressScreen";
+import PasswordScreen from "../../src/screens/customer/settings/PasswordScreen";
 const Stack = createNativeStackNavigator();
 const { Navigator, Screen } = Stack;
 
@@ -39,6 +41,16 @@ const CustomerHomeRouter = () => {
       <Screen
         name={PATHS.PAYMENT_METHODS_SCREEN}
         component={PaymentScreen}
+        // options={{ gestureEnabled: false }}
+      />
+      <Screen
+        name={PATHS.ADDRESS_SCREEN}
+        component={AddressScreen}
+        // options={{ gestureEnabled: false }}
+      />
+      <Screen
+        name={PATHS.PASSWORD_SCREEN}
+        component={PasswordScreen}
         // options={{ gestureEnabled: false }}
       />
       <Screen

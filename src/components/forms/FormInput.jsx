@@ -15,8 +15,9 @@ const FormInput = ({
   required = false,
   placeholder,
   secureTextEntry = false,
-  showEditIcon = false, // 👈 new boolean prop
-  onEditPress, // 👈 optional callback when edit icon is pressed
+  showEditIcon = false,
+  onEditPress,
+  editable = true, // 👈 1. New prop, defaults to true
   ...textInputProps
 }) => {
   const theme = useSelector((state) => state.theme.colors);
@@ -39,13 +40,34 @@ const FormInput = ({
         control={control}
         name={name}
         render={({ field: { onChange, onBlur, value } }) => (
-          <View style={formStyle.inputContainer}>
+          <View
+            // 👈 2. Apply visual styles to container when uneditable
+            style={[
+              formStyle.inputContainer,
+              !editable && {
+                backgroundColor: theme.bgInput, // Example dimming
+                borderColor: "transparent", // Optional: remove border
+                opacity: 0.7,
+              },
+            ]}
+          >
             {/* Left Icon */}
-            {Icon && <Icon size={20} color={theme.textSub} weight="fill" />}
+            {Icon && (
+              <Icon
+                size={20}
+                // 👈 3. Grey out icon if uneditable
+                color={!editable ? theme.textSub : theme.textSub}
+                weight="fill"
+              />
+            )}
 
             {/* Text Input */}
             <TextInput
-              style={formStyle.inputWithIcon}
+              style={[
+                formStyle.inputWithIcon,
+                // 👈 4. Change text color to sub-text color if uneditable
+                !editable && { color: theme.textSub },
+              ]}
               placeholder={placeholder}
               placeholderTextColor={theme.textSub}
               keyboardAppearance={themeMode === "dark" ? "dark" : "light"}
@@ -53,15 +75,17 @@ const FormInput = ({
               onBlur={onBlur}
               onChangeText={onChange}
               value={value}
+              editable={editable} // 👈 5. Pass the prop to RN TextInput
+              selectTextOnFocus={editable} // Prevent highlighting if uneditable
               {...textInputProps}
             />
 
             {/* Right Icon Logic */}
             {secureTextEntry ? (
-              //  Password visibility toggle
               <TouchableOpacity
                 onPress={togglePasswordVisibility}
                 style={{ padding: 4 }}
+                disabled={!editable} // Optional: disable eye toggle if input is disabled
               >
                 {isPasswordVisible ? (
                   <EyeIcon size={20} color={theme.textSub} weight="fill" />
@@ -70,16 +94,17 @@ const FormInput = ({
                 )}
               </TouchableOpacity>
             ) : (
-              //  Edit icon if enabled
               showEditIcon && (
                 <TouchableOpacity
                   onPress={onEditPress}
                   disabled={!onEditPress}
                   style={{ padding: 4 }}
                 >
+                  {/* Note: The edit icon usually REMAINS clickable even if the field is uneditable, 
+                      allowing the user to toggle the editable state from parent. */}
                   <PencilSimpleIcon
                     size={20}
-                    color={theme.textSub}
+                    color={theme.textSub} // Highlight the edit icon
                     weight="fill"
                   />
                 </TouchableOpacity>
