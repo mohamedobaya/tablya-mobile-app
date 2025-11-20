@@ -1,6 +1,6 @@
 import { useSelector } from "react-redux";
 import { TouchableOpacity, View, ScrollView } from "react-native";
-import { useRoute } from "@react-navigation/native";
+import { useNavigation, useRoute } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Navbar from "../../../layouts/Navbar";
 import CustomBackBtn from "../../../shared/buttons/CustomBackBtn";
@@ -18,8 +18,11 @@ import DeliveryInfoCard from "../../../components/orders/DeliveryInfoCard";
 import BillInfoCard from "../../../components/orders/BillInfoCard";
 import { useState } from "react";
 import CustomModal from "../../../shared/feedback/CustomModal";
+import { useCancelOrderMutation } from "../../../../lib/redux/APIs/ordersRealtimeAPI";
+import { showToast } from "../../../shared/feedback/toasters";
 
 const OrderTrackingScreen = () => {
+  const { goBack } = useNavigation();
   const theme = useSelector((state) => state.theme.colors);
   const { params } = useRoute();
   const { order } = params;
@@ -31,6 +34,7 @@ const OrderTrackingScreen = () => {
   const { data: cooker, isLoading: isCookerLoading } = useGetCookerByIDQuery(
     order.cooker_id
   );
+  const [cancelOrder, { isLoading: isCancelling }] = useCancelOrderMutation();
 
   // Handler to open modal
   const handleCancelPress = () => {
@@ -41,7 +45,10 @@ const OrderTrackingScreen = () => {
   const handleConfirmCancel = () => {
     console.log("Cancel order confirmed for Order ID:", order.id);
     // Add your actual API cancel logic here
+    cancelOrder({ orderId: order.id });
     setModalVisible(false);
+    goBack();
+    showToast("Order Cancelled !");
   };
 
   if (isCookerLoading) return <Loading visible={isCookerLoading} />;
@@ -84,13 +91,14 @@ const OrderTrackingScreen = () => {
             </View>
             <CookerPrepareCard cooker={cooker} />
 
-            {/* Updated Cancel Button */}
-            <TouchableOpacity
-              style={style.cancelBtn}
-              onPress={handleCancelPress}
-            >
-              <AppText style={style.cancelTxt}>cancel order</AppText>
-            </TouchableOpacity>
+            {order.status === "created" && (
+              <TouchableOpacity
+                style={style.cancelBtn}
+                onPress={handleCancelPress}
+              >
+                <AppText style={style.cancelTxt}>cancel order</AppText>
+              </TouchableOpacity>
+            )}
           </View>
         </View>
       </ScrollView>

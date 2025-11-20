@@ -72,7 +72,7 @@ const OrderStatusBar = ({ status, size = 30 }) => {
             isCreated={true}
           />
           <AppText style={style.pendingMessage}>
-            Waiting chef's confirmation
+            Waiting chef's confirmation !
           </AppText>
         </View>
       )}

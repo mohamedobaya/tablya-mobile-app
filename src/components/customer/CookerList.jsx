@@ -4,7 +4,7 @@ import AppInput from "../../shared/AppInput";
 import { MagnifyingGlassIcon } from "phosphor-react-native";
 import { useState } from "react";
 
-const CookerList = ({ cookers, isSearchable = false }) => {
+const CookerList = ({ cookers = [], isSearchable = false }) => {
   const [searchValue, setSearchValue] = useState("");
 
   const filteredCookers = cookers.filter((cooker) => {
