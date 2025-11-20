@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from "react-redux";
-import { View, ScrollView } from "react-native";
+import { View, ScrollView, TouchableOpacity } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Navbar from "../../../layouts/Navbar";
 import { useGetCustomerOrdersQuery } from "../../../../lib/redux/APIs/ordersRealtimeAPI";
@@ -7,11 +7,13 @@ import Loading from "../../../shared/Loading";
 import AppText from "../../../shared/AppText";
 import { getOrdersStyle } from "../../../../assets/styles/orders/mainOrderStyles";
 import OrderList from "../../../components/orders/OrderList";
-import { useFocusEffect } from "@react-navigation/native";
+import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { useCallback } from "react";
 import { setLocation } from "../../../../lib/redux/features/locationSlice";
+import { PATHS } from "../../../../router/paths";
 
 const OrderScreen = () => {
+  const { navigate } = useNavigation();
   const dispatch = useDispatch();
   const { id } = useSelector(
     (state) => state.auth.userData?.session?.user || {}
@@ -79,21 +81,28 @@ const OrderScreen = () => {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
       <Navbar />
+
       <View style={style.container}>
+        <View style={style.headingContainer}>
+          <AppText style={style.mainHeading}>Active</AppText>
+          <TouchableOpacity
+            style={style.subActionBtn}
+            onPress={() =>
+              navigate(PATHS.ORDER_HISTORY_SCREEN, {
+                completedOrders: completedOrders,
+              })
+            }
+          >
+            <AppText style={style.subActionTxt}>View History</AppText>
+          </TouchableOpacity>
+        </View>
         <ScrollView
           style={{ flex: 1 }}
           contentContainerStyle={{
             paddingBottom: 120,
           }}
         >
-          <View style={style.headingContainer}>
-            <AppText style={style.mainHeading}>Active</AppText>
-          </View>
           <OrderList orders={activeOrders} />
-          <View style={style.headingContainer}>
-            <AppText style={style.mainHeading}>History</AppText>
-          </View>
-          <OrderList orders={completedOrders} />
         </ScrollView>
       </View>
     </SafeAreaView>

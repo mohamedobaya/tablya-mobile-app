@@ -17,6 +17,7 @@ export const PATHS = {
   PERSONEL_INFO_SCREEN: "PersonalInfoScreen", // small spelling fix
   PAYMENT_METHODS_SCREEN: "PaymentMethodsScreen",
   ORDER_SCREEN: "OrderScreen",
+  ORDER_HISTORY_SCREEN: "OrderHistoryScreen",
   ORDER_TRACKING_SCREEN: "OrderTrackingScreen",
   FAVORITE_SCREEN: "FavoriteScreen",
   MEAL_SCREEN: "MealScreen",

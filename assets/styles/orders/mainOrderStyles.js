@@ -10,6 +10,7 @@ export const getOrdersStyle = (theme) => {
     headingContainer: {
       flexDirection: "row",
       alignItems: "center",
+      justifyContent: "space-between",
       marginVertical: 20,
       gap: 10,
     },
@@ -17,6 +18,12 @@ export const getOrdersStyle = (theme) => {
       fontSize: 30,
       fontWeight: 700,
       color: theme.textMain,
+    },
+    subActionBtn: {},
+    subActionTxt: {
+      color: theme.mainFixed,
+      fontSize: 18,
+      fontWeight: 500,
     },
     card: {
       backgroundColor: theme.bgThird,

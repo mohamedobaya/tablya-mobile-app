@@ -8,6 +8,7 @@ import CartScreen from "../../src/screens/customer/cart/CartScreen";
 import CustomerMainRouter from "./CustomerMainRouter";
 import CookerProfileScreen from "../../src/screens/customer/home/CookerProfileScreen";
 import AllCookersScreen from "../../src/screens/customer/home/AllCookersScreen";
+import OrderHistoryScreen from "../../src/screens/customer/orders/OrderHistoryScreen";
 const Stack = createNativeStackNavigator();
 const { Navigator, Screen } = Stack;
 
@@ -40,7 +41,11 @@ const CustomerHomeRouter = () => {
         component={PaymentScreen}
         // options={{ gestureEnabled: false }}
       />
-
+      <Screen
+        name={PATHS.ORDER_HISTORY_SCREEN}
+        component={OrderHistoryScreen}
+        // options={{ gestureEnabled: false }}
+      />
       <Screen
         name={PATHS.ORDER_TRACKING_SCREEN}
         component={OrderTrackingScreen}

@@ -51,7 +51,8 @@ const OrderTrackingScreen = () => {
     showToast("Order Cancelled !");
   };
 
-  if (isCookerLoading) return <Loading visible={isCookerLoading} />;
+  if (isCookerLoading || isCancelling)
+    return <Loading visible={isCookerLoading} />;
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
