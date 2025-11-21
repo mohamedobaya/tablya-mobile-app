@@ -87,7 +87,7 @@ const MenuButton = () => {
     },
     {
       id: 2,
-      label: "Address",
+      label: "Addresses",
       icon: <MapPinIcon size={16} color={styles.menuIcon.color} />,
       color: colors.dark.white70a,
       type: "navigation",

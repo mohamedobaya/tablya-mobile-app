@@ -4,7 +4,6 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
-  ActivityIndicator,
 } from "react-native";
 import { useSelector } from "react-redux";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -15,13 +14,11 @@ import { useNavigation } from "@react-navigation/native";
 import FormInput from "../../../components/forms/FormInput";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
-import { useGetUserDataQuery } from "../../../../lib/redux/APIs/authAPI";
 import { useEffect, useState } from "react";
 import { getPersonalInfoStyle } from "../../../../assets/styles/customer/personalInfoStyle";
 import { personalInfoSchema } from "../../../../lib/validation/personalInfoValidation";
 import CustomBackBtn from "../../../shared/buttons/CustomBackBtn";
-// import CustomModal from "../../../components/shared/CustomModal"; // Adjusted path back to standard if needed, or keep yours
-import CustomModal from "../../../shared/feedback/CustomModal"; // Use your specific path if different
+import CustomModal from "../../../shared/feedback/CustomModal";
 import {
   useGetUserProfileQuery,
   useUpdateUserProfileMutation,
