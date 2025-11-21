@@ -4,11 +4,17 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
+  Image,
 } from "react-native";
 import { useSelector } from "react-redux";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Navbar from "../../../layouts/Navbar";
-import { EnvelopeSimpleIcon, PhoneIcon, UserIcon } from "phosphor-react-native";
+import {
+  EnvelopeSimpleIcon,
+  PencilSimpleIcon,
+  PhoneIcon,
+  UserIcon,
+} from "phosphor-react-native";
 import AppText from "../../../shared/AppText";
 import { useNavigation } from "@react-navigation/native";
 import FormInput from "../../../components/forms/FormInput";
@@ -22,14 +28,19 @@ import CustomModal from "../../../shared/feedback/CustomModal";
 import {
   useGetUserProfileQuery,
   useUpdateUserProfileMutation,
+  useUploadAvatarMutation,
 } from "../../../../lib/redux/APIs/personalInfoSlice";
 import Loading from "../../../shared/Loading";
+import TablyaIcon from "../../../../assets/icon.png";
 
 const PersonalInfoScreen = () => {
   const navigation = useNavigation();
   const theme = useSelector((state) => state.theme.colors);
   const [updateUserProfile, { isLoading: isSubmitting }] =
     useUpdateUserProfileMutation();
+
+  const [uploadAvatar, { isLoading: isAvatarSubmitting }] =
+    useUploadAvatarMutation();
 
   // Modal State
   const [modalConfig, setModalConfig] = useState({
@@ -46,6 +57,8 @@ const PersonalInfoScreen = () => {
 
   // Getting user data
   const { data: user, isLoading, isError } = useGetUserProfileQuery();
+  console.log(user);
+
   const formStyle = getPersonalInfoStyle(theme);
 
   const {
@@ -208,8 +221,26 @@ const PersonalInfoScreen = () => {
           }}
         >
           <CustomBackBtn text="Personal Info" icon={UserIcon} />
-
           <View style={formStyle.container}>
+            <TouchableOpacity activeOpacity={0.7}>
+              <View style={formStyle.avatarContainer}>
+                {!user.avatar_url ? (
+                  <View style={formStyle.avatar}>
+                    <AppText
+                      style={formStyle.avatarTxt}
+                    >{`${user.firstName?.[0]}${user.lastName?.[0]}`}</AppText>
+                  </View>
+                ) : (
+                  <Image
+                    style={formStyle.avatar}
+                    source={{ uri: user.avatar_url }}
+                  />
+                )}
+                <View style={formStyle.avatarPlus}>
+                  <PencilSimpleIcon weight="bold" color={theme.bgThird} />
+                </View>
+              </View>
+            </TouchableOpacity>
             <FormInput
               name="fname"
               control={control}

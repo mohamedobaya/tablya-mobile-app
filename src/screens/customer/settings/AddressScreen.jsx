@@ -23,8 +23,6 @@ const AddressScreen = () => {
 
   if (isLoadingAddresses) return <Loading visible={isLoadingAddresses} />;
 
-  console.log(addresses[0]);
-
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
       <Navbar />

@@ -14,7 +14,34 @@ export const getPersonalInfoStyle = (theme) => {
       paddingTop: 20,
       paddingBottom: 20,
     },
+    avatarContainer: {
+      position: "relative",
+    },
+    avatar: {
+      width: 100,
+      height: 100,
+      borderRadius: 100,
+      borderWidth: 3,
+      borderColor: theme.mainFixed,
+      backgroundColor: theme.mainFixed10a,
+      justifyContent: "center",
+      alignItems: "center",
+    },
+    avatarTxt: {
+      color: theme.mainFixed,
+      fontSize: 32,
+      fontWeight: 700,
+      textAlign: "center",
+    },
+    avatarPlus: {
+      position: "absolute",
+      bottom: 0,
+      right: 0,
 
+      backgroundColor: theme.mainFixed,
+      borderRadius: 100,
+      padding: 4,
+    },
     title: {
       color: theme.textMain,
       fontSize: 35,
