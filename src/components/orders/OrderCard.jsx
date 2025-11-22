@@ -2,7 +2,11 @@ import { TouchableOpacity, View } from "react-native";
 import AppText from "../../shared/AppText";
 import { useSelector } from "react-redux";
 import { getOrdersStyle } from "../../../assets/styles/orders/mainOrderStyles";
-import { formatDate, formatTime } from "../../../lib/helper/timeConvert";
+import {
+  formatDate,
+  formatTime,
+  getHoursDifference,
+} from "../../../lib/helper/timeConvert";
 import Divider from "../../shared/Divider";
 import OrderTag from "./OrderTag";
 import OrderMealCard from "./OrderMealCard";
@@ -13,6 +17,15 @@ const OrderCard = ({ order }) => {
   const { navigate } = useNavigation();
   const theme = useSelector((state) => state.theme.colors);
   const style = getOrdersStyle(theme);
+  const isReportable =
+    24 - getHoursDifference(order.created_at, Date.now()) > 0 &&
+    (order.status === "delivered" || order.status === "cancelled");
+
+  // console.log(
+  //   order.created_at,
+  //   24 - getHoursDifference(order.created_at, Date.now()),
+  //   isReportable
+  // );
 
   return (
     <View style={style.card}>
@@ -47,6 +60,16 @@ const OrderCard = ({ order }) => {
         >
           <AppText style={style.actionTxt}>order details</AppText>
         </TouchableOpacity>
+        {isReportable && (
+          <TouchableOpacity
+            style={[style.actionBtn, style.reportBtn]}
+            onPress={() =>
+              navigate(PATHS.ORDER_TRACKING_SCREEN, { order: order })
+            }
+          >
+            <AppText style={[style.actionTxt, style.reportTxt]}>report</AppText>
+          </TouchableOpacity>
+        )}
       </View>
     </View>
   );

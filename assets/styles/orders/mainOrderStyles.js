@@ -60,18 +60,27 @@ export const getOrdersStyle = (theme) => {
     },
     actionGroup: {
       flexDirection: "row-reverse",
+      justifyContent: "space-between",
       paddingTop: 10,
     },
     actionBtn: {
       backgroundColor: theme.mainFixed,
       borderRadius: 16,
-      paddingVertical: 12,
+      paddingVertical: 10,
       paddingHorizontal: 16,
+      borderWidth: 2,
+      borderColor: theme.mainFixed,
     },
     actionTxt: {
       color: theme.white,
       padding: 1,
       textTransform: "capitalize",
+    },
+    reportBtn: {
+      backgroundColor: "transparent",
+    },
+    reportTxt: {
+      color: theme.mainFixed,
     },
     cancelBtn: {
       borderWidth: 2,

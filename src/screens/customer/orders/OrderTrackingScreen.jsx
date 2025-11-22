@@ -18,7 +18,10 @@ import DeliveryInfoCard from "../../../components/orders/DeliveryInfoCard";
 import BillInfoCard from "../../../components/orders/BillInfoCard";
 import { useState } from "react";
 import CustomModal from "../../../shared/feedback/CustomModal";
-import { useCancelOrderMutation } from "../../../../lib/redux/APIs/ordersRealtimeAPI";
+import {
+  useCancelOrderMutation,
+  useGetOrderDetailsQuery,
+} from "../../../../lib/redux/APIs/ordersRealtimeAPI";
 import { showToast } from "../../../shared/feedback/toasters";
 
 const OrderTrackingScreen = () => {
@@ -28,13 +31,20 @@ const OrderTrackingScreen = () => {
   const { order } = params;
   const style = getOrdersStyle(theme);
 
-  // State for Modal visibility
-  const [isModalVisible, setModalVisible] = useState(false);
+  const { data: orderDetails, isLoading: isFetchingOrderDetails } =
+    useGetOrderDetailsQuery(order.id);
 
   const { data: cooker, isLoading: isCookerLoading } = useGetCookerByIDQuery(
     order.cooker_id
   );
+
   const [cancelOrder, { isLoading: isCancelling }] = useCancelOrderMutation();
+
+  // State for Modal visibility
+  const [isModalVisible, setModalVisible] = useState(false);
+
+  // Use orderDetails status if available, otherwise fall back to order status from params
+  const currentStatus = orderDetails?.status || order.status;
 
   // Handler to open modal
   const handleCancelPress = () => {
@@ -42,17 +52,22 @@ const OrderTrackingScreen = () => {
   };
 
   // Handler for confirmation
-  const handleConfirmCancel = () => {
-    console.log("Cancel order confirmed for Order ID:", order.id);
-    // Add your actual API cancel logic here
-    cancelOrder({ orderId: order.id });
-    setModalVisible(false);
-    goBack();
-    showToast("Order Cancelled !");
+  const handleConfirmCancel = async () => {
+    try {
+      await cancelOrder({ orderId: order.id }).unwrap();
+      showToast("Success", "Order cancelled successfully!");
+      setModalVisible(false);
+      goBack();
+    } catch (error) {
+      console.error("Failed to cancel order:", error);
+      showToast("Error", error?.message || "Failed to cancel order");
+      setModalVisible(false);
+    }
   };
 
-  if (isCookerLoading || isCancelling)
-    return <Loading visible={isCookerLoading} />;
+  if (isCookerLoading || isCancelling) {
+    return <Loading visible={true} />;
+  }
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
@@ -78,7 +93,7 @@ const OrderTrackingScreen = () => {
               </AppText>
             </View>
             <Divider />
-            <OrderStatusBar status={order.status} size={33} />
+            <OrderStatusBar status={currentStatus} size={33} />
             <View style={{ marginVertical: 20 }}>
               {order.order_items.map((meal) => (
                 <OrderMealCard key={meal.id} meal={meal} />
@@ -90,14 +105,14 @@ const OrderTrackingScreen = () => {
             <View style={{ marginBottom: 20 }}>
               <DeliveryInfoCard date={order.updated_at} />
             </View>
-            <CookerPrepareCard cooker={cooker} />
+            {cooker && <CookerPrepareCard cooker={cooker} />}
 
-            {order.status === "created" && (
+            {currentStatus === "created" && (
               <TouchableOpacity
                 style={style.cancelBtn}
                 onPress={handleCancelPress}
               >
-                <AppText style={style.cancelTxt}>cancel order</AppText>
+                <AppText style={style.cancelTxt}>Cancel Order</AppText>
               </TouchableOpacity>
             )}
           </View>

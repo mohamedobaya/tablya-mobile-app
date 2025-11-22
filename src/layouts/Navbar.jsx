@@ -14,8 +14,6 @@ const Navbar = () => {
   const style = getNavStyle();
   const { data: user, isLoading, isError } = useGetUserProfileQuery();
 
-  console.log(user?.avatar_url);
-
   return (
     <View style={style.container}>
       <TouchableOpacity

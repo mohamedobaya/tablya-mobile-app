@@ -38,9 +38,9 @@ const getStatusTxt = (status) => {
     case "confirmed":
       return "Order Placed";
     case "preparing":
+    case "ready_for_pickup":
       return "Cooking";
     case "out_for_delivery":
-    case "ready_for_pickup":
       return "Out for Delivery";
     case "delivered":
       return "Delivered";
@@ -58,8 +58,8 @@ const getStatusTheme = (status, theme) => {
     case "confirmed":
       return { bg: theme.pending20a, color: theme.pending };
     case "preparing":
-      return { bg: theme.warning20a, color: theme.warning };
     case "ready_for_pickup":
+      return { bg: theme.warning20a, color: theme.warning };
     case "out_for_delivery":
       return { bg: theme.info20a, color: theme.info };
     case "delivered":

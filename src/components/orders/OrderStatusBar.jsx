@@ -25,8 +25,7 @@ const OrderStatusBar = ({ status, size = 30 }) => {
   ];
 
   // Normalize status: treat ready_for_pickup as out_for_delivery
-  const normalizedStatus =
-    status === "ready_for_pickup" ? "out_for_delivery" : status;
+  const normalizedStatus = status === "ready_for_pickup" ? "preparing" : status;
 
   // Find current status index
   const currentIndex = statuses.findIndex((s) => s.key === normalizedStatus);
