@@ -11,6 +11,7 @@ import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { useCallback } from "react";
 import { setLocation } from "../../../../lib/redux/features/locationSlice";
 import { PATHS } from "../../../../router/paths";
+import { ForkKnifeIcon, PackageIcon } from "phosphor-react-native";
 
 const OrderScreen = () => {
   const { navigate } = useNavigation();
@@ -102,6 +103,23 @@ const OrderScreen = () => {
             paddingBottom: 120,
           }}
         >
+          {activeOrders.length === 0 && (
+            <View style={{ alignItems: "center", marginVertical: 100 }}>
+              <PackageIcon color={theme.mainFixed} weight="duotone" size={60} />
+              <AppText
+                style={{
+                  width: 200,
+                  alignSelf: "center",
+                  fontSize: 24,
+                  marginVertical: 10,
+                  color: theme.textMain,
+                  textAlign: "center",
+                }}
+              >
+                You don't have active orders !
+              </AppText>
+            </View>
+          )}
           <OrderList orders={activeOrders} />
         </ScrollView>
       </View>
