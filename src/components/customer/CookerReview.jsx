@@ -1,4 +1,10 @@
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  ActivityIndicator,
+} from "react-native";
 import { useState, useMemo } from "react";
 import { useSelector } from "react-redux";
 import AppText from "../../shared/AppText";
@@ -13,6 +19,8 @@ import ReviewCounter from "./ReviewCounter";
 import ReviewList from "./ReviewList";
 import ReviewModal from "../forms/ReviewModal";
 import { showToast } from "../../shared/feedback/toasters";
+import CustomModal from "../../shared/feedback/CustomModal";
+import { checkTextSensitivity } from "../../../lib/helper/reviews";
 
 const CookerReview = ({ cooker }) => {
   const theme = useSelector((state) => state.theme.colors);
@@ -30,6 +38,8 @@ const CookerReview = ({ cooker }) => {
   const [updateReview, { isLoading: isUpdating }] = useUpdateReviewMutation();
 
   const [showReviewForm, setShowReviewForm] = useState(false);
+  const [isCheckingContent, setIsCheckingContent] = useState(false);
+  const [showSensitiveModal, setShowSensitiveModal] = useState(false);
 
   // Check if the current user has already reviewed this cooker
   const existingReview = useMemo(() => {
@@ -54,6 +64,25 @@ const CookerReview = ({ cooker }) => {
 
   const handleSubmitReview = async ({ rating, message }) => {
     try {
+      // Check if message contains sensitive content
+      if (message && message.trim().length > 0) {
+        setIsCheckingContent(true);
+
+        try {
+          const isSensitive = await checkTextSensitivity(message);
+          setIsCheckingContent(false);
+
+          if (isSensitive) {
+            setShowSensitiveModal(true);
+            return;
+          }
+        } catch (moderationError) {
+          setIsCheckingContent(false);
+          console.error("Content moderation error:", moderationError);
+          // Continue with submission if moderation fails (fail open)
+        }
+      }
+
       if (existingReview) {
         // Update existing review
         const reviewData = {
@@ -105,11 +134,18 @@ const CookerReview = ({ cooker }) => {
           style={style.addReviewBtn}
           activeOpacity={0.5}
           onPress={() => setShowReviewForm(true)}
+          disabled={isCheckingContent}
         >
-          <AppText style={style.addReviewTxt}>
-            {existingReview ? "Update Review" : "Add a Review"}
-          </AppText>
+          {isCheckingContent ? (
+            <ActivityIndicator size="small" color={theme.mainFixed} />
+          ) : (
+            <AppText style={style.addReviewTxt}>
+              {existingReview ? "Update Review" : "Add a Review"}
+            </AppText>
+          )}
         </TouchableOpacity>
+
+        {/* Review Form Modal */}
         <ReviewModal
           visible={showReviewForm}
           onClose={() => setShowReviewForm(false)}
@@ -119,7 +155,24 @@ const CookerReview = ({ cooker }) => {
           initialRating={existingReview?.rating}
           initialMessage={existingReview?.comment}
           isUpdate={!!existingReview}
+          isCheckingContent={isCheckingContent}
         />
+
+        {/* Sensitive Content Warning Modal */}
+        <CustomModal
+          visible={showSensitiveModal}
+          title="Inappropriate Content Detected"
+          message="Your review contains inappropriate language. Please revise your message and try again."
+          showConfirm={true}
+          showCancel={false}
+          confirmText="OK"
+          onConfirm={() => setShowSensitiveModal(false)}
+          onClose={() => setShowSensitiveModal(false)}
+          theme={theme}
+          isWarning={true}
+        />
+
+        {/* Reviews List */}
         <ReviewList reviews={reviews} />
       </View>
     </View>

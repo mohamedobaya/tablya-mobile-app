@@ -13,6 +13,7 @@ const CustomModal = ({
   onConfirm,
   onCancel,
   theme, // Pass theme colors from parent
+  isWarning = false,
 }) => {
   const styles = getStyles(theme);
   const handleConfirm = () => {
@@ -45,6 +46,7 @@ const CustomModal = ({
             style={[
               styles.modalContainer,
               { backgroundColor: theme?.bgThird || "#fff" },
+              isWarning && styles.warning,
             ]}
           >
             {/* Title */}
@@ -175,6 +177,10 @@ const getStyles = (theme) => {
     },
     confirmText: {
       color: theme.white,
+    },
+    warning: {
+      borderWidth: 3,
+      borderColor: theme.mainFixed,
     },
   });
 };

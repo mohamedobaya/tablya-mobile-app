@@ -2,6 +2,7 @@ import { View, StyleSheet, TouchableOpacity } from "react-native";
 import { useSelector } from "react-redux";
 import AppText from "../../shared/AppText";
 import {
+  CircleIcon,
   MapPinIcon,
   PencilSimpleIcon,
   RadioButtonIcon,
@@ -31,11 +32,11 @@ const AddressCard = ({ address }) => {
   return (
     <View style={style.container}>
       <TouchableOpacity activeOpacity={0.7} onPress={handleSetPrimary}>
-        <RadioButtonIcon
-          size={30}
-          color={address.is_default ? theme.mainFixed : theme.textSub}
-          weight={address.is_default ? "fill" : "light"}
-        />
+        {address.is_default ? (
+          <RadioButtonIcon size={30} color={theme.mainFixed} weight={"fill"} />
+        ) : (
+          <CircleIcon size={30} color={theme.textSub} weight={"regular"} />
+        )}
       </TouchableOpacity>
       <View style={[style.card, address.is_default && style.cardActive]}>
         <View style={style.locationIcon}>

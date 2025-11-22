@@ -271,7 +271,7 @@ const getStyles = (theme) => {
       justifyContent: "center",
       backgroundColor: "transparent",
       borderWidth: 1,
-      borderColor: theme?.white || "#999",
+      borderColor: theme.textSub || "#999",
     },
     confirmButton: {
       flex: 1,
@@ -285,7 +285,7 @@ const getStyles = (theme) => {
     cancelButtonText: {
       fontSize: 16,
       fontWeight: "500",
-      color: theme?.white || "#666",
+      color: theme.textSub || "#666",
     },
     confirmButtonText: {
       fontSize: 16,
