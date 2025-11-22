@@ -15,7 +15,7 @@ const CartButton = () => {
       style={style.container}
       onPress={() => navigate(PATHS.CART_SCREEN)}
     >
-      <ShoppingCartSimpleIcon size={30} weight="fill" color="white" />
+      <ShoppingCartSimpleIcon size={35} weight="fill" color="white" />
       {totalQuantity !== 0 && (
         <View style={style.counterBox}>
           <AppText style={style.counterTxt}>{totalQuantity}</AppText>
@@ -40,8 +40,8 @@ const getStyle = (theme) => {
       height: 20,
       alignItems: "center",
       justifyContent: "center",
-      bottom: 19,
-      left: 19,
+      bottom: 20,
+      left: 23,
     },
     counterTxt: {
       color: theme.white,

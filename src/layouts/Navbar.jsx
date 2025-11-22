@@ -7,10 +7,15 @@ import logo from "../../assets/images/logotitle.png";
 import { PATHS } from "../../router/paths";
 import CartButton from "../shared/buttons/CartButton";
 import MenuButton from "../shared/buttons/MenuButton";
+import { useGetUserProfileQuery } from "../../lib/redux/APIs/personalInfoSlice";
 
 const Navbar = () => {
   const { navigate } = useNavigation();
   const style = getNavStyle();
+  const { data: user, isLoading, isError } = useGetUserProfileQuery();
+
+  console.log(user?.avatar_url);
+
   return (
     <View style={style.container}>
       <TouchableOpacity
@@ -21,7 +26,7 @@ const Navbar = () => {
       </TouchableOpacity>
       <View style={style.actions}>
         <CartButton />
-        <MenuButton styleTheme={style} />
+        <MenuButton styleTheme={style} avatarURL={user?.avatar_url} />
       </View>
     </View>
   );
