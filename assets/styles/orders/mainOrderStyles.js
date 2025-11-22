@@ -57,10 +57,12 @@ export const getOrdersStyle = (theme) => {
     },
     cardIdentifiersTxt: {
       color: theme.textSub,
+      fontSize: 14,
     },
     actionGroup: {
       flexDirection: "row-reverse",
       justifyContent: "space-between",
+      alignItems: "center",
       paddingTop: 10,
     },
     actionBtn: {
@@ -70,9 +72,11 @@ export const getOrdersStyle = (theme) => {
       paddingHorizontal: 16,
       borderWidth: 2,
       borderColor: theme.mainFixed,
+      alignItems: "center",
     },
     actionTxt: {
       color: theme.white,
+      fontSize: 12,
       padding: 1,
       textTransform: "capitalize",
     },
@@ -81,6 +85,16 @@ export const getOrdersStyle = (theme) => {
     },
     reportTxt: {
       color: theme.mainFixed,
+    },
+    reportSubmitBtn: {
+      borderColor: "transparent",
+      backgroundColor: "transparent",
+      flexDirection: "row",
+      gap: 5,
+      alignItems: "center",
+    },
+    reportSubmitTxt: {
+      color: theme.success,
     },
     cancelBtn: {
       borderWidth: 2,

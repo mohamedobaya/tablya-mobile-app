@@ -85,12 +85,22 @@ const OrderTrackingScreen = () => {
               <AppText style={style.cardIdentifiersTxt}>
                 #ORD-{order.id.split("-")[0].toUpperCase()}
               </AppText>
-              <AppText style={style.cardIdentifiersTxt}>
-                {formatTime(order.created_at)}
-              </AppText>
-              <AppText style={style.cardIdentifiersTxt}>
-                {formatDate(order.created_at)}
-              </AppText>
+              <View
+                style={{ flexDirection: "row", alignItems: "center", gap: 10 }}
+              >
+                <AppText style={style.cardIdentifiersTxt}>
+                  {formatDate(order.created_at)}
+                </AppText>
+                {/* <AppText style={style.cardIdentifiersTxt}>|</AppText> */}
+                <AppText
+                  style={[
+                    style.cardIdentifiersTxt,
+                    { fontWeight: 700, color: theme.mainFixed },
+                  ]}
+                >
+                  {formatTime(order.created_at)}
+                </AppText>
+              </View>
             </View>
             <Divider />
             <OrderStatusBar status={currentStatus} size={33} />
