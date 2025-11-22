@@ -15,7 +15,8 @@ import AppText from "../../shared/AppText";
 const OrderStatusBar = ({ status, size = 30 }) => {
   const theme = useSelector((state) => state.theme.colors);
   const style = getStyle(theme);
-  // Define the status flow
+
+  // Define the status flow (without ready_for_pickup)
   const statuses = [
     { key: "confirmed", text: "Order Placed", icon: ScrollIcon },
     { key: "preparing", text: "Cooking", icon: FireIcon },
@@ -23,11 +24,15 @@ const OrderStatusBar = ({ status, size = 30 }) => {
     { key: "delivered", text: "Delivered", icon: HouseIcon },
   ];
 
+  // Normalize status: treat ready_for_pickup as out_for_delivery
+  const normalizedStatus =
+    status === "ready_for_pickup" ? "out_for_delivery" : status;
+
   // Find current status index
-  const currentIndex = statuses.findIndex((s) => s.key === status);
+  const currentIndex = statuses.findIndex((s) => s.key === normalizedStatus);
 
   // Calculate connector width based on size
-  const connectorWidth = size * 1.33; // Adjusts proportionally with icon size
+  const connectorWidth = size * 1.4; // Adjusts proportionally with icon size
 
   return (
     <View
@@ -36,8 +41,8 @@ const OrderStatusBar = ({ status, size = 30 }) => {
         justifyContent: "center",
       }}
     >
-      {status !== "cancelled" &&
-        status !== "created" &&
+      {normalizedStatus !== "cancelled" &&
+        normalizedStatus !== "created" &&
         statuses.map((statusItem, index) => (
           <View key={statusItem.key} style={{ flexDirection: "row" }}>
             <OrderStatusIcon
@@ -55,7 +60,7 @@ const OrderStatusBar = ({ status, size = 30 }) => {
             )}
           </View>
         ))}
-      {status === "cancelled" && (
+      {normalizedStatus === "cancelled" && (
         <OrderStatusIcon
           text={"Cancelled"}
           icon={XIcon}
@@ -63,7 +68,7 @@ const OrderStatusBar = ({ status, size = 30 }) => {
           isCancelled={true}
         />
       )}
-      {status === "created" && (
+      {normalizedStatus === "created" && (
         <View style={style.pendingContainer}>
           <OrderStatusIcon
             text={"Pending"}

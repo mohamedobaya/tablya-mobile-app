@@ -5,6 +5,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   Image,
+  Alert,
 } from "react-native";
 import { useSelector } from "react-redux";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -29,18 +30,18 @@ import {
   useGetUserProfileQuery,
   useUpdateUserProfileMutation,
   useUploadAvatarMutation,
+  useDeleteAvatarMutation,
 } from "../../../../lib/redux/APIs/personalInfoSlice";
 import Loading from "../../../shared/Loading";
-import TablyaIcon from "../../../../assets/icon.png";
+import * as ImagePicker from "expo-image-picker";
 
 const PersonalInfoScreen = () => {
   const navigation = useNavigation();
   const theme = useSelector((state) => state.theme.colors);
   const [updateUserProfile, { isLoading: isSubmitting }] =
     useUpdateUserProfileMutation();
-
-  const [uploadAvatar, { isLoading: isAvatarSubmitting }] =
-    useUploadAvatarMutation();
+  const [uploadAvatar, { isLoading: isUploading }] = useUploadAvatarMutation();
+  const [deleteAvatar, { isLoading: isDeleting }] = useDeleteAvatarMutation();
 
   // Modal State
   const [modalConfig, setModalConfig] = useState({
@@ -57,7 +58,6 @@ const PersonalInfoScreen = () => {
 
   // Getting user data
   const { data: user, isLoading, isError } = useGetUserProfileQuery();
-  console.log(user);
 
   const formStyle = getPersonalInfoStyle(theme);
 
@@ -93,10 +93,138 @@ const PersonalInfoScreen = () => {
     setModalConfig((prev) => ({ ...prev, visible: false }));
   };
 
+  // Request permissions and pick image
+  const pickImage = async () => {
+    try {
+      // Request permission
+      const { status } =
+        await ImagePicker.requestMediaLibraryPermissionsAsync();
+
+      if (status !== "granted") {
+        Alert.alert(
+          "Permission Required",
+          "Sorry, we need camera roll permissions to upload a photo."
+        );
+        return;
+      }
+
+      // Launch image picker
+      const result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: "images",
+        allowsEditing: true,
+        aspect: [1, 1],
+        quality: 0.8,
+      });
+
+      if (!result.canceled && result.assets && result.assets[0]) {
+        const asset = result.assets[0];
+
+        // Create file object for upload
+        const file = {
+          uri: asset.uri,
+          type:
+            asset.type === "image"
+              ? "image/jpeg"
+              : asset.mimeType || "image/jpeg",
+          name: asset.fileName || `photo_${Date.now()}.jpg`,
+        };
+
+        // Upload the image
+        await handleAvatarUpload(file);
+      }
+    } catch (error) {
+      console.error("Error picking image:", error);
+      Alert.alert("Error", "Failed to pick image. Please try again.");
+    }
+  };
+
+  // Handle avatar upload
+  const handleAvatarUpload = async (file) => {
+    try {
+      const result = await uploadAvatar(file).unwrap();
+
+      setModalConfig({
+        visible: true,
+        title: "Success",
+        message: "Avatar uploaded successfully!",
+        showConfirm: true,
+        showCancel: false,
+        confirmText: "OK",
+        onConfirm: hideModal,
+        onCancel: hideModal,
+      });
+    } catch (error) {
+      console.error("Avatar upload failed:", error);
+      setModalConfig({
+        visible: true,
+        title: "Upload Failed",
+        message: error?.message || "Failed to upload avatar. Please try again.",
+        showConfirm: true,
+        showCancel: false,
+        confirmText: "OK",
+        onConfirm: hideModal,
+        onCancel: hideModal,
+      });
+    }
+  };
+
+  // Handle avatar options (upload or delete)
+  const handleAvatarPress = () => {
+    if (user?.avatar_url) {
+      // Show options: Change or Remove
+      Alert.alert("Profile Photo", "What would you like to do?", [
+        {
+          text: "Change Photo",
+          onPress: pickImage,
+        },
+        {
+          text: "Remove Photo",
+          onPress: handleDeleteAvatar,
+          style: "destructive",
+        },
+        {
+          text: "Cancel",
+          style: "cancel",
+        },
+      ]);
+    } else {
+      // No avatar, just upload
+      pickImage();
+    }
+  };
+
+  // Handle avatar deletion
+  const handleDeleteAvatar = async () => {
+    try {
+      await deleteAvatar().unwrap();
+
+      setModalConfig({
+        visible: true,
+        title: "Success",
+        message: "Avatar removed successfully!",
+        showConfirm: true,
+        showCancel: false,
+        confirmText: "OK",
+        onConfirm: hideModal,
+        onCancel: hideModal,
+      });
+    } catch (error) {
+      console.error("Avatar deletion failed:", error);
+      setModalConfig({
+        visible: true,
+        title: "Delete Failed",
+        message: error?.message || "Failed to remove avatar. Please try again.",
+        showConfirm: true,
+        showCancel: false,
+        confirmText: "OK",
+        onConfirm: hideModal,
+        onCancel: hideModal,
+      });
+    }
+  };
+
   const onSubmit = async (data) => {
     try {
-      // 1. Call the API with the FORM DATA, not the old 'user' data
-      // 2. Map 'fname/lname' to 'firstName/lastName' as expected by your Slice
       await updateUserProfile({
         firstName: data.fname,
         lastName: data.lname,
@@ -104,7 +232,6 @@ const PersonalInfoScreen = () => {
         phone: data.phone,
       }).unwrap();
 
-      // 3. Show Success Modal ONLY after the API call succeeds
       setModalConfig({
         visible: true,
         title: "Success",
@@ -120,7 +247,6 @@ const PersonalInfoScreen = () => {
       });
     } catch (error) {
       console.error("Update failed", error);
-      // Show Error Modal
       setModalConfig({
         visible: true,
         title: "Update Failed",
@@ -160,7 +286,6 @@ const PersonalInfoScreen = () => {
       confirmText: "Discard",
       cancelText: "Cancel",
       onConfirm: () => {
-        // Reset form to original values
         if (user) {
           const nameParts = user.name?.trim().split(" ") || ["", ""];
           reset({
@@ -168,7 +293,6 @@ const PersonalInfoScreen = () => {
             lname: nameParts[1] || "",
             email: user.email || "",
             phone: user.phone || "",
-            location: user.address || "",
           });
         }
         hideModal();
@@ -178,15 +302,16 @@ const PersonalInfoScreen = () => {
     });
   };
 
-  if (isLoading || isSubmitting) {
+  if (isLoading || isSubmitting || isUploading || isDeleting) {
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
         <Navbar />
         <View
           style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
         >
-          {/* <ActivityIndicator size="large" color={theme.mainFixed} /> */}
-          <Loading visible={isLoading || isSubmitting} />
+          <Loading
+            visible={isLoading || isSubmitting || isUploading || isDeleting}
+          />
         </View>
       </SafeAreaView>
     );
@@ -222,13 +347,13 @@ const PersonalInfoScreen = () => {
         >
           <CustomBackBtn text="Personal Info" icon={UserIcon} />
           <View style={formStyle.container}>
-            <TouchableOpacity activeOpacity={0.7}>
+            <TouchableOpacity onPress={handleAvatarPress}>
               <View style={formStyle.avatarContainer}>
                 {!user.avatar_url ? (
                   <View style={formStyle.avatar}>
-                    <AppText
-                      style={formStyle.avatarTxt}
-                    >{`${user.firstName?.[0]}${user.lastName?.[0]}`}</AppText>
+                    <AppText style={formStyle.avatarTxt}>{`${
+                      user.firstName?.[0] || ""
+                    }`}</AppText>
                   </View>
                 ) : (
                   <Image
@@ -237,7 +362,11 @@ const PersonalInfoScreen = () => {
                   />
                 )}
                 <View style={formStyle.avatarPlus}>
-                  <PencilSimpleIcon weight="bold" color={theme.bgThird} />
+                  <PencilSimpleIcon
+                    weight="fill"
+                    color={theme.mainFixed}
+                    size={18}
+                  />
                 </View>
               </View>
             </TouchableOpacity>
@@ -270,7 +399,6 @@ const PersonalInfoScreen = () => {
               keyboardType="email-address"
               autoCapitalize="none"
             />
-
             <FormInput
               name="phone"
               control={control}
@@ -299,7 +427,6 @@ const PersonalInfoScreen = () => {
         </ScrollView>
       </KeyboardAvoidingView>
 
-      {/* Reusable Custom Modal Instance */}
       <CustomModal
         visible={modalConfig.visible}
         title={modalConfig.title}

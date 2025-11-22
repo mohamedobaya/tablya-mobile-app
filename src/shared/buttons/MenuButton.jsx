@@ -120,18 +120,18 @@ const MenuButton = () => {
         handleClose();
       },
     },
-    {
-      id: 5,
-      label: "Arabic",
-      color: colors.dark.white70a,
-      icon: <TranslateIcon size={16} color={styles.menuIcon.color} />,
-      type: "toggle",
-      toggleValue: isArabic,
-      action: () => {
-        handleLanguageToggle();
-        handleClose();
-      },
-    },
+    // {
+    //   id: 5,
+    //   label: "Arabic",
+    //   color: colors.dark.white70a,
+    //   icon: <TranslateIcon size={16} color={styles.menuIcon.color} />,
+    //   type: "toggle",
+    //   toggleValue: isArabic,
+    //   action: () => {
+    //     handleLanguageToggle();
+    //     handleClose();
+    //   },
+    // },
     {
       id: 6,
       label: "Log out",
@@ -220,7 +220,7 @@ const MenuButton = () => {
                     )}
                   </View>
                 </TouchableOpacity>
-                {(index === 2 || index === 4) && (
+                {(index === 2 || index === 3) && (
                   <View style={styles.divider} />
                 )}
               </View>

@@ -30,15 +30,18 @@ export const getPersonalInfoStyle = (theme) => {
     avatarTxt: {
       color: theme.mainFixed,
       fontSize: 32,
-      fontWeight: 700,
+      fontWeight: 500,
       textAlign: "center",
     },
     avatarPlus: {
       position: "absolute",
-      bottom: 0,
-      right: 0,
 
-      backgroundColor: theme.mainFixed,
+      top: 70,
+      left: 70,
+
+      backgroundColor: theme.bgMain,
+      borderWidth: 2,
+      borderColor: theme.mainFixed,
       borderRadius: 100,
       padding: 4,
     },
