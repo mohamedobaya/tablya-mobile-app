@@ -4,7 +4,13 @@ import { getCookerProfileStyle } from "../../../assets/styles/customer/cookerPro
 import AppText from "../../shared/AppText";
 import AvailableBill from "../../shared/AvailableBill";
 import LikeBtn from "../../shared/buttons/LikeBtn";
-import { AtIcon, ClockIcon, PhoneIcon, StarIcon } from "phosphor-react-native";
+import {
+  AtIcon,
+  ClockIcon,
+  CookingPotIcon,
+  PhoneIcon,
+  StarIcon,
+} from "phosphor-react-native";
 import { convertTo12Hour } from "../../../lib/helper/timeConvert";
 import { truncateText } from "../../../lib/helper/truncateText";
 
@@ -43,10 +49,10 @@ const CookerProfileCard = ({ cooker }) => {
             {`${cooker.avg_rating} (${cooker.total_reviews} Reviews)`}
           </AppText>
         </View>
-        {/* <View style={style.subItem}>
-          <PhoneIcon size={16} weight="fill" color={theme.mainFixed} />
-          <AppText style={style.subTxt}> {`${cooker.users?.phone}`}</AppText>
-        </View> */}
+        <View style={style.subItem}>
+          <CookingPotIcon size={16} weight="fill" color={theme.mainFixed} />
+          <AppText style={style.subTxt}> {`${cooker.specialty}`}</AppText>
+        </View>
         {/* <View style={style.subItem}>
           <AtIcon size={16} weight="fill" color={theme.mainFixed} />
           <AppText style={style.subTxt}>{`${cooker.users?.email}`}</AppText>
@@ -61,7 +67,7 @@ const CookerProfileCard = ({ cooker }) => {
         </View>
       </View>
       {/* TODO: Cooker Bio to be added later */}
-      {/* <AppText style={style.bio}>{cooker.bio}</AppText> */}
+      {!!cooker.bio && <AppText style={style.bio}>{cooker.bio}</AppText>}
     </View>
   );
 };

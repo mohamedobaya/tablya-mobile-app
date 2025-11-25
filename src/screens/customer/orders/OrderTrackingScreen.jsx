@@ -70,6 +70,7 @@ const OrderTrackingScreen = () => {
   if (isCookerLoading || isCancelling) {
     return <Loading visible={true} />;
   }
+  console.log(order.order_items[0]);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
@@ -108,7 +109,11 @@ const OrderTrackingScreen = () => {
             <OrderStatusBar status={currentStatus} size={33} />
             <View style={{ marginVertical: 20 }}>
               {order.order_items.map((meal) => (
-                <OrderMealCard key={meal.id} meal={meal} />
+                <OrderMealCard
+                  key={meal.id}
+                  meal={meal}
+                  price={meal.price_at_order}
+                />
               ))}
             </View>
             <View style={{ marginBottom: 20 }}>

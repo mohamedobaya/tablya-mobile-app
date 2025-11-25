@@ -31,7 +31,7 @@ const MenuItem = ({ item, isAvailable }) => {
         <AppText style={style.itemDescription} numberOfLines={2}>
           {truncateText(item.description, 20)}
         </AppText>
-        <AppText style={style.itemPrice}>{item.price} LE</AppText>
+        <AppText style={style.itemPrice}>{item.price_for_customer} LE</AppText>
       </View>
       <View style={{ alignSelf: "flex-end" }}>
         {isAvailable ? (

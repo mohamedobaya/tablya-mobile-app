@@ -93,7 +93,7 @@ const OrderCard = ({ order }) => {
       </View>
       <Divider />
       {order.order_items.map((meal) => (
-        <OrderMealCard key={meal.id} meal={meal} />
+        <OrderMealCard key={meal.id} meal={meal} price={meal.price_at_order} />
       ))}
       <View style={style.actionGroup}>
         <TouchableOpacity

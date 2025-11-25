@@ -19,6 +19,7 @@ import { PATHS } from "../../../router/paths";
 import { clearCart } from "../../../lib/redux/features/cartSlice";
 import AppInput from "../../shared/AppInput";
 import { useState } from "react";
+import { useGetPlatformSettingsQuery } from "../../../lib/redux/APIs/settingsAPI";
 
 const OrderSummary = () => {
   const dispatch = useDispatch();
@@ -27,24 +28,50 @@ const OrderSummary = () => {
   const theme = useSelector((state) => state.theme.colors);
   const style = getOrderSummaryStyle(theme);
   const { data: user, isLoading, isError } = useGetUserDataQuery();
+  const {
+    data: settings,
+    isLoading: isLoadingSettings,
+    isError: isSettingsError,
+  } = useGetPlatformSettingsQuery();
+
   const timestamp = Date.now();
   const date = new Date(timestamp).toISOString();
   const [notes, setNotes] = useState("");
-  const deliveryFees = 20;
-  // const discount = 20;
-  // const deliveryFees = 20;
 
   const [
     createOrder,
     { isLoading: isOrderLoading, isError: isOrderError, error },
   ] = useCreateOrderMutation();
 
+  // Show loading while either user or settings are loading
+  if (isLoading || isLoadingSettings) {
+    return <Loading visible={true} />;
+  }
+
+  // Handle errors
+  if (isError || isSettingsError) {
+    return (
+      <View style={style.container}>
+        <AppText style={style.title}>Failed to load data</AppText>
+      </View>
+    );
+  }
+
+  // Safely destructure settings with default values
+  const {
+    default_delivery_fee: deliveryFees = 20,
+    free_delivery_threshold: freeDeliveryThreshold = 100,
+  } = settings || {};
+
+  const calculatedDeliveryFees =
+    cart.totalPrice >= freeDeliveryThreshold ? 0 : deliveryFees;
+
   const onCheckout = async () => {
     try {
       const orderPayload = {
         cooker_id: cart.cooker_id,
         subtotal: cart.totalPrice,
-        delivery_fee: deliveryFees, // TODO: to be changed later
+        delivery_fee: calculatedDeliveryFees,
         discount: 0,
         address: user.address,
         notes: notes,
@@ -64,11 +91,7 @@ const OrderSummary = () => {
       showToast("Error", error.message || "Failed to place order");
       console.error("Order creation failed:", error);
     }
-
-    // console.log(newOrder);
   };
-
-  if (isLoading) return <Loading visible={isLoading} />;
 
   return (
     <View style={style.container}>
@@ -82,12 +105,14 @@ const OrderSummary = () => {
         </View>
         <View style={style.priceElement}>
           <AppText style={style.priceTitle}>Delivery Fee</AppText>
-          <AppText style={style.priceValue}>{deliveryFees} LE</AppText>
+          <AppText style={style.priceValue}>
+            {calculatedDeliveryFees} LE
+          </AppText>
         </View>
         <View style={style.priceElement}>
           <AppText style={style.priceTitleTotal}>Total</AppText>
           <AppText style={style.priceValueTotal}>
-            {cart.totalPrice + deliveryFees} LE
+            {cart.totalPrice + calculatedDeliveryFees} LE
           </AppText>
         </View>
       </View>
@@ -99,7 +124,6 @@ const OrderSummary = () => {
             <MapPinIcon color={theme.mainFixed} weight="fill" />
             <AppText style={style.deliveryItemTxt}>
               {truncateText(user.address, 30)}
-              {/* {user.address} */}
             </AppText>
           </View>
           <View style={style.deliveryItem}>

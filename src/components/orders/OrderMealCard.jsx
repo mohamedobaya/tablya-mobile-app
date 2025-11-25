@@ -4,9 +4,10 @@ import AppText from "../../shared/AppText";
 import { truncateText } from "../../../lib/helper/truncateText";
 import TablyaIcon from "../../../assets/icon.png";
 
-const OrderMealCard = ({ meal }) => {
+const OrderMealCard = ({ meal, price }) => {
   const theme = useSelector((state) => state.theme.colors);
   const style = getStyle(theme);
+  console.log(meal);
 
   return (
     <View style={style.card}>
@@ -23,9 +24,7 @@ const OrderMealCard = ({ meal }) => {
           <AppText style={style.cardTitle}>
             {truncateText(meal.menu_items.title, 20)}
           </AppText>
-          <AppText style={style.cardPrice}>
-            Price: {meal.menu_items.price} LE
-          </AppText>
+          <AppText style={style.cardPrice}>Price: {price} LE</AppText>
         </View>
       </View>
       <AppText style={style.cardQuantity}>x{meal.quantity}</AppText>

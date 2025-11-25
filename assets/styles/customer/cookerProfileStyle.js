@@ -60,6 +60,7 @@ export const getCookerProfileStyle = (theme) => {
     },
     bio: {
       padding: 10,
+      paddingTop: 0,
       fontSize: 12,
       color: theme.textSub,
     },

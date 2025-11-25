@@ -53,7 +53,9 @@ const MealScreen = () => {
         <View style={style.card}>
           <AppText style={style.mealTitle}>{meal.title}</AppText>
           <AppText style={style.mealDescription}>{meal.description}</AppText>
-          <AppText style={style.mealPrice}>{meal.price} LE</AppText>
+          <AppText style={style.mealPrice}>
+            {meal.price_for_customer} LE
+          </AppText>
           <Divider />
           {cooker.is_available ? (
             <MealCart meal={meal} cooker={cooker} />
