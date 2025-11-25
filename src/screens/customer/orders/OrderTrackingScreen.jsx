@@ -23,9 +23,11 @@ import {
   useGetOrderDetailsQuery,
 } from "../../../../lib/redux/APIs/ordersRealtimeAPI";
 import { showToast } from "../../../shared/feedback/toasters";
+import { PATHS } from "../../../../router/paths";
+import DeliveryPersonCard from "../../../components/customer/DeliveryPersonCard";
 
 const OrderTrackingScreen = () => {
-  const { goBack } = useNavigation();
+  const { navigate, goBack } = useNavigation();
   const theme = useSelector((state) => state.theme.colors);
   const { params } = useRoute();
   const { order } = params;
@@ -115,7 +117,19 @@ const OrderTrackingScreen = () => {
             <View style={{ marginBottom: 20 }}>
               <DeliveryInfoCard date={order.updated_at} />
             </View>
-            {cooker && <CookerPrepareCard cooker={cooker} />}
+            {order.delivery_id && (
+              <DeliveryPersonCard deliveryID={order.delivery_id} />
+            )}
+            {cooker && (
+              <TouchableOpacity
+                activeOpacity={0.7}
+                onPress={() =>
+                  navigate(PATHS.COOKER_PROFILE_SCREEN, { cooker })
+                }
+              >
+                <CookerPrepareCard cooker={cooker} />
+              </TouchableOpacity>
+            )}
 
             {currentStatus === "created" && (
               <TouchableOpacity

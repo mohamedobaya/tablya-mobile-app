@@ -44,7 +44,7 @@ const MealCart = ({ meal, cooker }) => {
   };
 
   // console.log(meal);
-  console.log(cooker);
+  // console.log(cooker);
 
   return (
     <>
@@ -68,7 +68,7 @@ const MealCart = ({ meal, cooker }) => {
             <PlusIcon color={theme.white} weight="bold" size={20} />
           </TouchableOpacity>
         </View> */}
-        <CartItemBtn item={meal} />
+        {cooker.is_available && <CartItemBtn item={meal} />}
       </View>
       <Divider />
       <CookerPrepareCard cooker={cooker} />

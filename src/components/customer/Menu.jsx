@@ -12,7 +12,7 @@ import {
   CookingPotIcon,
 } from "phosphor-react-native";
 
-const Menu = ({ menu, isLoading }) => {
+const Menu = ({ menu, isLoading, isAvailable }) => {
   const theme = useSelector((state) => state.theme.colors);
   const style = getMenuStyle(theme);
 
@@ -72,7 +72,9 @@ const Menu = ({ menu, isLoading }) => {
       </View>
       <View style={style.list}>
         {filteredMenu.length !== 0 ? (
-          filteredMenu.map((item) => <MenuItem key={item.id} item={item} />)
+          filteredMenu.map((item) => (
+            <MenuItem key={item.id} item={item} isAvailable={isAvailable} />
+          ))
         ) : (
           <View style={{ alignItems: "center", paddingVertical: 50, gap: 20 }}>
             <BowlSteamIcon color={theme.mainFixed} weight="duotone" size={50} />

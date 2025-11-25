@@ -4,7 +4,10 @@ import { useSelector } from "react-redux";
 import Navbar from "../../../layouts/Navbar";
 import { useRoute } from "@react-navigation/native";
 import { getCookerProfileStyle } from "../../../../assets/styles/customer/cookerProfileStyle";
-import { useGetMenuItemsByCookerIdQuery } from "../../../../lib/redux/APIs/cookersAPI";
+import {
+  useGetCookerByIDQuery,
+  useGetMenuItemsByCookerIdQuery,
+} from "../../../../lib/redux/APIs/cookersAPI";
 import CookerProfileCard from "../../../components/customer/CookerProfileCard";
 import BackChefBtn from "../../../shared/buttons/BackChefBtn";
 import Menu from "../../../components/customer/Menu";
@@ -18,16 +21,21 @@ const CookerProfileScreen = () => {
 
   // params to get cooker data
   const { params } = useRoute();
-  const { cooker } = params;
+  const { cooker: cookerData } = params;
+
+  const { data: cooker, isLoading: isLoadingCooker } = useGetCookerByIDQuery(
+    cookerData.user_id
+  );
 
   // get chef's menu items
   const {
     data: menu,
     isLoading,
     error,
-  } = useGetMenuItemsByCookerIdQuery(cooker.user_id);
+  } = useGetMenuItemsByCookerIdQuery(cookerData.user_id);
   // console.log(cooker);
-  if (isLoading) return <Loading visible={isLoading} />;
+  if (isLoading || isLoadingCooker) return <Loading visible={isLoading} />;
+  // console.log(cooker.is_available);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
@@ -36,7 +44,11 @@ const CookerProfileScreen = () => {
       <View style={style.container}>
         <ScrollView>
           <CookerProfileCard cooker={cooker} />
-          <Menu menu={menu} isLoading={isLoading} />
+          <Menu
+            menu={menu}
+            isLoading={isLoading}
+            isAvailable={cooker.is_available}
+          />
           {menu.length !== 0 && <CookerReview cooker={cooker} />}
         </ScrollView>
       </View>

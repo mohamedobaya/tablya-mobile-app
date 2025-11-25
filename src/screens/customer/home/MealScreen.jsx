@@ -12,6 +12,7 @@ import Divider from "../../../shared/Divider";
 import MealCart from "../../../components/customer/MealCart";
 import { useGetCookerByIDQuery } from "../../../../lib/redux/APIs/cookersAPI";
 import Loading from "../../../shared/Loading";
+import { XIcon } from "phosphor-react-native";
 
 const MealScreen = () => {
   const theme = useSelector((state) => state.theme.colors);
@@ -26,6 +27,7 @@ const MealScreen = () => {
   } = useGetCookerByIDQuery(meal.cooker_id);
 
   if (isLoading) return <Loading visible={isLoading} />;
+  console.log(cooker.is_available);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
@@ -53,7 +55,25 @@ const MealScreen = () => {
           <AppText style={style.mealDescription}>{meal.description}</AppText>
           <AppText style={style.mealPrice}>{meal.price} LE</AppText>
           <Divider />
-          <MealCart meal={meal} cooker={cooker} />
+          {cooker.is_available ? (
+            <MealCart meal={meal} cooker={cooker} />
+          ) : (
+            <View
+              style={{ flexDirection: "row", alignItems: "center", gap: 5 }}
+            >
+              <XIcon weight="bold" color={theme.mainFixed} size={22} />
+              <AppText
+                style={{
+                  color: theme.mainFixed,
+                  fontSize: 16,
+                  textTransform: "capitalize",
+                  padding: 1,
+                }}
+              >
+                chef is unavailable
+              </AppText>
+            </View>
+          )}
         </View>
       </ScrollView>
     </SafeAreaView>

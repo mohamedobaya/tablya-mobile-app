@@ -60,7 +60,8 @@ const CookerProfileCard = ({ cooker }) => {
           </AppText>
         </View>
       </View>
-      <AppText style={style.bio}>{cooker.bio}</AppText>
+      {/* TODO: Cooker Bio to be added later */}
+      {/* <AppText style={style.bio}>{cooker.bio}</AppText> */}
     </View>
   );
 };

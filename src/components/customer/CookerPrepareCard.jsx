@@ -17,7 +17,9 @@ const CookerPrepareCard = ({ cooker }) => {
           style={style.cookerImg}
         />
         <View style={style.cookerDetails}>
-          <AppText style={style.cookerName}>{cooker.users?.name}</AppText>
+          <AppText style={style.cookerName}>
+            {cooker.kitchen_name || cooker.users?.name}
+          </AppText>
           <View style={style.cookerReview}>
             <StarIcon weight="fill" color={theme.warning} size={13} />
             <AppText

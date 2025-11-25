@@ -8,7 +8,7 @@ import { truncateText } from "../../../lib/helper/truncateText";
 import { useNavigation } from "@react-navigation/native";
 import { PATHS } from "../../../router/paths";
 
-const MenuItem = ({ item }) => {
+const MenuItem = ({ item, isAvailable }) => {
   const { navigate } = useNavigation();
   const theme = useSelector((state) => state.theme.colors);
   const style = getMenuStyle(theme);
@@ -34,7 +34,11 @@ const MenuItem = ({ item }) => {
         <AppText style={style.itemPrice}>{item.price} LE</AppText>
       </View>
       <View style={{ alignSelf: "flex-end" }}>
-        <CartItemBtn item={item} />
+        {isAvailable ? (
+          <CartItemBtn item={item} />
+        ) : (
+          <AppText style={{ color: theme.mainFixed }}>closed</AppText>
+        )}
       </View>
     </TouchableOpacity>
   );
