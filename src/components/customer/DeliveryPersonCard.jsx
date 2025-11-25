@@ -79,7 +79,7 @@ const DeliveryPersonCard = ({ deliveryID }) => {
             onPress={() => handlePhoneCall(user?.users?.phone)}
             style={style.phoneContainer}
           >
-            <PhoneIcon size={18} color={theme.success} weight="fill" />
+            <PhoneIcon size={13} color={theme.success} weight="fill" />
             <AppText style={style.deliveryPhone}>{user?.users?.phone}</AppText>
           </TouchableOpacity>
         </View>
@@ -91,7 +91,7 @@ const DeliveryPersonCard = ({ deliveryID }) => {
 const getStyle = (theme) => {
   return StyleSheet.create({
     title: {
-      fontWeight: "600",
+      fontWeight: 600,
       fontSize: 18,
       color: theme.textMain,
     },
@@ -112,17 +112,17 @@ const getStyle = (theme) => {
       backgroundColor: theme.bgMain,
       borderRadius: 35,
       borderWidth: 2,
-      borderColor: theme.mainFixed,
+      borderColor: theme.success,
     },
     deliveryName: {
-      fontWeight: "400",
+      fontWeight: 400,
       fontSize: 16,
       textTransform: "capitalize",
       color: theme.textMain,
     },
     deliveryPhone: {
-      fontWeight: "400",
-      fontSize: 14,
+      fontWeight: 400,
+      fontSize: 13,
       textDecorationLine: "underline",
       textTransform: "capitalize",
       color: theme.success,

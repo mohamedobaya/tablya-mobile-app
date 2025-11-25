@@ -3,6 +3,8 @@ import { StyleSheet } from "react-native";
 export const getCookerCardStyle = (theme) => {
   return StyleSheet.create({
     cookerCard: {
+      width: "100%",
+      alignSelf: "center",
       paddingVertical: 16,
       paddingHorizontal: 16,
       marginVertical: 10,
