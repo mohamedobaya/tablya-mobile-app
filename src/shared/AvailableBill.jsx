@@ -3,7 +3,12 @@ import { CircleIcon, XIcon } from "phosphor-react-native";
 import colors from "../../assets/themes/color";
 import AppText from "./AppText";
 
-const AvailableBill = ({ isAvailable, size = 12 }) => {
+const AvailableBill = ({
+  isAvailable,
+  size = 12,
+  availableTxt = "Available Now",
+  unavailableTxt = "Closed Now",
+}) => {
   const style = getStyle(size);
   return (
     <View style={[style.container, isAvailable ? style.success : style.error]}>
@@ -15,7 +20,7 @@ const AvailableBill = ({ isAvailable, size = 12 }) => {
       <AppText
         style={[style.txt, isAvailable ? style.successTxt : style.errorTxt]}
       >
-        {isAvailable ? "Available Now" : "Closed Now"}
+        {isAvailable ? availableTxt : unavailableTxt}
       </AppText>
     </View>
   );

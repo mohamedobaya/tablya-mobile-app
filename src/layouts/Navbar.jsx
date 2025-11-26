@@ -9,14 +9,17 @@ import CartButton from "../shared/buttons/CartButton";
 import MenuButton from "../shared/buttons/MenuButton";
 import { useGetUserProfileQuery } from "../../lib/redux/APIs/personalInfoSlice";
 import { useSelector } from "react-redux";
-
+import DeliveryAvailableSwitch from "../components/delivery/DeliveryAvailableSwitch";
+import AvailableBill from "../shared/AvailableBill";
+import { useState } from "react";
 const Navbar = () => {
+  const [isAvalible, setIsAvailable] = useState(true);
   const { navigate } = useNavigation();
   const { userData } = useSelector((state) => state.auth);
   const style = getNavStyle();
   const { data: user, isLoading, isError } = useGetUserProfileQuery();
   const role = userData.user.user_metadata.role;
-  console.log(role);
+  const id = userData.user.id;
 
   return (
     <View style={style.container}>
@@ -31,6 +34,7 @@ const Navbar = () => {
       </TouchableOpacity>
       <View style={style.actions}>
         {role === "customer" && <CartButton />}
+        {role === "delivery" && <DeliveryAvailableSwitch id={id} />}
 
         <MenuButton styleTheme={style} avatarURL={user?.avatar_url} />
       </View>

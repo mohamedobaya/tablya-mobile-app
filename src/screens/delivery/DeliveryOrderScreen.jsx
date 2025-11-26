@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFocusEffect } from "@react-navigation/native";
 import { setLocation } from "../../../lib/redux/features/locationSlice";
+import DeliveryAvailableSwitch from "../../components/delivery/DeliveryAvailableSwitch";
 
 const DeliveryOrderScreen = () => {
   const dispatch = useDispatch();
@@ -18,6 +19,7 @@ const DeliveryOrderScreen = () => {
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
       <Navbar />
       <Text>DeliveryOrderScreen</Text>
+      <DeliveryAvailableSwitch />
     </SafeAreaView>
   );
 };
