@@ -1,4 +1,4 @@
-import { TouchableOpacity, View } from "react-native";
+import { TouchableOpacity } from "react-native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { PATHS } from "../paths";
 import HomeScreen from "../../src/screens/customer/home/HomeScreen";
@@ -6,7 +6,6 @@ import OrderScreen from "../../src/screens/customer/orders/OrderScreen";
 import FavoriteScreen from "../../src/screens/customer/favourites/FavoriteScreen";
 import { HeartIcon, HouseIcon, ScrollIcon } from "phosphor-react-native";
 import { useSelector } from "react-redux";
-import AppText from "../../src/shared/AppText";
 import Loading from "../../src/shared/Loading";
 
 const { Navigator, Screen } = createBottomTabNavigator();

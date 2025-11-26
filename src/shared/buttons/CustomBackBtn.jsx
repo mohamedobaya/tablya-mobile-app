@@ -8,6 +8,7 @@ import {
   HouseIcon,
   ScrollIcon,
   TestTubeIcon,
+  TrendUpIcon,
 } from "phosphor-react-native";
 import AppText from "../AppText";
 import { PATHS } from "../../../router/paths";
@@ -26,7 +27,9 @@ const CustomBackBtn = ({
       <TouchableOpacity style={style.btn} onPress={goBack}>
         <ArrowLeftIcon size={22} weight="bold" color={theme.textSub} />
         <View style={style.index}>
-          {location.value === "Favourites" ? (
+          {location.value === "Statistics" ? (
+            <TrendUpIcon size={22} color={theme.textSub} />
+          ) : location.value === "Favourites" ? (
             <HeartIcon size={22} color={theme.textSub} />
           ) : location.value === "Home" ? (
             <HouseIcon size={22} color={theme.textSub} />

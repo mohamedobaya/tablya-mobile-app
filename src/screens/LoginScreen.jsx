@@ -86,7 +86,7 @@ const LoginScreen = () => {
         // Determine target route based on role
         const targetRoute =
           role === "delivery"
-            ? PATHS.DELIVERY_ROUTER
+            ? PATHS.DELIVERY_HOME_ROUTER
             : PATHS.CUSTOMER_HOME_ROUTER;
 
         reset();

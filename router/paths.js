@@ -3,7 +3,8 @@ export const PATHS = {
   MAIN_ROUTER: "MainRouter",
   CUSTOMER_MAIN_ROUTER: "CustomerMainRouter",
   CUSTOMER_HOME_ROUTER: "CustomerHomeRouter",
-  DELIVERY_ROUTER: "DeliveryRouter",
+  DELIVERY_MAIN_ROUTER: "DeliveryMainRouter",
+  DELIVERY_HOME_ROUTER: "DeliveryHomeRouter",
 
   // Start Screens
   START_SCREEN: "StartScreen",
@@ -27,4 +28,7 @@ export const PATHS = {
   TEST_SCREEN: "TestScreen",
 
   // Delivery Screens
+  DELIVERY_ROUTER: "DeliveryRouter",
+  DELIVERY_ORDER_SCREEN: "DeliveryOrderScreen",
+  DELIVERY_STATISTICS_SCREEN: "DeliveryStatisticsScreen",
 };

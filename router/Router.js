@@ -4,7 +4,7 @@ import { PATHS } from "../router/paths";
 import { NavigationContainer } from "@react-navigation/native";
 import StartRouter from "./StartRouter";
 import CustomerHomeRouter from "./customer/CustomerHomeRouter";
-import DeliveryRouter from "./delivery/DeliveryRouter";
+import DeliveryHomeRouter from "./delivery/DeliveryHomeRouter";
 
 const Stack = createNativeStackNavigator();
 const { Navigator, Screen } = Stack;
@@ -20,7 +20,7 @@ const Router = () => {
   if (userRole === "customer") {
     initialRouteName = PATHS.CUSTOMER_HOME_ROUTER;
   } else if (userRole === "delivery") {
-    initialRouteName = PATHS.DELIVERY_ROUTER;
+    initialRouteName = PATHS.DELIVERY_HOME_ROUTER;
   }
 
   return (
@@ -42,8 +42,8 @@ const Router = () => {
           options={{ gestureEnabled: false }}
         />
         <Screen
-          name={PATHS.DELIVERY_ROUTER}
-          component={DeliveryRouter}
+          name={PATHS.DELIVERY_HOME_ROUTER}
+          component={DeliveryHomeRouter}
           options={{ gestureEnabled: false }}
         />
       </Navigator>
