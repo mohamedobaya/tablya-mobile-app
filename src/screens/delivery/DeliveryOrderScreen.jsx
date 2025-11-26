@@ -19,7 +19,6 @@ const DeliveryOrderScreen = () => {
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
       <Navbar />
       <Text>DeliveryOrderScreen</Text>
-      <DeliveryAvailableSwitch />
     </SafeAreaView>
   );
 };

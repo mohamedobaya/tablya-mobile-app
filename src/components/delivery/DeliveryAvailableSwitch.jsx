@@ -12,8 +12,6 @@ const DeliveryAvailableSwitch = ({ id }) => {
 
   if (isLoading) return null;
 
-  console.log(deliveryData);
-
   const handleAvailability = async () => {
     try {
       // Toggle the availability status
@@ -24,8 +22,6 @@ const DeliveryAvailableSwitch = ({ id }) => {
         userId: id,
         isAvailable: newAvailability,
       }).unwrap();
-
-      console.log(`Availability updated to: ${newAvailability}`);
     } catch (error) {
       console.error("Failed to update availability:", error);
     }
