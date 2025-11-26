@@ -46,12 +46,19 @@ const AddressScreen = () => {
             <View style={style.fallbackCard}>
               <MapPinAreaIcon
                 size={100}
-                weight="fill"
+                weight="duotone"
                 color={theme.mainFixed}
               />
               <AppText style={style.fallbackTxt}>
                 No address available !
               </AppText>
+              <TouchableOpacity
+                style={style.addAddressBtn}
+                activeOpacity={0.7}
+                onPress={() => setAddressModalVisible(true)}
+              >
+                <AppText style={style.addAddressTxt}>add address</AppText>
+              </TouchableOpacity>
             </View>
           ) : (
             <View style={style.cardsContainer}>

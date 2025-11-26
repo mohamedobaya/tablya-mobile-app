@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { StatusBar } from "expo-status-bar";
 import {
@@ -7,6 +8,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   Alert,
+  StyleSheet,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useForm } from "react-hook-form";
@@ -25,6 +27,8 @@ import { getFormStyle } from "../../assets/styles/formStyle";
 import { registerSchema } from "../../lib/validation/registerValidation";
 import { register } from "../../lib/redux/features/auth/registerSlice";
 import { PATHS } from "../../router/paths";
+// import AddressModal from "../components/profile/AddressModal";
+import AddressModal from "../components/settings/AddressModal";
 
 const RegisterScreen = () => {
   // navigation
@@ -35,6 +39,11 @@ const RegisterScreen = () => {
   const theme = useSelector((state) => state.theme.colors);
   const { loading, error } = useSelector((state) => state.register);
   const formStyle = getFormStyle(theme);
+  const styles = getStyles(theme);
+
+  // Address modal state
+  const [isAddressModalVisible, setIsAddressModalVisible] = useState(false);
+  const [selectedAddress, setSelectedAddress] = useState(null);
 
   // react hook form
   const {
@@ -42,6 +51,7 @@ const RegisterScreen = () => {
     handleSubmit,
     formState: { errors },
     reset,
+    setValue,
   } = useForm({
     resolver: yupResolver(registerSchema),
     defaultValues: {
@@ -55,6 +65,21 @@ const RegisterScreen = () => {
     },
   });
 
+  // Handle address selection from modal
+  const handleAddressConfirm = (addressData) => {
+    // Format the address as a string for display
+    const formattedAddress = `${addressData.street}, ${addressData.area}, ${addressData.city}`;
+
+    // Update the form field
+    setValue("location", formattedAddress, { shouldValidate: true });
+
+    // Store the full address data
+    setSelectedAddress(addressData);
+
+    // Close the modal
+    setIsAddressModalVisible(false);
+  };
+
   const onSubmit = async (data) => {
     try {
       // Prepare registration data for Supabase
@@ -65,6 +90,19 @@ const RegisterScreen = () => {
         phone: data.phone,
         address: data.location,
         password: data.password,
+        // Include additional address data if needed
+        ...(selectedAddress && {
+          addressDetails: {
+            city: selectedAddress.city,
+            area: selectedAddress.area,
+            street: selectedAddress.street,
+            buildingNumber: selectedAddress.buildingNumber,
+            floor: selectedAddress.floor,
+            apartment: selectedAddress.apartment,
+            latitude: selectedAddress.latitude,
+            longitude: selectedAddress.longitude,
+          },
+        }),
       };
 
       // Dispatch async thunk for registration
@@ -80,6 +118,7 @@ const RegisterScreen = () => {
               text: "OK",
               onPress: () => {
                 reset();
+                setSelectedAddress(null);
                 navigate(PATHS.LOGIN_SCREEN);
               },
             },
@@ -108,7 +147,6 @@ const RegisterScreen = () => {
       >
         <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
           <View style={formStyle.container}>
-            {/* <ThemeButton /> */}
             <AppText style={formStyle.title}>Create Account</AppText>
             <AppText style={formStyle.subTitle}>Join us!</AppText>
 
@@ -155,15 +193,54 @@ const RegisterScreen = () => {
               keyboardType="phone-pad"
             />
 
-            <FormInput
-              name="location"
-              control={control}
-              error={errors.location}
-              icon={MapPinIcon}
-              label="Location"
-              required={true}
-              placeholder="Enter your location"
-            />
+            {/* Address Section */}
+            <View style={styles.addressContainer}>
+              <View style={styles.labelContainer}>
+                <AppText style={styles.label}>
+                  Location <AppText style={styles.required}>*</AppText>
+                </AppText>
+              </View>
+
+              <TouchableOpacity
+                style={styles.addressButton}
+                onPress={() => setIsAddressModalVisible(true)}
+                activeOpacity={0.7}
+              >
+                <MapPinIcon
+                  size={20}
+                  color={theme.textSub}
+                  weight="fill"
+                  style={styles.addressIcon}
+                />
+                <AppText style={styles.addressButtonText}>
+                  {selectedAddress ? "Change Address" : "Select Your Address"}
+                </AppText>
+              </TouchableOpacity>
+
+              {selectedAddress && (
+                <View style={styles.addressDisplay}>
+                  <AppText style={styles.addressText}>
+                    {selectedAddress.label && (
+                      <AppText style={styles.addressLabel}>
+                        {selectedAddress.label.charAt(0).toUpperCase() +
+                          selectedAddress.label.slice(1)}
+                        :{" "}
+                      </AppText>
+                    )}
+                    {`${selectedAddress.street}, ${selectedAddress.area}, ${selectedAddress.city}`}
+                  </AppText>
+                  {selectedAddress.buildingNumber && (
+                    <AppText style={styles.addressDetail}>
+                      Building No. {selectedAddress.buildingNumber}
+                      {selectedAddress.floor &&
+                        `, Floor ${selectedAddress.floor}`}
+                      {selectedAddress.apartment &&
+                        `, Apt ${selectedAddress.apartment}`}
+                    </AppText>
+                  )}
+                </View>
+              )}
+            </View>
 
             <FormInput
               name="password"
@@ -209,9 +286,82 @@ const RegisterScreen = () => {
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
+
+      {/* Address Modal */}
+      <AddressModal
+        visible={isAddressModalVisible}
+        onClose={() => setIsAddressModalVisible(false)}
+        title="Select Your Address"
+        confirmText="Confirm"
+        onConfirm={handleAddressConfirm}
+        theme={theme}
+      />
+
       <StatusBar style="dark" />
     </SafeAreaView>
   );
 };
+
+const getStyles = (theme) =>
+  StyleSheet.create({
+    addressContainer: {
+      width: "90%",
+      flex: 1,
+      marginVertical: 16,
+    },
+    labelContainer: {
+      marginBottom: 8,
+    },
+    label: {
+      fontSize: 14,
+      fontWeight: "500",
+      color: theme.textMain,
+    },
+    required: {
+      color: theme.error,
+    },
+    addressButton: {
+      flexDirection: "row",
+      borderWidth: 1,
+      borderColor: theme.bgInput,
+      paddingVertical: 14,
+      width: "100%",
+      height: 50,
+      paddingHorizontal: 15,
+      backgroundColor: theme.bgInput,
+      borderRadius: 16,
+    },
+    addressIcon: {
+      marginRight: 8,
+    },
+    addressButtonText: {
+      fontSize: 14,
+
+      color: theme.textSub,
+    },
+    addressDisplay: {
+      marginTop: 12,
+      padding: 12,
+      backgroundColor: theme.bgFourth || theme.bgMain,
+      borderRadius: 8,
+      borderWidth: 1,
+      borderColor: theme.mainFixed,
+    },
+    addressLabel: {
+      fontSize: 14,
+      fontWeight: "600",
+      color: theme.mainFixed,
+      textTransform: "capitalize",
+    },
+    addressText: {
+      fontSize: 14,
+      color: theme.textMain,
+      marginBottom: 4,
+    },
+    addressDetail: {
+      fontSize: 12,
+      color: theme.textSub,
+    },
+  });
 
 export default RegisterScreen;
