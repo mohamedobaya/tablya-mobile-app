@@ -70,7 +70,6 @@ const OrderTrackingScreen = () => {
   if (isCookerLoading || isCancelling) {
     return <Loading visible={true} />;
   }
-  console.log(order.order_items[0]);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>

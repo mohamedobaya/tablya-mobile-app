@@ -47,14 +47,14 @@ const OrderCard = ({ order }) => {
   }, [reports, order.id]);
 
   const handleReportSubmit = ({ title, category, description }) => {
-    console.log("Report:", { title, category, description });
+    // console.log("Report:", { title, category, description });
     try {
       createReport({
         reporterUserId: user.id,
         // orderId: order.id,
         targetId: order.id,
         targetType: "order",
-        reason: `${category.id}_problem`,
+        reason: `${category}_problem`,
         details: description,
       });
     } catch (error) {

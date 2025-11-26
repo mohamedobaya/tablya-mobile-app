@@ -11,10 +11,12 @@ import CookerList from "../../../components/customer/CookerList";
 import Loading from "../../../shared/Loading";
 import { setLocation } from "../../../../lib/redux/features/locationSlice";
 import { PATHS } from "../../../../router/paths";
+import { ChefHatIcon, MapPinAreaIcon, MapPinIcon } from "phosphor-react-native";
 
 const HomeScreen = () => {
   const { navigate } = useNavigation();
   const dispatch = useDispatch();
+  const { userData } = useSelector((state) => state.auth);
 
   useFocusEffect(
     useCallback(() => {
@@ -28,20 +30,55 @@ const HomeScreen = () => {
 
   if (isLoading) return <Loading visible={isLoading} />;
 
+  const displayedCookers = topCookers.filter(
+    (cooker) => cooker.city === userData.user.user_metadata.city
+  );
+
+  // const displayedCookers = [];
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
       <Navbar />
       <View style={style.container}>
-        <View style={style.headingContainer}>
-          <AppText style={style.mainHeading}>Top Cookers</AppText>
-          <TouchableOpacity
-            style={style.subActionBtn}
-            onPress={() => navigate(PATHS.ALL_COOKER_SCREEN)}
+        {displayedCookers.length !== 0 && (
+          <View style={style.headingContainer}>
+            <AppText style={style.mainHeading}>Top Cookers</AppText>
+            <TouchableOpacity
+              style={style.subActionBtn}
+              onPress={() => navigate(PATHS.ALL_COOKER_SCREEN)}
+            >
+              <AppText style={style.subActionTxt}>View All</AppText>
+            </TouchableOpacity>
+          </View>
+        )}
+        {displayedCookers.length === 0 && (
+          <View
+            style={{
+              flex: 1,
+              alignSelf: "center",
+              alignItems: "center",
+              justifyContent: "center",
+              width: "70%",
+              gap: 20,
+            }}
           >
-            <AppText style={style.subActionTxt}>View All</AppText>
-          </TouchableOpacity>
-        </View>
-        <CookerList cookers={topCookers} />
+            <ChefHatIcon size={100} weight="duotone" color={theme.mainFixed} />
+            <AppText
+              style={{
+                fontSize: 28,
+                textAlign: "center",
+                color: theme.textMain,
+              }}
+            >
+              No Chefs in your Area{" "}
+              <MapPinAreaIcon
+                size={28}
+                weight="duotone"
+                color={theme.mainFixed}
+              />
+            </AppText>
+          </View>
+        )}
+        <CookerList cookers={displayedCookers} />
       </View>
     </SafeAreaView>
   );

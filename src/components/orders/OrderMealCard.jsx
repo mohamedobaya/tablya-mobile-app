@@ -7,7 +7,6 @@ import TablyaIcon from "../../../assets/icon.png";
 const OrderMealCard = ({ meal, price }) => {
   const theme = useSelector((state) => state.theme.colors);
   const style = getStyle(theme);
-  console.log(meal);
 
   return (
     <View style={style.card}>

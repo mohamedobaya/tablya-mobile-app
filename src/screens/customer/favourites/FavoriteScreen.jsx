@@ -15,6 +15,7 @@ import { PATHS } from "../../../../router/paths";
 
 const FavoriteScreen = () => {
   const dispatch = useDispatch();
+  const { userData } = useSelector((state) => state.auth);
 
   useFocusEffect(
     useCallback(() => {
@@ -34,7 +35,9 @@ const FavoriteScreen = () => {
   } = useGetFavoriteCookersByCustomerIdQuery(id);
 
   if (isLoading) return <Loading visible={isLoading} />;
-
+  const displayedCookers = favouriteCookers.filter(
+    (cooker) => cooker.city === userData.user.user_metadata.city
+  );
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
       <Navbar />
@@ -43,7 +46,7 @@ const FavoriteScreen = () => {
           <AppText style={style.mainHeading}>My Favourites</AppText>
         </View>
         {favouriteCookers.length !== 0 ? (
-          <CookerList cookers={favouriteCookers} />
+          <CookerList cookers={displayedCookers} />
         ) : (
           <View
             style={{

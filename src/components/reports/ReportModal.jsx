@@ -23,7 +23,7 @@ const ReportModal = ({
   title = "Report a Problem",
   showConfirm = true,
   showCancel = true,
-  confirmText = "Submit Report",
+  confirmText = "Submit",
   cancelText = "Cancel",
   onConfirm,
   onCancel,
@@ -122,6 +122,7 @@ const ReportModal = ({
 
   const handleCategorySelect = (categoryId) => {
     setSelectedCategory(categoryId);
+
     if (errors.category) {
       setErrors({ ...errors, category: "" });
     }
@@ -329,7 +330,7 @@ const getStyles = (theme) => {
     },
     modalWrapper: {
       width: "100%",
-      paddingHorizontal: 20,
+
       maxHeight: "90%",
     },
     modalContainer: {
@@ -391,7 +392,7 @@ const getStyles = (theme) => {
     categoriesContainer: {
       flexDirection: "row",
       justifyContent: "space-between",
-      gap: 12,
+      // gap: 12,
     },
     categoryButton: {
       flexDirection: "row",
@@ -451,6 +452,7 @@ const getStyles = (theme) => {
     },
     buttonContainer: {
       flexDirection: "row",
+      alignItems: "center",
       gap: 12,
       marginTop: 4,
     },

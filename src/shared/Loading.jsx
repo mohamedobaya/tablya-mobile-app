@@ -12,7 +12,7 @@ import { Image } from "expo-image";
 // Import GIF outside the component for better caching
 const loadingGif = require("../../assets/tablya_loading.gif");
 
-const Loading = ({ visible = false }) => {
+const Loading = ({ visible = false, isSolid = true }) => {
   const theme = useSelector((state) => state.theme.colors);
   const [gifLoaded, setGifLoaded] = useState(false);
 
@@ -28,7 +28,7 @@ const Loading = ({ visible = false }) => {
       <View
         style={[
           styles.container,
-          { backgroundColor: theme.bgThird || "rgba(0, 0, 0, 0.7)" },
+          { backgroundColor: isSolid ? theme.bgThird : "rgba(0, 0, 0, 0.7)" },
         ]}
       >
         <View
