@@ -52,6 +52,7 @@ const getStyle = (theme, accentColor, badgeColor) => {
     },
     badge: {
       backgroundColor: badgeColor,
+
       padding: 12,
       borderRadius: 16,
     },
