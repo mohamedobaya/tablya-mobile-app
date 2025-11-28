@@ -21,7 +21,7 @@ const OrderMealCard = ({ meal, price }) => {
         )}
         <View style={style.cardInfo}>
           <AppText style={style.cardTitle}>
-            {truncateText(meal.menu_items.title, 20)}
+            {truncateText(meal.menu_items.title, 12)}
           </AppText>
           <AppText style={style.cardPrice}>Price: {price} LE</AppText>
         </View>
