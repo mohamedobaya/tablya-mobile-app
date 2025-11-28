@@ -1,4 +1,10 @@
-import { View, StyleSheet, TouchableOpacity } from "react-native";
+import {
+  View,
+  StyleSheet,
+  TouchableOpacity,
+  Linking,
+  Alert,
+} from "react-native";
 import { useSelector } from "react-redux";
 import AppText from "../../shared/AppText";
 import { formatDate, formatTime } from "../../../lib/helper/timeConvert";
@@ -17,7 +23,32 @@ const DeliveryOrderCard = ({ order }) => {
   const theme = useSelector((state) => state.theme.colors);
   const style = getStyle(theme);
   //   console.log(order.order_items);
+  const handlePhoneCall = async (phoneNumber) => {
+    if (!phoneNumber) {
+      Alert.alert("Error", "Phone number not available");
+      return;
+    }
 
+    // Remove any spaces or special characters from phone number
+    const cleanedNumber = phoneNumber.replace(/[^0-9+]/g, "");
+    const phoneUrl = `tel:${cleanedNumber}`;
+
+    try {
+      const supported = await Linking.canOpenURL(phoneUrl);
+
+      if (supported) {
+        await Linking.openURL(phoneUrl);
+      } else {
+        Alert.alert(
+          "Unable to call",
+          "Your device doesn't support phone calls"
+        );
+      }
+    } catch (error) {
+      console.error("Error making phone call:", error);
+      Alert.alert("Error", "Failed to make phone call");
+    }
+  };
   return (
     <View style={style.card}>
       <View style={style.headingContainer}>
@@ -64,10 +95,21 @@ const DeliveryOrderCard = ({ order }) => {
               {truncateText(order.address, 30)}
             </AppText>
           </View>
-          <TouchableOpacity style={style.deliveryItem}>
+          <TouchableOpacity
+            style={style.deliveryItem}
+            activeOpacity={0.7}
+            onPress={() => handlePhoneCall(order.customer.phone)}
+          >
             <PhoneIcon color={theme.info} weight="fill" size={16} />
             <AppText
-              style={[style.deliveryTxt, { textDecorationLine: "underline" }]}
+              style={[
+                style.deliveryTxt,
+                {
+                  textDecorationLine: "underline",
+                  color: theme.info,
+                  fontWeight: 400,
+                },
+              ]}
             >
               {order.customer.phone}
             </AppText>
