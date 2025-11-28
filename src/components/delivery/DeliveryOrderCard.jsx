@@ -51,84 +51,15 @@ const DeliveryOrderCard = ({ order }) => {
   };
   return (
     <View style={style.card}>
-      <View style={style.headingContainer}>
-        <View style={{ gap: 5 }}>
-          <AppText style={[style.headingItem, { fontWeight: 700 }]}>
-            #ORD-{order.id.split("-")[0].toUpperCase()}
-          </AppText>
-          <View style={style.timeDetails}>
-            <AppText style={style.headingItem}>
-              {formatDate(order.created_at)}
-            </AppText>
-            <AppText
-              style={[
-                style.headingItem,
-                { color: theme.mainFixed, fontWeight: 700 },
-              ]}
-            >
-              {formatTime(order.created_at)}
-            </AppText>
-          </View>
-        </View>
-        <DeliveryOrderBadge status={order.status} />
-      </View>
+      <DeliveryOrderCardHeader style={style} order={order} theme={theme} />
       <Divider />
-      <View style={style.orderContainer}>
-        <AppText style={style.orderTitle}>Order Details</AppText>
-        {order.order_items.map((item) => (
-          <AppText
-            key={item.title}
-            style={style.orderItem}
-          >{`${item.quantity}x ${item.title}`}</AppText>
-        ))}
-      </View>
-      <View style={style.deliveryInfoContainer}>
-        <AppText style={style.orderTitle}>Delivery Information</AppText>
-        <View style={style.deliveryDetails}>
-          <View style={style.deliveryItem}>
-            <UserIcon color={theme.info} weight="fill" size={16} />
-            <AppText style={style.deliveryTxt}>{order.customer.name}</AppText>
-          </View>
-          <View style={style.deliveryItem}>
-            <MapPinIcon color={theme.info} weight="fill" size={16} />
-            <AppText style={style.deliveryTxt}>
-              {truncateText(order.address, 30)}
-            </AppText>
-          </View>
-          <TouchableOpacity
-            style={style.deliveryItem}
-            activeOpacity={0.7}
-            onPress={() => handlePhoneCall(order.customer.phone)}
-          >
-            <PhoneIcon color={theme.info} weight="fill" size={16} />
-            <AppText
-              style={[
-                style.deliveryTxt,
-                {
-                  textDecorationLine: "underline",
-                  color: theme.info,
-                  fontWeight: 400,
-                },
-              ]}
-            >
-              {order.customer.phone}
-            </AppText>
-          </TouchableOpacity>
-        </View>
-        <AppText style={style.orderTitle}>Payment Method</AppText>
-        <View style={style.deliveryDetails}>
-          <View style={style.deliveryItem}>
-            {order.payment_method === "cash" ? (
-              <MoneyWavyIcon color={theme.info} weight="fill" size={16} />
-            ) : (
-              <CreditCardIcon color={theme.info} weight="fill" size={16} />
-            )}
-            <AppText style={style.deliveryTxt}>
-              {order.payment_method === "cash" ? "cash" : "credit card"}
-            </AppText>
-          </View>
-        </View>
-      </View>
+      <DeliveryOrderCardDetails style={style} order={order} />
+      <DeliveryOrderCardInformation
+        style={style}
+        order={order}
+        theme={theme}
+        handlePhoneCall={handlePhoneCall}
+      />
     </View>
   );
 };
@@ -196,6 +127,103 @@ const getStyle = (theme) => {
       padding: 1,
     },
   });
+};
+
+const DeliveryOrderCardHeader = ({ style, order, theme }) => {
+  return (
+    <View style={style.headingContainer}>
+      <View style={{ gap: 5 }}>
+        <AppText style={[style.headingItem, { fontWeight: 700 }]}>
+          #ORD-{order.id.split("-")[0].toUpperCase()}
+        </AppText>
+        <View style={style.timeDetails}>
+          <AppText style={style.headingItem}>
+            {formatDate(order.created_at)}
+          </AppText>
+          <AppText
+            style={[
+              style.headingItem,
+              { color: theme.mainFixed, fontWeight: 700 },
+            ]}
+          >
+            {formatTime(order.created_at)}
+          </AppText>
+        </View>
+      </View>
+      <DeliveryOrderBadge status={order.status} />
+    </View>
+  );
+};
+
+const DeliveryOrderCardDetails = ({ style, order }) => {
+  return (
+    <View style={style.orderContainer}>
+      <AppText style={style.orderTitle}>Order Details</AppText>
+      {order.order_items.map((item) => (
+        <AppText
+          key={item.title}
+          style={style.orderItem}
+        >{`${item.quantity}x ${item.title}`}</AppText>
+      ))}
+    </View>
+  );
+};
+
+const DeliveryOrderCardInformation = ({
+  style,
+  order,
+  theme,
+  handlePhoneCall,
+}) => {
+  return (
+    <View style={style.deliveryInfoContainer}>
+      <AppText style={style.orderTitle}>Delivery Information</AppText>
+      <View style={style.deliveryDetails}>
+        <View style={style.deliveryItem}>
+          <UserIcon color={theme.info} weight="fill" size={16} />
+          <AppText style={style.deliveryTxt}>{order.customer.name}</AppText>
+        </View>
+        <View style={style.deliveryItem}>
+          <MapPinIcon color={theme.info} weight="fill" size={16} />
+          <AppText style={style.deliveryTxt}>
+            {truncateText(order.address, 30)}
+          </AppText>
+        </View>
+        <TouchableOpacity
+          style={style.deliveryItem}
+          activeOpacity={0.7}
+          onPress={() => handlePhoneCall(order.customer.phone)}
+        >
+          <PhoneIcon color={theme.info} weight="fill" size={16} />
+          <AppText
+            style={[
+              style.deliveryTxt,
+              {
+                textDecorationLine: "underline",
+                color: theme.info,
+                fontWeight: 400,
+              },
+            ]}
+          >
+            {order.customer.phone}
+          </AppText>
+        </TouchableOpacity>
+      </View>
+      <AppText style={style.orderTitle}>Payment Method</AppText>
+      <View style={style.deliveryDetails}>
+        <View style={style.deliveryItem}>
+          {order.payment_method === "cash" ? (
+            <MoneyWavyIcon color={theme.info} weight="fill" size={16} />
+          ) : (
+            <CreditCardIcon color={theme.info} weight="fill" size={16} />
+          )}
+          <AppText style={style.deliveryTxt}>
+            {order.payment_method === "cash" ? "cash" : "credit card"}
+          </AppText>
+        </View>
+      </View>
+    </View>
+  );
 };
 
 export default DeliveryOrderCard;
