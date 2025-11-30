@@ -31,4 +31,5 @@ export const PATHS = {
   DELIVERY_ROUTER: "DeliveryRouter",
   DELIVERY_ORDER_SCREEN: "DeliveryOrderScreen",
   DELIVERY_STATISTICS_SCREEN: "DeliveryStatisticsScreen",
+  DELIVERY_MAP_SCREEN: "DeliveryMapScreen",
 };

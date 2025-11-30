@@ -9,12 +9,20 @@ import AppText from "../../shared/AppText";
 import { View } from "react-native";
 import DeliveryOrderList from "../../components/delivery/DeliveryOrderList";
 import DeliveryOrderFilter from "../../components/delivery/DeliveryOrderFilter";
+import { useGetDeliveryByUserIdQuery } from "../../../lib/redux/APIs/deliveryAPI";
+import { WarningCircleIcon } from "phosphor-react-native";
 
 const DeliveryOrderScreen = () => {
   const dispatch = useDispatch();
   const theme = useSelector((state) => state.theme.colors);
+  const { userData } = useSelector((state) => state.auth);
   const style = getStyle(theme);
   const [filter, setFilter] = useState("out_for_delivery");
+  const { data: deliveryData, isLoading } = useGetDeliveryByUserIdQuery(
+    userData.user.id
+  );
+
+  if (!isLoading) console.log(deliveryData);
 
   useFocusEffect(
     useCallback(() => {
@@ -28,9 +36,23 @@ const DeliveryOrderScreen = () => {
       <View style={style.container}>
         <View style={style.headingContainer}>
           <AppText style={style.mainHeading}>Orders</AppText>
-          <DeliveryOrderFilter filter={filter} setFilter={setFilter} />
+          {deliveryData.availability && (
+            <DeliveryOrderFilter filter={filter} setFilter={setFilter} />
+          )}
         </View>
-        <DeliveryOrderList filter={filter} />
+        {deliveryData.availability && <DeliveryOrderList filter={filter} />}
+        {!deliveryData.availability && (
+          <View style={{ marginVertical: 20, alignItems: "center", gap: 10 }}>
+            <WarningCircleIcon
+              size={60}
+              weight="duotone"
+              color={theme.mainFixed}
+            />
+            <AppText style={{ color: theme.mainFixed, fontSize: 18 }}>
+              Your offline !
+            </AppText>
+          </View>
+        )}
       </View>
     </SafeAreaView>
   );

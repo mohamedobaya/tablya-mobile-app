@@ -11,18 +11,30 @@ import { formatDate, formatTime } from "../../../lib/helper/timeConvert";
 import Divider from "../../shared/Divider";
 import DeliveryOrderBadge from "./DeliveryOrderBadge";
 import {
+  CheckIcon,
   CreditCardIcon,
   MapPinIcon,
   MoneyWavyIcon,
   PhoneIcon,
+  ScrollIcon,
   UserIcon,
+  XIcon,
 } from "phosphor-react-native";
 import { truncateText } from "../../../lib/helper/truncateText";
-
+import { useNavigation } from "@react-navigation/native";
+import { PATHS } from "../../../router/paths";
+import { useUpdateOrderStatusMutation } from "../../../lib/redux/APIs/deliveryOrderAPI";
+import Loading from "../../shared/Loading";
 const DeliveryOrderCard = ({ order }) => {
+  const { navigate } = useNavigation();
   const theme = useSelector((state) => state.theme.colors);
   const style = getStyle(theme);
-  //   console.log(order.order_items);
+
+  // ----- api functions ----- //
+  const [updateOrderStatus, { isLoading: isChangingOrderStatus }] =
+    useUpdateOrderStatusMutation();
+
+  // ----- handlers ----- //
   const handlePhoneCall = async (phoneNumber) => {
     if (!phoneNumber) {
       Alert.alert("Error", "Phone number not available");
@@ -49,6 +61,14 @@ const DeliveryOrderCard = ({ order }) => {
       Alert.alert("Error", "Failed to make phone call");
     }
   };
+
+  const handleReceiveOrder = (newStatus) => {
+    updateOrderStatus({ orderId: order.id, status: newStatus });
+  };
+
+  if (isChangingOrderStatus)
+    return <Loading visible={isChangingOrderStatus} isSolid={false} />;
+
   return (
     <View style={style.card}>
       <DeliveryOrderCardHeader style={style} order={order} theme={theme} />
@@ -60,6 +80,55 @@ const DeliveryOrderCard = ({ order }) => {
         theme={theme}
         handlePhoneCall={handlePhoneCall}
       />
+      {order.status !== "delivered" && (
+        <View style={style.cardActionsContainer}>
+          {/* Mark Complete */}
+          {order.status === "out_for_delivery" && (
+            <TouchableOpacity
+              style={[style.cardActionBtn, style.cardActionBtnMain]}
+              activeOpacity={0.7}
+              onPress={() => handleReceiveOrder("delivered")}
+            >
+              <CheckIcon weight="bold" size={12} color={theme.white} />
+              <AppText style={[style.cardActionTxt, style.cardActionTxtMain]}>
+                Mark Complete
+              </AppText>
+            </TouchableOpacity>
+          )}
+          {/* Receive Order */}
+          {order.status === "ready_for_pickup" && (
+            <TouchableOpacity
+              style={[style.cardActionBtn, style.cardActionBtnMain]}
+              activeOpacity={0.7}
+              onPress={() => handleReceiveOrder("out_for_delivery")}
+            >
+              <ScrollIcon weight="fill" size={12} color={theme.white} />
+              <AppText style={[style.cardActionTxt, style.cardActionTxtMain]}>
+                Receive Order
+              </AppText>
+            </TouchableOpacity>
+          )}
+          {/* Open in Map */}
+          <TouchableOpacity
+            style={[style.cardActionBtn, style.cardActionBtnMap]}
+            activeOpacity={0.7}
+            onPress={() =>
+              navigate(PATHS.DELIVERY_MAP_SCREEN, { order: order })
+            }
+          >
+            <MapPinIcon weight="fill" size={12} color={theme.white} />
+            <AppText style={[style.cardActionTxt, style.cardActionTxtMap]}>
+              Open in Map
+            </AppText>
+          </TouchableOpacity>
+        </View>
+      )}
+      {order.status !== "delivered" && (
+        <TouchableOpacity style={style.cardActionBtn} activeOpacity={0.7}>
+          <XIcon weight="bold" size={12} color={theme.mainFixed} />
+          <AppText style={style.cardActionTxt}>Cancel order</AppText>
+        </TouchableOpacity>
+      )}
     </View>
   );
 };
@@ -107,7 +176,7 @@ const getStyle = (theme) => {
       backgroundColor: theme.info10a,
       padding: 16,
       borderRadius: 16,
-      marginTop: 10,
+      marginVertical: 10,
     },
     deliveryDetails: {
       marginBottom: 10,
@@ -125,6 +194,42 @@ const getStyle = (theme) => {
       color: theme.textMain,
       textTransform: "capitalize",
       padding: 1,
+    },
+    cardActionsContainer: {
+      marginTop: 20,
+      marginVertical: 10,
+      flexDirection: "row",
+      gap: 10,
+    },
+    cardActionBtn: {
+      flex: 1,
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      borderWidth: 2,
+      borderColor: theme.mainFixed,
+      borderRadius: 8,
+      padding: 8,
+      gap: 5,
+    },
+    cardActionTxt: {
+      fontSize: 12,
+      color: theme.mainFixed,
+      textTransform: "capitalize",
+      padding: 1,
+    },
+    cardActionBtnMain: {
+      backgroundColor: theme.mainFixed,
+    },
+    cardActionTxtMain: {
+      color: theme.white,
+    },
+    cardActionBtnMap: {
+      backgroundColor: theme.info,
+      borderColor: theme.info,
+    },
+    cardActionTxtMap: {
+      color: theme.white,
     },
   });
 };

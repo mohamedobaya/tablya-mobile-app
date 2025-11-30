@@ -84,13 +84,11 @@ const getStyle = (theme) => {
       backgroundColor: theme.bgThird,
     },
     actionTxt: {
-      fontSize: 10,
+      fontSize: 12,
       padding: 1,
       color: theme.textSub,
     },
     actionTxtActive: {
-      fontSize: 10,
-      padding: 1,
       color: theme.textMain,
     },
   });
