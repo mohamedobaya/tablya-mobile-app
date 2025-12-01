@@ -24,6 +24,11 @@ export const getMenuStyle = (theme) => {
       fontWeight: "700",
       color: theme.textMain,
     },
+    subTitle: {
+      fontSize: 16,
+      fontWeight: 500,
+      color: theme.textSub,
+    },
     itemCard: {
       flex: 1,
       backgroundColor: theme.bgFourth,

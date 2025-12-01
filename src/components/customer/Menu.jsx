@@ -58,6 +58,17 @@ const Menu = ({ menu, isLoading, isAvailable }) => {
     return item.category?.toLowerCase() === selectedCategory.toLowerCase();
   });
 
+  const mainDishes = menu.filter(
+    (item) => item.category?.toLowerCase() === "main dishes"
+  );
+  const drinks = menu.filter(
+    (item) => item.category?.toLowerCase() === "drinks"
+  );
+  const desserts = menu.filter(
+    (item) => item.category?.toLowerCase() === "desserts"
+  );
+  // console.log(mainDishes);
+
   // console.log(menu[0]);
   // displaying menu items
   return (
@@ -71,7 +82,46 @@ const Menu = ({ menu, isLoading, isAvailable }) => {
         />
       </View>
       <View style={style.list}>
-        {filteredMenu.length !== 0 ? (
+        {selectedCategory === "all" && filteredMenu.length !== 0 ? (
+          <View>
+            {mainDishes.length !== 0 && (
+              <View style={{ marginBottom: 10 }}>
+                <AppText style={style.subTitle}>Main Dishes</AppText>
+                {mainDishes.map((item) => (
+                  <MenuItem
+                    key={item.id}
+                    item={item}
+                    isAvailable={isAvailable}
+                  />
+                ))}
+              </View>
+            )}
+            {drinks.length !== 0 && (
+              <View style={{ marginBottom: 10 }}>
+                <AppText style={style.subTitle}>Drinks</AppText>
+                {drinks.map((item) => (
+                  <MenuItem
+                    key={item.id}
+                    item={item}
+                    isAvailable={isAvailable}
+                  />
+                ))}
+              </View>
+            )}
+            {desserts.length !== 0 && (
+              <View style={{ marginBottom: 10 }}>
+                <AppText style={style.subTitle}>Desserts</AppText>
+                {desserts.map((item) => (
+                  <MenuItem
+                    key={item.id}
+                    item={item}
+                    isAvailable={isAvailable}
+                  />
+                ))}
+              </View>
+            )}
+          </View>
+        ) : filteredMenu.length !== 0 ? (
           filteredMenu.map((item) => (
             <MenuItem key={item.id} item={item} isAvailable={isAvailable} />
           ))
