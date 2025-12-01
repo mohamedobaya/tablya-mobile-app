@@ -4,16 +4,29 @@ import {
   useGetDeliveryByUserIdQuery,
   useUpdateDeliveryAvailabilityMutation,
 } from "../../../lib/redux/APIs/deliveryAPI";
+import { useGetDeliveryStatsQuery } from "../../../lib/redux/APIs/deliveryOrderAPI";
+import { showToast } from "../../shared/feedback/toasters";
 
 const DeliveryAvailableSwitch = ({ id }) => {
   const { data: deliveryData, isLoading } = useGetDeliveryByUserIdQuery(id);
+  // const { userData } = useSelector((state) => state.auth);
+  //   const id = userData.user.id;
+  const { data: deliveryStatsData, isLoading: isFetchingStats } =
+    useGetDeliveryStatsQuery(id);
   const [updateDeliveryAvailability, { isLoading: isUpdating }] =
     useUpdateDeliveryAvailabilityMutation();
 
-  if (isLoading) return null;
+  if (isLoading || isFetchingStats) return null;
 
   const handleAvailability = async () => {
     try {
+      if (deliveryStatsData.activeDeliveries > 0) {
+        showToast(
+          "You Have active orders",
+          "Finsih or cancel your active orders"
+        );
+        return;
+      }
       // Toggle the availability status
       const newAvailability = !deliveryData?.availability;
 
