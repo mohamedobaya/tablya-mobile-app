@@ -70,6 +70,8 @@ const DeliveryOrderCard = ({ order, activeDeliveries }) => {
     }
 
     updateOrderStatus({ orderId: order.id, status: newStatus });
+    if (newStatus === "out_for_delivery") showToast("New Active Order");
+    if (newStatus === "delivered") showToast("Order Delivered");
   };
 
   if (isChangingOrderStatus)

@@ -50,8 +50,9 @@ const DeliveryOrderScreen = () => {
   const { data: deliveryStatsData, isLoading: isFetchingStats } =
     useGetDeliveryStatsQuery(userId);
 
-  const { activeDeliveries } = deliveryStatsData;
   if (isLoading || isFetchingStats) return <Loading visible={isLoading} />;
+
+  const { activeDeliveries } = deliveryStatsData;
 
   // Handle case where deliveryData is undefined or doesn't have availability
   if (!deliveryData || deliveryData === undefined) {
