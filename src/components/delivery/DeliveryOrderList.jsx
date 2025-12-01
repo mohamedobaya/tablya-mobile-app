@@ -12,7 +12,7 @@ const DeliveryOrderList = ({ filter }) => {
   const { userData } = useSelector((state) => state.auth);
   const id = userData.user.id;
   const deliveryPersonCity = userData.user.user_metadata.city;
-  console.log(deliveryPersonCity);
+  // console.log(userData.user.user_metadata);
 
   const { data: orders, isLoading } = useGetOrdersForDeliveryCityQuery(id);
 

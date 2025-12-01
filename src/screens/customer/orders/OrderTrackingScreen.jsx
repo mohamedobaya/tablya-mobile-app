@@ -2,6 +2,7 @@ import { useSelector } from "react-redux";
 import { TouchableOpacity, View, ScrollView } from "react-native";
 import { useNavigation, useRoute } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useEffect, useRef, useState } from "react";
 import Navbar from "../../../layouts/Navbar";
 import CustomBackBtn from "../../../shared/buttons/CustomBackBtn";
 import { PackageIcon } from "phosphor-react-native";
@@ -16,7 +17,6 @@ import Loading from "../../../shared/Loading";
 import CookerPrepareCard from "../../../components/customer/CookerPrepareCard";
 import DeliveryInfoCard from "../../../components/orders/DeliveryInfoCard";
 import BillInfoCard from "../../../components/orders/BillInfoCard";
-import { useState } from "react";
 import CustomModal from "../../../shared/feedback/CustomModal";
 import {
   useCancelOrderMutation,
@@ -33,17 +33,34 @@ const OrderTrackingScreen = () => {
   const { order } = params;
   const style = getOrdersStyle(theme);
 
+  // Track if component is mounted
+  const isMountedRef = useRef(true);
+
+  // State declarations
+  const [isModalVisible, setModalVisible] = useState(false);
+  const [isNavigating, setIsNavigating] = useState(false);
+
+  // RTK Query hooks
   const { data: orderDetails, isLoading: isFetchingOrderDetails } =
-    useGetOrderDetailsQuery(order.id);
+    useGetOrderDetailsQuery(order.id, {
+      skip: isNavigating,
+    });
 
   const { data: cooker, isLoading: isCookerLoading } = useGetCookerByIDQuery(
-    order.cooker_id
+    order.cooker_id,
+    {
+      skip: isNavigating,
+    }
   );
 
   const [cancelOrder, { isLoading: isCancelling }] = useCancelOrderMutation();
 
-  // State for Modal visibility
-  const [isModalVisible, setModalVisible] = useState(false);
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
 
   // Use orderDetails status if available, otherwise fall back to order status from params
   const currentStatus = orderDetails?.status || order.status;
@@ -54,20 +71,35 @@ const OrderTrackingScreen = () => {
   };
 
   // Handler for confirmation
-  const handleConfirmCancel = async () => {
-    try {
-      await cancelOrder({ orderId: order.id }).unwrap();
-      showToast("Success", "Order cancelled successfully!");
-      setModalVisible(false);
-      goBack();
-    } catch (error) {
-      console.error("Failed to cancel order:", error);
-      showToast("Error", error?.message || "Failed to cancel order");
-      setModalVisible(false);
-    }
+  const handleConfirmCancel = () => {
+    // Close modal first
+    setModalVisible(false);
+
+    // Set navigating state to disable queries
+    setIsNavigating(true);
+
+    // Start the cancellation process
+    cancelOrder({ orderId: order.id })
+      .unwrap()
+      .then(() => {
+        // Navigate immediately, don't wait
+        goBack();
+
+        // Show toast after navigation
+        requestAnimationFrame(() => {
+          showToast("Success", "Order cancelled successfully!");
+        });
+      })
+      .catch((error) => {
+        console.error("Failed to cancel order:", error);
+        if (isMountedRef.current) {
+          setIsNavigating(false); // Re-enable queries on error
+        }
+        showToast("Error", error?.message || "Failed to cancel order");
+      });
   };
 
-  if (isCookerLoading || isCancelling) {
+  if (isCookerLoading) {
     return <Loading visible={true} />;
   }
 
@@ -93,7 +125,6 @@ const OrderTrackingScreen = () => {
                 <AppText style={style.cardIdentifiersTxt}>
                   {formatDate(order.created_at)}
                 </AppText>
-                {/* <AppText style={style.cardIdentifiersTxt}>|</AppText> */}
                 <AppText
                   style={[
                     style.cardIdentifiersTxt,
@@ -142,8 +173,11 @@ const OrderTrackingScreen = () => {
               <TouchableOpacity
                 style={style.cancelBtn}
                 onPress={handleCancelPress}
+                disabled={isCancelling}
               >
-                <AppText style={style.cancelTxt}>Cancel Order</AppText>
+                <AppText style={style.cancelTxt}>
+                  {isCancelling ? "Cancelling..." : "Cancel Order"}
+                </AppText>
               </TouchableOpacity>
             )}
           </View>
@@ -161,6 +195,9 @@ const OrderTrackingScreen = () => {
         cancelText="No, Keep Order"
         theme={theme}
       />
+
+      {/* Show loading overlay during cancellation */}
+      {isCancelling && <Loading visible={true} />}
     </SafeAreaView>
   );
 };

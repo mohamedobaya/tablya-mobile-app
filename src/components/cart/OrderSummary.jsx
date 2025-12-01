@@ -92,6 +92,7 @@ const OrderSummary = () => {
       // Success
       showToast("Order placed successfully!");
       dispatch(clearCart());
+      navigate(PATHS.CUSTOMER_MAIN_ROUTER);
       // navigate(PATHS.CUSTOMER_MAIN_ROUTER, { orderId: result.id });
     } catch (error) {
       console.log("test");

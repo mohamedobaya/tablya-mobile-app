@@ -29,7 +29,7 @@ const DeliveryOrderScreen = () => {
   );
 
   if (isLoading) return <Loading visible={isLoading} />;
-  if (!isLoading) console.log(deliveryData);
+  // if (!isLoading) console.log(deliveryData);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>

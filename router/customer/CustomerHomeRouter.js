@@ -53,6 +53,7 @@ const CustomerHomeRouter = () => {
         component={PasswordScreen}
         // options={{ gestureEnabled: false }}
       />
+
       <Screen
         name={PATHS.ORDER_HISTORY_SCREEN}
         component={OrderHistoryScreen}
