@@ -34,10 +34,13 @@ import {
 } from "../../../../lib/redux/APIs/personalInfoSlice";
 import Loading from "../../../shared/Loading";
 import * as ImagePicker from "expo-image-picker";
+import { useMemo } from "react";
 
 const PersonalInfoScreen = () => {
   const navigation = useNavigation();
   const theme = useSelector((state) => state.theme.colors);
+  const { userData } = useSelector((state) => state.auth);
+
   const [updateUserProfile, { isLoading: isSubmitting }] =
     useUpdateUserProfileMutation();
   const [uploadAvatar, { isLoading: isUploading }] = useUploadAvatarMutation();
@@ -56,8 +59,25 @@ const PersonalInfoScreen = () => {
     onCancel: null,
   });
 
-  // Getting user data
-  const { data: user, isLoading, isError } = useGetUserProfileQuery();
+  // Get user data from Redux (logged-in user) - memoize to prevent infinite loops
+  const user = useMemo(
+    () => ({
+      id: userData?.user?.id,
+      email: userData?.user?.email,
+      firstName: userData?.user?.user_metadata?.first_name || "",
+      lastName: userData?.user?.user_metadata?.last_name || "",
+      phone: userData?.user?.user_metadata?.phone || "",
+      avatar_url: userData?.user?.user_metadata?.avatar_url || "",
+      name:
+        userData?.user?.user_metadata?.name ||
+        `${userData?.user?.user_metadata?.first_name || ""} ${
+          userData?.user?.user_metadata?.last_name || ""
+        }`.trim(),
+    }),
+    [userData?.user?.id, userData?.user?.email, userData?.user?.user_metadata]
+  );
+
+  const isLoading = !userData;
 
   const formStyle = getPersonalInfoStyle(theme);
 
@@ -78,16 +98,15 @@ const PersonalInfoScreen = () => {
 
   // Update form values when user data is loaded
   useEffect(() => {
-    if (user) {
-      const nameParts = user.name?.trim().split(" ") || ["", ""];
+    if (user && userData) {
       reset({
-        fname: nameParts[0] || "",
-        lname: nameParts[1] || "",
+        fname: user.firstName || "",
+        lname: user.lastName || "",
         email: user.email || "",
         phone: user.phone || "",
       });
     }
-  }, [user, reset]);
+  }, [user, userData, reset]);
 
   const hideModal = () => {
     setModalConfig((prev) => ({ ...prev, visible: false }));
@@ -317,7 +336,7 @@ const PersonalInfoScreen = () => {
     );
   }
 
-  if (isError || !user) {
+  if (isLoading || !user || !user.id) {
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
         <Navbar />

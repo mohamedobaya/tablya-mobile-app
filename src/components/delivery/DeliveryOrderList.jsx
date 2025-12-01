@@ -10,17 +10,38 @@ import AppText from "../../shared/AppText";
 const DeliveryOrderList = ({ filter }) => {
   const theme = useSelector((state) => state.theme.colors);
   const { userData } = useSelector((state) => state.auth);
-  const id = userData.user.id;
-  const deliveryPersonCity = userData.user.user_metadata.city;
-  // console.log(userData.user.user_metadata);
 
-  const { data: orders, isLoading } = useGetOrdersForDeliveryCityQuery(id);
+  // Safely get user data
+  const id = userData?.user?.id;
+  const deliveryPersonCity = userData?.user?.user_metadata?.city;
+
+  // Skip query if userData is not available
+  const { data: orders, isLoading } = useGetOrdersForDeliveryCityQuery(
+    id || null,
+    { skip: !id }
+  );
 
   if (isLoading) return <Loading visible={isLoading} isSolid={false} />;
-  // console.log(orders[2]);
-  // const displayedOrderLocation = orders.filter(
-  //   (order) => order.city === deliveryPersonCity
-  // );
+
+  // Handle case where orders is undefined
+  if (!orders || !Array.isArray(orders)) {
+    return (
+      <View
+        style={{
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 10,
+          marginVertical: 50,
+        }}
+      >
+        <MapPinAreaIcon weight="duotone" color={theme.mainFixed} size={100} />
+        <AppText style={{ color: theme.textMain, fontSize: 18 }}>
+          No orders available
+        </AppText>
+      </View>
+    );
+  }
+
   const displayedOrder = orders.filter((order) => order.status === filter);
 
   return (

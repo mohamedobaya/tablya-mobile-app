@@ -38,19 +38,13 @@ const OrderTrackingScreen = () => {
 
   // State declarations
   const [isModalVisible, setModalVisible] = useState(false);
-  const [isNavigating, setIsNavigating] = useState(false);
 
   // RTK Query hooks
   const { data: orderDetails, isLoading: isFetchingOrderDetails } =
-    useGetOrderDetailsQuery(order.id, {
-      skip: isNavigating,
-    });
+    useGetOrderDetailsQuery(order.id);
 
   const { data: cooker, isLoading: isCookerLoading } = useGetCookerByIDQuery(
-    order.cooker_id,
-    {
-      skip: isNavigating,
-    }
+    order.cooker_id
   );
 
   const [cancelOrder, { isLoading: isCancelling }] = useCancelOrderMutation();
@@ -62,6 +56,8 @@ const OrderTrackingScreen = () => {
     };
   }, []);
 
+  // Queries will automatically run when screen is focused
+
   // Use orderDetails status if available, otherwise fall back to order status from params
   const currentStatus = orderDetails?.status || order.status;
 
@@ -71,32 +67,27 @@ const OrderTrackingScreen = () => {
   };
 
   // Handler for confirmation
-  const handleConfirmCancel = () => {
-    // Close modal first
-    setModalVisible(false);
+  const handleConfirmCancel = async () => {
+    try {
+      // Close modal first
+      setModalVisible(false);
 
-    // Set navigating state to disable queries
-    setIsNavigating(true);
+      // Wait for the cancellation to complete
+      await cancelOrder({ orderId: order.id }).unwrap();
 
-    // Start the cancellation process
-    cancelOrder({ orderId: order.id })
-      .unwrap()
-      .then(() => {
-        // Navigate immediately, don't wait
-        goBack();
+      // Show success and navigate
+      showToast("Success", "Order cancelled successfully!");
 
-        // Show toast after navigation
-        requestAnimationFrame(() => {
-          showToast("Success", "Order cancelled successfully!");
-        });
-      })
-      .catch((error) => {
-        console.error("Failed to cancel order:", error);
+      // Small delay to ensure state updates are processed
+      setTimeout(() => {
         if (isMountedRef.current) {
-          setIsNavigating(false); // Re-enable queries on error
+          goBack();
         }
-        showToast("Error", error?.message || "Failed to cancel order");
-      });
+      }, 100);
+    } catch (error) {
+      console.error("Failed to cancel order:", error);
+      showToast("Error", error?.message || "Failed to cancel order");
+    }
   };
 
   if (isCookerLoading) {
@@ -195,9 +186,6 @@ const OrderTrackingScreen = () => {
         cancelText="No, Keep Order"
         theme={theme}
       />
-
-      {/* Show loading overlay during cancellation */}
-      {isCancelling && <Loading visible={true} />}
     </SafeAreaView>
   );
 };

@@ -7,7 +7,6 @@ import logo from "../../assets/images/logotitle.png";
 import { PATHS } from "../../router/paths";
 import CartButton from "../shared/buttons/CartButton";
 import MenuButton from "../shared/buttons/MenuButton";
-import { useGetUserProfileQuery } from "../../lib/redux/APIs/personalInfoSlice";
 import { useSelector } from "react-redux";
 import DeliveryAvailableSwitch from "../components/delivery/DeliveryAvailableSwitch";
 import AvailableBill from "../shared/AvailableBill";
@@ -17,9 +16,14 @@ const Navbar = () => {
   const { navigate } = useNavigation();
   const { userData } = useSelector((state) => state.auth);
   const style = getNavStyle();
-  const { data: user, isLoading, isError } = useGetUserProfileQuery();
-  const role = userData.user.user_metadata.role;
-  const id = userData.user.id;
+
+  // Get all data from Redux userData (logged-in user)
+  const role = userData?.user?.user_metadata?.role;
+  const id = userData?.user?.id;
+  const email = userData?.user?.email;
+  const avatarURL = userData?.user?.user_metadata?.avatar_url;
+
+  if (!userData) return null;
 
   return (
     <View style={style.container}>
@@ -36,7 +40,7 @@ const Navbar = () => {
         {role === "customer" && <CartButton />}
         {role === "delivery" && <DeliveryAvailableSwitch id={id} />}
 
-        <MenuButton styleTheme={style} avatarURL={user?.avatar_url} />
+        <MenuButton styleTheme={style} avatarURL={avatarURL} />
       </View>
     </View>
   );

@@ -26,7 +26,7 @@ import { useState, useRef, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { PATHS } from "../../../router/paths";
 import { useNavigation } from "@react-navigation/native";
-import { clearUserData } from "../../../lib/redux/features/auth/loginSlice";
+import { logoutUser } from "../../../lib/redux/features/auth/loginSlice";
 import { toggleTheme } from "../../../lib/redux/features/themeSlice";
 import colors from "../../../assets/themes/color";
 
@@ -179,9 +179,9 @@ const MenuButton = ({ avatarURL }) => {
       color: colors.dark.mainFixed,
       icon: <SignOutIcon size={iconSize} color={colors.dark.mainFixed} />,
       type: "navigation",
-      action: () => {
-        dispatch(clearUserData());
+      action: async () => {
         handleClose();
+        await dispatch(logoutUser());
         navigate(PATHS.MAIN_ROUTER);
       },
     },

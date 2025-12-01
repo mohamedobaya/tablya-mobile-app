@@ -29,9 +29,13 @@ const Main = () => {
 
   return (
     <>
+      <StatusBar
+        barStyle="light-content"
+        backgroundColor={theme.bgMain}
+        translucent={false}
+      />
       <Router />
       <Toast config={toastConfig(theme)} />
-      <StatusBar />
     </>
   );
 };

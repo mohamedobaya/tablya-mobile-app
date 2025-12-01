@@ -17,7 +17,10 @@ import AppText from "../shared/AppText";
 import { getFormStyle } from "../../assets/styles/formStyle";
 import { useDispatch, useSelector } from "react-redux";
 import { PATHS } from "../../router/paths";
-import { loginUser } from "../../lib/redux/features/auth/loginSlice";
+import {
+  loginUser,
+  clearPreviousUserData,
+} from "../../lib/redux/features/auth/loginSlice";
 import { loginSchema } from "../../lib/validation/loginValidation";
 import Loading from "../shared/Loading";
 import { showToast } from "../shared/feedback/toasters";
@@ -48,6 +51,9 @@ const LoginScreen = () => {
 
   const onSubmit = async (data) => {
     try {
+      // Clear any previous user data before logging in
+      dispatch(clearPreviousUserData());
+
       // Prepare login credentials
       const credentials = {
         email: data.email,

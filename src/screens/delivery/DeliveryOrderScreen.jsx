@@ -24,12 +24,49 @@ const DeliveryOrderScreen = () => {
   const { userData } = useSelector((state) => state.auth);
   const style = getStyle(theme);
   const [filter, setFilter] = useState("out_for_delivery");
-  const { data: deliveryData, isLoading } = useGetDeliveryByUserIdQuery(
-    userData.user.id
-  );
+
+  // Safely get the user ID and check if userData exists
+  if (!userData?.user?.id) {
+    return (
+      <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
+        <Navbar />
+        <View style={style.container}>
+          <View style={{ marginVertical: 20, alignItems: "center", gap: 10 }}>
+            <WarningCircleIcon
+              size={60}
+              weight="duotone"
+              color={theme.mainFixed}
+            />
+            <AppText>User data not available</AppText>
+          </View>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  const userId = userData.user.id;
+  const { data: deliveryData, isLoading } = useGetDeliveryByUserIdQuery(userId);
 
   if (isLoading) return <Loading visible={isLoading} />;
-  // if (!isLoading) console.log(deliveryData);
+
+  // Handle case where deliveryData is undefined or doesn't have availability
+  if (!deliveryData || deliveryData === undefined) {
+    return (
+      <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
+        <Navbar />
+        <View style={style.container}>
+          <View style={{ marginVertical: 20, alignItems: "center", gap: 10 }}>
+            <WarningCircleIcon
+              size={60}
+              weight="duotone"
+              color={theme.mainFixed}
+            />
+            <AppText>No delivery data available</AppText>
+          </View>
+        </View>
+      </SafeAreaView>
+    );
+  }
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
@@ -37,12 +74,12 @@ const DeliveryOrderScreen = () => {
       <View style={style.container}>
         <View style={style.headingContainer}>
           <AppText style={style.mainHeading}>Orders</AppText>
-          {deliveryData.availability && (
+          {deliveryData?.availability && (
             <DeliveryOrderFilter filter={filter} setFilter={setFilter} />
           )}
         </View>
-        {deliveryData.availability && <DeliveryOrderList filter={filter} />}
-        {!deliveryData.availability && (
+        {deliveryData?.availability && <DeliveryOrderList filter={filter} />}
+        {!deliveryData?.availability && (
           <View style={{ marginVertical: 20, alignItems: "center", gap: 10 }}>
             <WarningCircleIcon
               size={60}
