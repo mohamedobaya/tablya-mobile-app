@@ -6,13 +6,18 @@ import AppText from "../../shared/AppText";
 import { ClockIcon, MapPinIcon, PhoneIcon } from "phosphor-react-native";
 import { truncateText } from "../../../lib/helper/truncateText";
 import { convertTime } from "../../../lib/helper/timeConvert";
+import { useGetAddressesQuery } from "../../../lib/redux/APIs/addressAPI";
 
-const DeliveryInfoCard = ({ date }) => {
+const DeliveryInfoCard = ({ date, address }) => {
   const theme = useSelector((state) => state.theme.colors);
   const style = getStyle(theme);
+  const { data: addresses, isLoading: isFetchingAddresses } =
+    useGetAddressesQuery();
 
   const { data: user, isLoading, isError } = useGetUserDataQuery();
-  if (isLoading) return <Loading visible={isLoading} />;
+  if (isLoading || isFetchingAddresses) return <Loading visible={isLoading} />;
+
+  // const orderAddress = `${addresses[0].building_no} ${addresses[0].street} ${addresses[0].city}`;
 
   return (
     <View style={style.deliveryCard}>
@@ -21,7 +26,7 @@ const DeliveryInfoCard = ({ date }) => {
         <View style={style.deliveryItem}>
           <MapPinIcon color={theme.info} weight="fill" />
           <AppText style={style.deliveryItemTxt}>
-            {truncateText(user.address, 30)}
+            {truncateText(address, 30)}
             {/* {user.address} */}
           </AppText>
         </View>

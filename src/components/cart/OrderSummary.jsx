@@ -20,6 +20,7 @@ import { clearCart } from "../../../lib/redux/features/cartSlice";
 import AppInput from "../../shared/AppInput";
 import { useState } from "react";
 import { useGetPlatformSettingsQuery } from "../../../lib/redux/APIs/settingsAPI";
+import { useGetAddressesQuery } from "../../../lib/redux/APIs/addressAPI";
 
 const OrderSummary = () => {
   const dispatch = useDispatch();
@@ -28,6 +29,9 @@ const OrderSummary = () => {
   const theme = useSelector((state) => state.theme.colors);
   const style = getOrderSummaryStyle(theme);
   const { data: user, isLoading, isError } = useGetUserDataQuery();
+  const { data: addresses, isLoading: isFetchingAddresses } =
+    useGetAddressesQuery();
+
   const {
     data: settings,
     isLoading: isLoadingSettings,
@@ -44,7 +48,7 @@ const OrderSummary = () => {
   ] = useCreateOrderMutation();
 
   // Show loading while either user or settings are loading
-  if (isLoading || isLoadingSettings) {
+  if (isLoading || isLoadingSettings || isFetchingAddresses) {
     return <Loading visible={true} />;
   }
 
@@ -56,6 +60,10 @@ const OrderSummary = () => {
       </View>
     );
   }
+
+  // console.log(addresses[0]);
+
+  const orderAddress = `${addresses[0].building_no} ${addresses[0].street} ${addresses[0].city}`;
 
   // Safely destructure settings with default values
   const {
@@ -73,7 +81,7 @@ const OrderSummary = () => {
         subtotal: cart.totalPrice,
         delivery_fee: calculatedDeliveryFees,
         discount: 0,
-        address: user.address,
+        address: orderAddress,
         notes: notes,
         payment_method: "cash", // TODO: to add other payment methods
         payment_status: "pending",
@@ -123,7 +131,7 @@ const OrderSummary = () => {
           <View style={style.deliveryItem}>
             <MapPinIcon color={theme.mainFixed} weight="fill" />
             <AppText style={style.deliveryItemTxt}>
-              {truncateText(user.address, 30)}
+              {truncateText(orderAddress, 30)}
             </AppText>
           </View>
           <View style={style.deliveryItem}>

@@ -8,6 +8,8 @@ const OrderMealCard = ({ meal, price }) => {
   const theme = useSelector((state) => state.theme.colors);
   const style = getStyle(theme);
 
+  if (!meal.menu_items) return;
+
   return (
     <View style={style.card}>
       <View style={style.itemDetails}>

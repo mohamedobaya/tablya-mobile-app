@@ -119,7 +119,10 @@ const OrderTrackingScreen = () => {
               <BillInfoCard order={order} />
             </View>
             <View style={{ marginBottom: 20 }}>
-              <DeliveryInfoCard date={order.updated_at} />
+              <DeliveryInfoCard
+                date={order.updated_at}
+                address={order.address}
+              />
             </View>
             {order.delivery_id && (
               <DeliveryPersonCard deliveryID={order.delivery_id} />

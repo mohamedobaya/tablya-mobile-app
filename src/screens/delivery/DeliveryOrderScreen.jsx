@@ -11,10 +11,16 @@ import DeliveryOrderList from "../../components/delivery/DeliveryOrderList";
 import DeliveryOrderFilter from "../../components/delivery/DeliveryOrderFilter";
 import { useGetDeliveryByUserIdQuery } from "../../../lib/redux/APIs/deliveryAPI";
 import { WarningCircleIcon } from "phosphor-react-native";
+import Loading from "../../shared/Loading";
 
 const DeliveryOrderScreen = () => {
   const dispatch = useDispatch();
   const theme = useSelector((state) => state.theme.colors);
+  useFocusEffect(
+    useCallback(() => {
+      dispatch(setLocation("Orders"));
+    }, [dispatch])
+  );
   const { userData } = useSelector((state) => state.auth);
   const style = getStyle(theme);
   const [filter, setFilter] = useState("out_for_delivery");
@@ -22,13 +28,8 @@ const DeliveryOrderScreen = () => {
     userData.user.id
   );
 
+  if (isLoading) return <Loading visible={isLoading} />;
   if (!isLoading) console.log(deliveryData);
-
-  useFocusEffect(
-    useCallback(() => {
-      dispatch(setLocation("Orders"));
-    }, [dispatch])
-  );
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
