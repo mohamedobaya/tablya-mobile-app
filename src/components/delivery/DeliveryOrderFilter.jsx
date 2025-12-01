@@ -89,7 +89,8 @@ const getStyle = (theme) => {
       color: theme.textSub,
     },
     actionTxtActive: {
-      color: theme.textMain,
+      color: theme.mainFixed,
+      fontWeight: 700,
     },
   });
 };
