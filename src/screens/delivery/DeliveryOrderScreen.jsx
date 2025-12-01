@@ -12,6 +12,7 @@ import DeliveryOrderFilter from "../../components/delivery/DeliveryOrderFilter";
 import { useGetDeliveryByUserIdQuery } from "../../../lib/redux/APIs/deliveryAPI";
 import { WarningCircleIcon } from "phosphor-react-native";
 import Loading from "../../shared/Loading";
+import { useGetDeliveryStatsQuery } from "../../../lib/redux/APIs/deliveryOrderAPI";
 
 const DeliveryOrderScreen = () => {
   const dispatch = useDispatch();
@@ -46,8 +47,11 @@ const DeliveryOrderScreen = () => {
 
   const userId = userData.user.id;
   const { data: deliveryData, isLoading } = useGetDeliveryByUserIdQuery(userId);
+  const { data: deliveryStatsData, isLoading: isFetchingStats } =
+    useGetDeliveryStatsQuery(userId);
 
-  if (isLoading) return <Loading visible={isLoading} />;
+  const { activeDeliveries } = deliveryStatsData;
+  if (isLoading || isFetchingStats) return <Loading visible={isLoading} />;
 
   // Handle case where deliveryData is undefined or doesn't have availability
   if (!deliveryData || deliveryData === undefined) {
@@ -78,7 +82,12 @@ const DeliveryOrderScreen = () => {
             <DeliveryOrderFilter filter={filter} setFilter={setFilter} />
           )}
         </View>
-        {deliveryData?.availability && <DeliveryOrderList filter={filter} />}
+        {deliveryData?.availability && (
+          <DeliveryOrderList
+            filter={filter}
+            activeDeliveries={activeDeliveries}
+          />
+        )}
         {!deliveryData?.availability && (
           <View style={{ marginVertical: 20, alignItems: "center", gap: 10 }}>
             <WarningCircleIcon

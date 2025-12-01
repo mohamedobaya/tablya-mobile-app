@@ -7,13 +7,13 @@ import { MapPinAreaIcon } from "phosphor-react-native";
 import { View } from "react-native";
 import AppText from "../../shared/AppText";
 
-const DeliveryOrderList = ({ filter }) => {
+const DeliveryOrderList = ({ filter, activeDeliveries }) => {
   const theme = useSelector((state) => state.theme.colors);
   const { userData } = useSelector((state) => state.auth);
 
   // Safely get user data
   const id = userData?.user?.id;
-  const deliveryPersonCity = userData?.user?.user_metadata?.city;
+  // const deliveryPersonCity = userData?.user?.user_metadata?.city;
 
   // Skip query if userData is not available
   const { data: orders, isLoading } = useGetOrdersForDeliveryCityQuery(
@@ -73,7 +73,11 @@ const DeliveryOrderList = ({ filter }) => {
         </View>
       ) : (
         displayedOrder.map((order) => (
-          <DeliveryOrderCard key={order.id} order={order} />
+          <DeliveryOrderCard
+            key={order.id}
+            order={order}
+            activeDeliveries={activeDeliveries}
+          />
         ))
       )}
     </ScrollView>

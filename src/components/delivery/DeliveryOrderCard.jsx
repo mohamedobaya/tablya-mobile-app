@@ -25,7 +25,8 @@ import { useNavigation } from "@react-navigation/native";
 import { PATHS } from "../../../router/paths";
 import { useUpdateOrderStatusMutation } from "../../../lib/redux/APIs/deliveryOrderAPI";
 import Loading from "../../shared/Loading";
-const DeliveryOrderCard = ({ order }) => {
+import { showToast } from "../../shared/feedback/toasters";
+const DeliveryOrderCard = ({ order, activeDeliveries }) => {
   const { navigate } = useNavigation();
   const theme = useSelector((state) => state.theme.colors);
   const style = getStyle(theme);
@@ -63,11 +64,18 @@ const DeliveryOrderCard = ({ order }) => {
   };
 
   const handleReceiveOrder = (newStatus) => {
+    if (activeDeliveries > 1 && newStatus === "out_for_delivery") {
+      showToast("Maximum active orders reached !");
+      return;
+    }
+
     updateOrderStatus({ orderId: order.id, status: newStatus });
   };
 
   if (isChangingOrderStatus)
     return <Loading visible={isChangingOrderStatus} isSolid={false} />;
+
+  // console.log(activeDeliveries);
 
   return (
     <View style={style.card}>
