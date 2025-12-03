@@ -12,6 +12,7 @@ import Loading from "../../../shared/Loading";
 import { setLocation } from "../../../../lib/redux/features/locationSlice";
 import { PATHS } from "../../../../router/paths";
 import { ChefHatIcon, MapPinAreaIcon, MapPinIcon } from "phosphor-react-native";
+import { useGetAddressesQuery } from "../../../../lib/redux/APIs/addressAPI";
 
 const HomeScreen = () => {
   const { navigate } = useNavigation();
@@ -27,12 +28,16 @@ const HomeScreen = () => {
   const theme = useSelector((state) => state.theme.colors);
   const style = getHomeStyle(theme);
   const { data: topCookers, isLoading, error } = useGetTopCookersQuery();
+  const { data: address, isLoading: isFetchingAddress } =
+    useGetAddressesQuery();
+  if (isLoading || isFetchingAddress) return <Loading visible={isLoading} />;
 
-  if (isLoading) return <Loading visible={isLoading} />;
+  // console.log(address[0].city);
 
   const displayedCookers = topCookers.filter(
-    (cooker) => cooker.city === userData.user.user_metadata.city
+    (cooker) => cooker.city === address[0].city
   );
+  // console.log(userData.user.user_metadata.city);
 
   // const displayedCookers = [];
   return (
