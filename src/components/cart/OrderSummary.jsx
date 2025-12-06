@@ -21,6 +21,7 @@ import AppInput from "../../shared/AppInput";
 import { useState } from "react";
 import { useGetPlatformSettingsQuery } from "../../../lib/redux/APIs/settingsAPI";
 import { useGetAddressesQuery } from "../../../lib/redux/APIs/addressAPI";
+import AddressDropdown from "./AddressDropdown";
 
 const OrderSummary = () => {
   const dispatch = useDispatch();
@@ -41,6 +42,14 @@ const OrderSummary = () => {
   const timestamp = Date.now();
   const date = new Date(timestamp).toISOString();
   const [notes, setNotes] = useState("");
+  const [selectedAddressId, setSelectedAddressId] = useState(
+    addresses?.[0]?.id || null
+  );
+
+  // Update selectedAddressId when addresses change and no address is selected
+  if (selectedAddressId === null && addresses?.length > 0) {
+    setSelectedAddressId(addresses[0].id);
+  }
 
   const [
     createOrder,
@@ -63,7 +72,12 @@ const OrderSummary = () => {
 
   // console.log(addresses[0]);
 
-  const orderAddress = `${addresses[0].building_no} ${addresses[0].street} ${addresses[0].city}`;
+  const selectedAddress = addresses?.find(
+    (addr) => addr.id === selectedAddressId
+  );
+  const orderAddress = selectedAddress
+    ? `${selectedAddress.building_no} ${selectedAddress.street} ${selectedAddress.city}`
+    : "";
 
   // Safely destructure settings with default values
   const {
@@ -129,11 +143,13 @@ const OrderSummary = () => {
       <View style={style.deliveryCard}>
         <AppText style={style.deliveryTitle}>Delivery Information</AppText>
         <View style={style.deliveryInfo}>
-          <View style={style.deliveryItem}>
-            <MapPinIcon color={theme.mainFixed} weight="fill" />
-            <AppText style={style.deliveryItemTxt}>
-              {truncateText(orderAddress, 30)}
-            </AppText>
+          <View style={[style.deliveryItem, { flex: 1, width: "100%" }]}>
+            <AddressDropdown
+              addresses={addresses}
+              selectedAddressId={selectedAddressId}
+              onSelectAddress={setSelectedAddressId}
+              theme={theme}
+            />
           </View>
           <View style={style.deliveryItem}>
             <ClockIcon color={theme.mainFixed} weight="fill" />

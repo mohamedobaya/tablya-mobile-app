@@ -77,7 +77,7 @@ export const getOrderSummaryStyle = (theme) => {
       flexDirection: "row",
       alignItems: "center",
       gap: 8,
-      paddingRight: 60,
+      // paddingRight: 60,
     },
     deliveryItemTxt: {
       fontSize: 16,
