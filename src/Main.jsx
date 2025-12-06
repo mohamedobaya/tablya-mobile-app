@@ -3,7 +3,7 @@ import Router from "../router/Router";
 import { useEffect } from "react";
 import { loadTheme } from "../lib/redux/features/themeSlice";
 import { loadUserFromStorage } from "../lib/redux/features/auth/loginSlice";
-import { StatusBar } from "react-native";
+import { StatusBar } from "expo-status-bar";
 import Toast from "react-native-toast-message";
 import { toastConfig } from "./shared/feedback/toastConfig";
 
@@ -29,11 +29,7 @@ const Main = () => {
 
   return (
     <>
-      <StatusBar
-        barStyle={mode === "dark" ? "light-content" : "dark-content"}
-        backgroundColor={theme.bgMain}
-        translucent={false}
-      />
+      <StatusBar style={mode === "dark" ? "light" : "dark"} />
       <Router />
       <Toast config={toastConfig(theme)} />
     </>

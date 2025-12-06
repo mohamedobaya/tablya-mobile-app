@@ -11,6 +11,9 @@ export const PATHS = {
   LOGIN_SCREEN: "LoginScreen",
   REGISTER_SCREEN: "RegisterScreen",
 
+  // Pending Screens
+  PENDING_VERIFICATION_SCREEN: "PendingVerificationScreen",
+
   // Customer Screens
   CUSTOMER_HOME_SCREEN: "CustomerHomeScreen",
   ALL_COOKER_SCREEN: "AllCookersScreen",

@@ -1,4 +1,3 @@
-import { StatusBar } from "expo-status-bar";
 import {
   View,
   TouchableOpacity,
@@ -32,7 +31,7 @@ const LoginScreen = () => {
   const dispatch = useDispatch();
   // selectors
   const theme = useSelector((state) => state.theme.colors);
-  const { loading, error, userData } = useSelector((state) => state.auth);
+  const { loading } = useSelector((state) => state.auth);
   const formStyle = getFormStyle(theme);
 
   // react hook form
@@ -60,27 +59,23 @@ const LoginScreen = () => {
         password: data.password,
       };
 
-      // console.log("Attempting login with:", credentials);
-      // Dispatch async thunk for login
+      // Dispatch async thunk for login (this now includes active status check)
       const resultAction = await dispatch(loginUser(credentials));
-      // console.log("Login result:", resultAction);
 
       if (resultAction.error) {
         console.log("Login error:", resultAction.error);
-        // Alert.alert(
-        //   "Login Failed",
-        //   resultAction.error.message || "Invalid email or password",
-        //   [{ text: "OK" }]
-        // );
         showToast("Login Failed", "Invalid email or password");
         return;
       }
 
-      const role = resultAction.payload?.user?.user_metadata?.role;
-      // console.log("User role:", role);
-
       // Check if login was successful
       if (loginUser.fulfilled.match(resultAction)) {
+        const role = resultAction.payload?.user?.user_metadata?.role;
+        const isActive = resultAction.payload?.isActive;
+
+        console.log("User role:", role, "isActive:", isActive);
+
+        // Check if user has correct role
         if (role !== "customer" && role !== "delivery") {
           Alert.alert(
             "Access Denied",
@@ -96,25 +91,19 @@ const LoginScreen = () => {
             : PATHS.CUSTOMER_HOME_ROUTER;
 
         reset();
-        // Navigate based on role - the Router component will handle it automatically
+
+        // Navigate based on role
+        // The home router will automatically handle routing to pending verification
+        // if isActive is false
         navigation.navigate(targetRoute);
       } else {
-        // Handle login error
-        // Alert.alert(
-        //   "Login Failed",
-        //   resultAction.payload || "Invalid email or password",
-        //   [{ text: "OK" }]
-        // );
         showToast("Login Failed", "Invalid email or password");
       }
     } catch (err) {
       console.log("Login error:", err);
-      // Alert.alert("Error", "An unexpected error occurred", [{ text: "OK" }]);
       showToast("Error", "An unexpected error occurred");
     }
   };
-
-  // if (loading) return <Loading visible={loading} />;
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgThird }}>
@@ -125,28 +114,10 @@ const LoginScreen = () => {
         <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
           {loading && <Loading visible={loading} />}
           <View style={formStyle.container}>
-            {/* <ThemeButton /> */}
             <AppText style={formStyle.title}>Login</AppText>
             <AppText style={formStyle.subTitle}>
               Continue your homemade {"\n"}experience
             </AppText>
-
-            {/* {error && (
-              <View
-                style={{
-                  marginBottom: 15,
-                  padding: 10,
-                  backgroundColor: "#fee",
-                  borderRadius: 8,
-                }}
-              >
-                <AppText
-                  style={{ color: theme.mainFixed, textAlign: "center" }}
-                >
-                  {error}
-                </AppText>
-              </View>
-            )} */}
 
             <FormInput
               name="email"
@@ -195,7 +166,6 @@ const LoginScreen = () => {
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
-      <StatusBar style="dark" />
     </SafeAreaView>
   );
 };

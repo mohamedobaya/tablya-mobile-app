@@ -11,70 +11,73 @@ import AllCookersScreen from "../../src/screens/customer/home/AllCookersScreen";
 import OrderHistoryScreen from "../../src/screens/customer/orders/OrderHistoryScreen";
 import AddressScreen from "../../src/screens/customer/settings/AddressScreen";
 import PasswordScreen from "../../src/screens/customer/settings/PasswordScreen";
+import PendingVerificationScreen from "../../src/screens/PendingVerificationScreen";
+import { useGetUserActiveStatusQuery } from "../../lib/redux/APIs/personalInfoSlice";
 const Stack = createNativeStackNavigator();
 const { Navigator, Screen } = Stack;
 
 const CustomerHomeRouter = () => {
+  // default route
+  // const { isInitialized, userData } = useSelector((state) => state.auth);
+  const { data: activeStatus, isLoading } = useGetUserActiveStatusQuery(
+    undefined,
+    {
+      refetchOnMountOrArgChange: true,
+    }
+  );
+
+  // Get user active status from database
+  // Default to true while loading to avoid flashing pending screen unnecessarily
+  // or handle loading state separately if desired
+  const isActive = activeStatus?.is_active ?? true;
+
   return (
     <Navigator
-      initialRouteName={PATHS.CUSTOMER_MAIN_ROUTER}
       screenOptions={{
         headerShown: false,
         animation: "fade",
       }}
     >
-      <Screen
-        name={PATHS.CUSTOMER_MAIN_ROUTER}
-        component={CustomerMainRouter}
-        // options={{ gestureEnabled: false }}
-      />
-      <Screen
-        name={PATHS.COOKER_PROFILE_SCREEN}
-        component={CookerProfileScreen}
-      />
-      <Screen name={PATHS.ALL_COOKER_SCREEN} component={AllCookersScreen} />
-      <Screen
-        name={PATHS.PERSONEL_INFO_SCREEN}
-        component={PersonalInfoScreen}
-        // options={{ gestureEnabled: false }}
-      />
-      <Screen
-        name={PATHS.PAYMENT_METHODS_SCREEN}
-        component={PaymentScreen}
-        // options={{ gestureEnabled: false }}
-      />
-      <Screen
-        name={PATHS.ADDRESS_SCREEN}
-        component={AddressScreen}
-        // options={{ gestureEnabled: false }}
-      />
-      <Screen
-        name={PATHS.PASSWORD_SCREEN}
-        component={PasswordScreen}
-        // options={{ gestureEnabled: false }}
-      />
+      {isActive === false ? (
+        <Screen
+          name={PATHS.PENDING_VERIFICATION_SCREEN}
+          component={PendingVerificationScreen}
+        />
+      ) : (
+        <>
+          <Screen
+            name={PATHS.CUSTOMER_MAIN_ROUTER}
+            component={CustomerMainRouter}
+          />
+          <Screen
+            name={PATHS.COOKER_PROFILE_SCREEN}
+            component={CookerProfileScreen}
+          />
+          <Screen name={PATHS.ALL_COOKER_SCREEN} component={AllCookersScreen} />
+          <Screen
+            name={PATHS.PERSONEL_INFO_SCREEN}
+            component={PersonalInfoScreen}
+          />
+          <Screen
+            name={PATHS.PAYMENT_METHODS_SCREEN}
+            component={PaymentScreen}
+          />
+          <Screen name={PATHS.ADDRESS_SCREEN} component={AddressScreen} />
+          <Screen name={PATHS.PASSWORD_SCREEN} component={PasswordScreen} />
 
-      <Screen
-        name={PATHS.ORDER_HISTORY_SCREEN}
-        component={OrderHistoryScreen}
-        // options={{ gestureEnabled: false }}
-      />
-      <Screen
-        name={PATHS.ORDER_TRACKING_SCREEN}
-        component={OrderTrackingScreen}
-        // options={{ gestureEnabled: false }}
-      />
+          <Screen
+            name={PATHS.ORDER_HISTORY_SCREEN}
+            component={OrderHistoryScreen}
+          />
+          <Screen
+            name={PATHS.ORDER_TRACKING_SCREEN}
+            component={OrderTrackingScreen}
+          />
 
-      <Screen
-        name={PATHS.MEAL_SCREEN}
-        component={MealScreen}
-        // options={{ gestureEnabled: false }}
-      />
-      <Screen
-        name={PATHS.CART_SCREEN}
-        component={CartScreen}
-        // options={{ gestureEnabled: false }}
-      />
+          <Screen name={PATHS.MEAL_SCREEN} component={MealScreen} />
+          <Screen name={PATHS.CART_SCREEN} component={CartScreen} />
+        </>
+      )}
     </Navigator>
   );
 };

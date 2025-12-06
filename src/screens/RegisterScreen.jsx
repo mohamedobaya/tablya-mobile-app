@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { StatusBar } from "expo-status-bar";
 import {
   View,
   TouchableOpacity,
@@ -297,7 +296,6 @@ const RegisterScreen = () => {
         theme={theme}
       />
 
-      <StatusBar style="dark" />
     </SafeAreaView>
   );
 };
