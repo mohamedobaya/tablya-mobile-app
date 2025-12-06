@@ -6,6 +6,7 @@ import AddressScreen from "../../src/screens/customer/settings/AddressScreen";
 import PasswordScreen from "../../src/screens/customer/settings/PasswordScreen";
 import DeliveryMainRouter from "./DeliveryMainRouter";
 import DeliveryMapScreen from "../../src/screens/delivery/DeliveryMapScreen";
+import DeliveryAddressScreen from "../../src/screens/delivery/DeliveryAddressScreen";
 
 const Stack = createNativeStackNavigator();
 const { Navigator, Screen } = Stack;
@@ -36,7 +37,7 @@ const DeliveryHomeRouter = () => {
       />
       <Screen
         name={PATHS.ADDRESS_SCREEN}
-        component={AddressScreen}
+        component={DeliveryAddressScreen}
         // options={{ gestureEnabled: false }}
       />
       <Screen

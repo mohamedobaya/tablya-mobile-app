@@ -10,7 +10,7 @@ import { toastConfig } from "./shared/feedback/toastConfig";
 const Main = () => {
   const dispatch = useDispatch();
   const { isInitialized } = useSelector((state) => state.auth);
-  const theme = useSelector((state) => state.theme.colors);
+  const { colors: theme, mode } = useSelector((state) => state.theme);
   // const { isLoading } = useSelector((state) => state.theme);
 
   useEffect(() => {
@@ -30,7 +30,7 @@ const Main = () => {
   return (
     <>
       <StatusBar
-        barStyle="light-content"
+        barStyle={mode === "dark" ? "light-content" : "dark-content"}
         backgroundColor={theme.bgMain}
         translucent={false}
       />
