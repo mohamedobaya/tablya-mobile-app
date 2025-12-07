@@ -18,15 +18,13 @@ const AllCookersScreen = () => {
   if (isLoading) return <Loading visible={isLoading} />;
 
   // Get user's city from user_metadata
-  const userCity = userData?.user?.user_metadata?.address?.city;
+  const userCity = userData?.user?.user_metadata?.city;
 
   // Filter cookers by city if available, otherwise show all
   const displayedCookers = userCity
     ? cookers.filter((cooker) => cooker.city === userCity)
     : cookers;
 
-    // console.log();
-    
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
       <Navbar />

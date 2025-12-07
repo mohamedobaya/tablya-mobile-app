@@ -28,6 +28,9 @@ const FavoriteScreen = () => {
   const style = getHomeStyle(theme);
   const likeStyle = getStyle(theme);
 
+  // Get user's city from user_metadata
+  const userCity = userData?.user?.user_metadata?.city;
+
   const {
     data: favouriteCookers = [],
     isLoading,
@@ -35,9 +38,12 @@ const FavoriteScreen = () => {
   } = useGetFavoriteCookersByCustomerIdQuery(id);
 
   if (isLoading) return <Loading visible={isLoading} />;
-  const displayedCookers = favouriteCookers.filter(
-    (cooker) => cooker.city === userData.user.user_metadata.city
-  );
+
+  // Filter cookers by city if available, otherwise show all
+  const displayedCookers = userCity
+    ? favouriteCookers.filter((cooker) => cooker.city === userCity)
+    : favouriteCookers;
+  
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bgMain }}>
       <Navbar />
@@ -45,7 +51,7 @@ const FavoriteScreen = () => {
         <View style={style.headingContainer}>
           <AppText style={style.mainHeading}>My Favourites</AppText>
         </View>
-        {favouriteCookers.length !== 0 ? (
+        {displayedCookers.length !== 0 ? (
           <CookerList cookers={displayedCookers} />
         ) : (
           <View
