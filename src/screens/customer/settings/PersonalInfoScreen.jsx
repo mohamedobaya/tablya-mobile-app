@@ -7,7 +7,7 @@ import {
   Image,
   Alert,
 } from "react-native";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Navbar from "../../../layouts/Navbar";
 import {
@@ -35,9 +35,11 @@ import {
 import Loading from "../../../shared/Loading";
 import * as ImagePicker from "expo-image-picker";
 import { useMemo } from "react";
+import { loadUserFromStorage } from "../../../../lib/redux/features/auth/loginSlice";
 
 const PersonalInfoScreen = () => {
   const navigation = useNavigation();
+  const dispatch = useDispatch();
   const theme = useSelector((state) => state.theme.colors);
   const { userData } = useSelector((state) => state.auth);
 
@@ -45,6 +47,9 @@ const PersonalInfoScreen = () => {
     useUpdateUserProfileMutation();
   const [uploadAvatar, { isLoading: isUploading }] = useUploadAvatarMutation();
   const [deleteAvatar, { isLoading: isDeleting }] = useDeleteAvatarMutation();
+
+  // Avatar cache key for forcing image reload
+  const [avatarKey, setAvatarKey] = useState(Date.now());
 
   // Modal State
   const [modalConfig, setModalConfig] = useState({
@@ -162,6 +167,12 @@ const PersonalInfoScreen = () => {
     try {
       const result = await uploadAvatar(file).unwrap();
 
+      // Refresh user session to get updated avatar_url
+      await dispatch(loadUserFromStorage());
+      
+      // Update avatar key to bust cache
+      setAvatarKey(Date.now());
+
       setModalConfig({
         visible: true,
         title: "Success",
@@ -217,6 +228,12 @@ const PersonalInfoScreen = () => {
     try {
       await deleteAvatar().unwrap();
 
+      // Refresh user session to clear avatar_url
+      await dispatch(loadUserFromStorage());
+      
+      // Update avatar key to bust cache
+      setAvatarKey(Date.now());
+
       setModalConfig({
         visible: true,
         title: "Success",
@@ -258,10 +275,7 @@ const PersonalInfoScreen = () => {
         showConfirm: true,
         showCancel: false,
         confirmText: "OK",
-        onConfirm: () => {
-          hideModal();
-          navigation.goBack();
-        },
+        onConfirm: hideModal,
         onCancel: hideModal,
       });
     } catch (error) {
@@ -377,7 +391,8 @@ const PersonalInfoScreen = () => {
                 ) : (
                   <Image
                     style={formStyle.avatar}
-                    source={{ uri: user.avatar_url }}
+                    source={{ uri: `${user.avatar_url}?t=${avatarKey}` }}
+                    key={avatarKey}
                   />
                 )}
                 <View style={formStyle.avatarPlus}>

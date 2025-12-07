@@ -133,12 +133,12 @@ const DeliveryOrderCard = ({ order, activeDeliveries }) => {
           </TouchableOpacity>
         </View>
       )}
-      {order.status !== "delivered" && (
+      {/* {order.status !== "delivered" && (
         <TouchableOpacity style={style.cardActionBtn} activeOpacity={0.7}>
           <XIcon weight="bold" size={12} color={theme.mainFixed} />
           <AppText style={style.cardActionTxt}>Cancel order</AppText>
         </TouchableOpacity>
-      )}
+      )} */}
     </View>
   );
 };
